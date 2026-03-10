@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life in Weeks — Manifest X Mastermind Free Resource</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:        #0d0d14;
+      --bg2:       #11111f;
+      --gold:      #c9a84c;
+      --gold-light:#e4c97e;
+      --gold-dark: #9a7a2e;
+      --violet:    #7c3aed;
+      --violet2:   #5b21b6;
+      --white:     #f5f0ff;
+      --muted:     #a89dbf;
+      --glass:     rgba(255,255,255,0.04);
+      --glass-border: rgba(201,168,76,0.25);
+      --week-past:    #c9a84c;
+      --week-current: #7c3aed;
+      --week-future:  rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(13,13,20,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700; letter-spacing: 0.12em;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-decoration: none;
+    }
+    .nav-right { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-right a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-right a:hover { color: var(--white); }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      padding: 0.55rem 1.4rem; font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.04em; cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+    .btn-gold:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 9rem 2rem 3rem;
+      text-align: center;
+      background: radial-gradient(ellipse 70% 50% at 50% 30%, rgba(124,58,237,0.15), transparent 70%);
+      position: relative;
+    }
+    .free-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      border: 1px solid var(--glass-border); border-radius: 999px;
+      padding: 0.3rem 1rem; font-size: 0.72rem; font-weight: 600;
+      color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em;
+      background: rgba(201,168,76,0.06); margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.25rem, 5vw, 4rem); font-weight: 900; line-height: 1.1;
+      max-width: 720px; margin: 0 auto 1.25rem;
+      background: linear-gradient(155deg, var(--white) 50%, var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.75;
+      max-width: 580px; margin: 0 auto 2.5rem;
+    }
+    .hero-sub em {
+      font-style: normal; color: var(--gold); font-weight: 500;
+    }
+
+    /* ── MAIN CARD ── */
+    .main-card {
+      max-width: 980px; margin: 0 auto; padding: 0 1.5rem 5rem;
+    }
+
+    /* ── DATE INPUT STAGE ── */
+    #stage-input {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px; padding: 3rem 2.5rem;
+      text-align: center; backdrop-filter: blur(20px);
+      max-width: 520px; margin: 0 auto;
+    }
+    #stage-input h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; margin-bottom: 0.75rem;
+    }
+    #stage-input p {
+      color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 2rem;
+    }
+    .input-row {
+      display: flex; flex-direction: column; gap: 1rem; align-items: center;
+    }
+    .date-label {
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--muted); font-weight: 600; align-self: flex-start; width: 100%; max-width: 320px;
+    }
+    input[type="date"] {
+      width: 100%; max-width: 320px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--glass-border); border-radius: 12px;
+      color: var(--white); font-size: 1rem; font-family: 'Inter', sans-serif;
+      padding: 0.85rem 1.1rem; outline: none;
+      transition: border-color 0.2s;
+      color-scheme: dark;
+    }
+    input[type="date"]:focus { border-color: var(--gold); }
+    .btn-visualize {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      padding: 0.9rem 2.5rem; font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 0.04em; cursor: pointer; transition: all 0.25s;
+      width: 100%; max-width: 320px; margin-top: 0.5rem;
+    }
+    .btn-visualize:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.3); }
+    .btn-visualize:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    /* ── RESULTS ── */
+    #stage-results { display: none; }
+
+    .results-header {
+      text-align: center; margin-bottom: 2.5rem;
+    }
+    .results-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .results-header p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── GRID ── */
+    .grid-section {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 20px; padding: 2rem 1.75rem;
+      backdrop-filter: blur(16px); margin-bottom: 1.5rem;
+      overflow-x: auto;
+    }
+    .grid-label {
+      font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--gold); font-weight: 600; margin-bottom: 1.25rem;
+    }
+    #weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(52, 1fr);
+      gap: 2px;
+      min-width: 600px;
+    }
+    .week-cell {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      transition: transform 0.15s, box-shadow 0.15s;
+      cursor: pointer;
+      position: relative;
+    }
+    .week-cell.past {
+      background: var(--gold);
+      opacity: 0.75;
+    }
+    .week-cell.current {
+      background: var(--violet);
+      opacity: 1;
+      box-shadow: 0 0 8px rgba(124,58,237,0.8);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .week-cell.future {
+      background: var(--week-future);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .week-cell:hover { transform: scale(1.6); z-index: 10; }
+    .week-cell.past:hover { box-shadow: 0 0 6px rgba(201,168,76,0.7); }
+    .week-cell.future:hover { background: rgba(255,255,255,0.15); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(124,58,237,0.8), 0 0 16px rgba(124,58,237,0.4); }
+      50%       { box-shadow: 0 0 12px rgba(124,58,237,1),  0 0 24px rgba(124,58,237,0.6); }
+    }
+
+    .grid-legend {
+      display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1.25rem;
+    }
+    .legend-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .legend-dot {
+      width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0;
+    }
+    .legend-dot.past    { background: var(--gold); }
+    .legend-dot.current { background: var(--violet); }
+    .legend-dot.future  { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.1); }
+
+    /* ── STAT CARDS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem; margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 16px; padding: 1.5rem 1.25rem;
+      backdrop-filter: blur(12px); position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .stat-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+    }
+    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(201,168,76,0.1); }
+    .stat-section-label {
+      font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--gold); font-weight: 600; margin-bottom: 0.9rem;
+    }
+    .stat-item { margin-bottom: 0.75rem; }
+    .stat-item:last-child { margin-bottom: 0; }
+    .stat-value {
+      font-size: 1.4rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--white), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; line-height: 1.4;
+    }
+
+    /* ── REFLECTION QUOTE ── */
+    .reflection-card {
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(201,168,76,0.06));
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 20px; padding: 2.5rem; text-align: center; margin: 2rem 0;
+    }
+    .reflection-card blockquote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2vw, 1.5rem); font-style: italic;
+      line-height: 1.5; color: var(--white); margin-bottom: 0.75rem;
+    }
+    .reflection-card cite {
+      font-size: 0.78rem; color: var(--gold); font-style: normal;
+      font-weight: 600; letter-spacing: 0.06em;
+    }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 24px; padding: 3rem 2.5rem; text-align: center;
+      backdrop-filter: blur(16px); position: relative; overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.12), transparent);
+      pointer-events: none;
+    }
+    .cta-section > * { position: relative; z-index: 1; }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700;
+      margin-bottom: 1rem; line-height: 1.2;
+      background: linear-gradient(135deg, var(--white), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .cta-section p {
+      color: var(--muted); line-height: 1.75; max-width: 520px;
+      margin: 0 auto 2rem; font-size: 0.95rem;
+    }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-cta-primary {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 700;
+      letter-spacing: 0.04em; cursor: pointer; transition: all 0.25s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-cta-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.35); }
+    .btn-cta-secondary {
+      border: 1px solid var(--glass-border); border-radius: 999px;
+      padding: 0.88rem 2rem; font-size: 0.9rem; font-weight: 500;
+      color: var(--muted); background: transparent; cursor: pointer;
+      text-decoration: none; display: inline-block; transition: all 0.2s;
+    }
+    .btn-cta-secondary:hover { border-color: var(--gold); color: var(--white); }
+
+    .start-over-row {
+      text-align: center; margin-top: 2rem;
+    }
+    .btn-start-over {
+      background: transparent; border: 1px solid rgba(168,157,191,0.25);
+      border-radius: 999px; padding: 0.5rem 1.25rem;
+      color: var(--muted); font-size: 0.8rem; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-start-over:hover { border-color: var(--muted); color: var(--white); }
+
+    /* ── TOOLTIP ── */
+    .tooltip {
+      position: fixed; z-index: 1000;
+      background: rgba(17,17,31,0.95); border: 1px solid var(--glass-border);
+      border-radius: 8px; padding: 0.4rem 0.75rem;
+      font-size: 0.72rem; color: var(--muted); pointer-events: none;
+      opacity: 0; transition: opacity 0.15s; white-space: nowrap;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--glass-border);
+      padding: 2rem 4rem; display: flex;
+      align-items: center; justify-content: space-between; flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-brand {
+      font-family: 'Playfair Display', serif; font-size: 0.95rem;
+      font-weight: 700; letter-spacing: 0.1em;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .footer-note { font-size: 0.72rem; color: rgba(168,157,191,0.4); }
+    footer a { color: var(--muted); font-size: 0.8rem; text-decoration: none; }
+    footer a:hover { color: var(--gold); }
+
+    @media(max-width: 700px) {
+      nav { padding: 1rem 1.25rem; }
+      .hero { padding: 7rem 1.25rem 2rem; }
+      .main-card { padding: 0 1rem 4rem; }
+      #stage-input { padding: 2rem 1.25rem; }
+      .cta-section { padding: 2rem 1.25rem; }
+      footer { padding: 1.5rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="index.html" class="nav-logo">MANIFEST X</a>
+  <div class="nav-right">
+    <a href="index.html#programs">Programs</a>
+    <a href="events.html">Events</a>
+    <a href="press.html">Press & Speaker Kit</a>
+    <a href="https://forms.gle/MsZKzbp9HxBhFaha7" target="_blank" class="btn-gold">Apply Now</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <div class="free-badge">✦ Free Resource ✦</div>
+  <h1>Your Life,<br>In Weeks.</h1>
+  <p class="hero-sub">
+    80 years. 4,160 weeks. Most people have never seen their life laid out this way.
+    This single visualization has sent people into <em>radical clarity</em> —
+    and into rooms they were previously too afraid to enter.
+  </p>
+</div>
+
+<!-- ── MAIN CONTENT ── -->
+<div class="main-card">
+
+  <!-- INPUT STAGE -->
+  <div id="stage-input">
+    <h2>Enter Your Birthday</h2>
+    <p>We'll map your entire life — past, present, and what remains — in a single view. No account needed. Your data stays in your browser.</p>
+    <div class="input-row">
+      <span class="date-label">Date of Birth</span>
+      <input type="date" id="birthdate" max="" />
+      <button class="btn-visualize" id="btn-visualize" disabled onclick="visualize()">
+        Visualize My Time →
+      </button>
+    </div>
+  </div>
+
+  <!-- RESULTS STAGE -->
+  <div id="stage-results">
+
+    <div class="results-header">
+      <h2 id="results-headline">Your Life in Weeks</h2>
+      <p id="results-subline"></p>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid-section">
+      <div class="grid-label">↓ Each square = one week of your life &nbsp;·&nbsp; 52 columns × 80 rows</div>
+      <div id="weeks-grid"></div>
+      <div class="grid-legend">
+        <div class="legend-item"><div class="legend-dot past"></div> Weeks lived</div>
+        <div class="legend-item"><div class="legend-dot current"></div> This week</div>
+        <div class="legend-item"><div class="legend-dot future"></div> Weeks ahead</div>
+      </div>
+    </div>
+
+    <!-- LIFE HIGHLIGHTS -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-section-label">✦ Your Life So Far</div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-weeks-lived">—</div>
+          <div class="stat-label">Weeks fully lived</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-pct">—</div>
+          <div class="stat-label">Of an 80-year life experienced</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-days">—</div>
+          <div class="stat-label">Days on this earth</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-seasons">—</div>
+          <div class="stat-label">Seasons witnessed</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-section-label">✦ Your Body's Work</div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-heartbeats">—</div>
+          <div class="stat-label">Heartbeats (~70 bpm avg)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-breaths">—</div>
+          <div class="stat-label">Breaths taken (~16/min avg)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-sleep">—</div>
+          <div class="stat-label">Hours asleep (~8 hrs/day)</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-section-label">✦ Cosmic Context</div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-lunar">—</div>
+          <div class="stat-label">Full moon cycles witnessed</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-orbits">—</div>
+          <div class="stat-label">Complete orbits around the Sun</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-km">—</div>
+          <div class="stat-label">Billion km traveled through space</div>
+        </div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-section-label">✦ What Remains</div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-weeks-left">—</div>
+          <div class="stat-label">Weeks remaining (to age 80)</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-years-left">—</div>
+          <div class="stat-label">Years still ahead of you</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="stat-mondays">—</div>
+          <div class="stat-label">Monday mornings left to begin again</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REFLECTION -->
+    <div class="reflection-card">
+      <blockquote id="reflection-quote">"The impediment to action advances action. What stands in the way becomes the way."</blockquote>
+      <cite>— Miro Heyink, Manifest X Mastermind</cite>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+      <h2>The Weeks Ahead Are Unwritten.<br>What Will You Build?</h2>
+      <p>
+        Thousands of conscious entrepreneurs have used this moment of clarity as a turning point.
+        If you're ready to stop watching your weeks pass and start building the business — and the life — you came here to create, your next step is a conversation.
+      </p>
+      <div class="cta-buttons">
+        <a href="https://forms.gle/MsZKzbp9HxBhFaha7" target="_blank" class="btn-cta-primary">Apply for a Free Clarity Session — Valued at $1,000</a>
+        <a href="events.html" class="btn-cta-secondary">Join Theta Thursday (Free)</a>
+      </div>
+    </div>
+
+    <div class="start-over-row">
+      <button class="btn-start-over" onclick="startOver()">← Start over with a different date</button>
+    </div>
+
+  </div><!-- /stage-results -->
+</div><!-- /main-card -->
+
+<!-- TOOLTIP -->
+<div class="tooltip" id="tooltip"></div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <span class="footer-brand">MANIFEST X MASTERMIND</span>
+  <a href="index.html">← Back to main site</a>
+  <span class="footer-note">© 2026 Manifest X Mastermind · manifestxmastermind.com</span>
+</footer>
+
+<script>
+// ── SETUP ──
+const birthdateInput = document.getElementById('birthdate');
+const btnVisualize   = document.getElementById('btn-visualize');
+const tooltip        = document.getElementById('tooltip');
+
+// Set max date to today
+const today = new Date();
+birthdateInput.max = today.toISOString().split('T')[0];
+
+birthdateInput.addEventListener('input', () => {
+  btnVisualize.disabled = !birthdateInput.value;
+});
+
+// ── HELPERS ──
+function fmt(n) {
+  return Math.round(n).toLocaleString();
+}
+function fmtPct(n) {
+  return n.toFixed(1) + '%';
+}
+
+// ── REFLECTION QUOTES (context-aware) ──
+const quotes = [
+  { min: 0,  max: 25,  q: "You are early. The whole canvas is ahead of you. The only question is: what are you painting?",         a: "Miro Heyink, Manifest X Mastermind" },
+  { min: 25, max: 35,  q: "Your thirties are not a deadline. They are the most potent laboratory of self-mastery you will ever have.", a: "Miro Heyink, Manifest X Mastermind" },
+  { min: 35, max: 45,  q: "The person you are becoming is worth every uncomfortable conversation you've been avoiding.",               a: "Miro Heyink, Manifest X Mastermind" },
+  { min: 45, max: 60,  q: "Experience is not an age. It is a depth. And you have earned depths that most people will never visit.",    a: "Miro Heyink, Manifest X Mastermind" },
+  { min: 60, max: 200, q: "Legacy is not built at the end. It is built in the weeks — one decision at a time.",                       a: "Miro Heyink, Manifest X Mastermind" },
+];
+
+// ── VISUALIZE ──
+function visualize() {
+  const dob    = new Date(birthdateInput.value + 'T00:00:00');
+  const now    = new Date();
+  const totalWeeks = 80 * 52; // 4160
+
+  const msPerWeek  = 7 * 24 * 60 * 60 * 1000;
+  const weeksLived = Math.floor((now - dob) / msPerWeek);
+  const ageYears   = (now - dob) / (365.25 * 24 * 60 * 60 * 1000);
+  const daysLived  = Math.floor((now - dob) / (24 * 60 * 60 * 1000));
+
+  // Build grid
+  const grid = document.getElementById('weeks-grid');
+  grid.innerHTML = '';
+  for (let i = 0; i < totalWeeks; i++) {
+    const cell = document.createElement('div');
+    cell.className = 'week-cell ' + (i < weeksLived ? 'past' : i === weeksLived ? 'current' : 'future');
+    const yr  = Math.floor(i / 52) + 1;
+    const wk  = (i % 52) + 1;
+    cell.dataset.label = `Year ${yr}, Week ${wk}`;
+    cell.addEventListener('mousemove', showTip);
+    cell.addEventListener('mouseleave', hideTip);
+    grid.appendChild(cell);
+  }
+
+  // Headlines
+  const ageStr = ageYears.toFixed(1);
+  document.getElementById('results-headline').textContent = `${ageStr} years. ${fmt(weeksLived)} weeks lived.`;
+  document.getElementById('results-subline').textContent  = `${fmt(totalWeeks - weeksLived - 1)} weeks remain in an 80-year life.`;
+
+  // Stats
+  const weeksLeft  = totalWeeks - weeksLived - 1;
+  const yearsLeft  = (weeksLeft / 52).toFixed(1);
+  const pct        = (weeksLived / totalWeeks * 100);
+  const heartbeats = daysLived * 24 * 60 * 70;
+  const breaths    = daysLived * 24 * 60 * 16;
+  const sleepHours = daysLived * 8;
+  const lunar      = Math.floor(daysLived / 29.53);
+  const orbits     = Math.floor(ageYears);
+  const km         = (daysLived * 940 / 1000).toFixed(1); // ~940M km/day orbital speed approx
+  const mondays    = weeksLeft;
+
+  document.getElementById('stat-weeks-lived').textContent = fmt(weeksLived);
+  document.getElementById('stat-pct').textContent         = fmtPct(pct);
+  document.getElementById('stat-days').textContent        = fmt(daysLived);
+  document.getElementById('stat-seasons').textContent     = fmt(Math.floor(ageYears * 4));
+  document.getElementById('stat-heartbeats').textContent  = fmt(heartbeats);
+  document.getElementById('stat-breaths').textContent     = fmt(breaths);
+  document.getElementById('stat-sleep').textContent       = fmt(sleepHours);
+  document.getElementById('stat-lunar').textContent       = fmt(lunar);
+  document.getElementById('stat-orbits').textContent      = fmt(orbits);
+  document.getElementById('stat-km').textContent          = km;
+  document.getElementById('stat-weeks-left').textContent  = fmt(weeksLeft);
+  document.getElementById('stat-years-left').textContent  = yearsLeft;
+  document.getElementById('stat-mondays').textContent     = fmt(mondays);
+
+  // Quote
+  const q = quotes.find(q => ageYears >= q.min && ageYears < q.max) || quotes[quotes.length - 1];
+  document.getElementById('reflection-quote').textContent = `"${q.q}"`;
+
+  // Show results
+  document.getElementById('stage-input').style.display   = 'none';
+  document.getElementById('stage-results').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startOver() {
+  document.getElementById('stage-results').style.display = 'none';
+  document.getElementById('stage-input').style.display   = 'block';
+  birthdateInput.value = '';
+  btnVisualize.disabled = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── TOOLTIP ──
+function showTip(e) {
+  tooltip.textContent = e.currentTarget.dataset.label;
+  tooltip.style.opacity = '1';
+  moveTip(e);
+}
+function moveTip(e) {
+  tooltip.style.left = (e.clientX + 14) + 'px';
+  tooltip.style.top  = (e.clientY - 28) + 'px';
+}
+function hideTip() {
+  tooltip.style.opacity = '0';
+}
+document.addEventListener('mousemove', (e) => {
+  if (tooltip.style.opacity === '1') moveTip(e);
+});
+</script>
+</body>
+</html>
