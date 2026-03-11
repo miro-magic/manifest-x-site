@@ -40,13 +40,8 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 1rem 2rem;
     }
-    .nav-logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem; font-weight: 900;
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      text-decoration: none;
-    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 38px; width: auto; display: block; }
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a {
       color: var(--muted); text-decoration: none;
@@ -289,7 +284,7 @@
 
 <!-- NAV -->
 <nav>
-  <a href="index.html" class="nav-logo">MANIFEST X</a>
+  <a href="index.html" class="nav-logo"><img src="manifest-logo.png" alt="Manifest X" /></a>
   <ul class="nav-links">
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#programs">Programs</a></li>

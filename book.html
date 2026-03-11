@@ -25,7 +25,8 @@
       padding: 1.25rem 4rem; background: rgba(13,13,20,0.85); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--glass-border);
     }
-    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12em; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 38px; width: auto; display: block; }
     .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
     .nav-links a:hover { color: var(--white); }
@@ -110,7 +111,7 @@
 <canvas id="particles"></canvas>
 
 <nav>
-  <a href="index.html" class="nav-logo">MANIFEST X</a>
+  <a href="index.html" class="nav-logo"><img src="manifest-logo.png" alt="Manifest X" /></a>
   <ul class="nav-links">
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#programs">Programs</a></li>
