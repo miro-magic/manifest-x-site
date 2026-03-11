@@ -719,10 +719,11 @@
     .wol-card:hover { border-color:rgba(201,168,76,0.5); transform:translateY(-4px); }
     .wol-video { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; }
     .wol-video iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; }
-    .wol-body { padding:1.75rem; }
-    .wol-quote { font-family:'Playfair Display',serif; font-size:1.05rem; font-style:italic; color:var(--white); line-height:1.7; margin-bottom:1.25rem; position:relative; padding-left:1.25rem; border-left:3px solid var(--gold); }
-    .wol-name { font-weight:700; font-size:0.9rem; color:var(--gold); letter-spacing:0.04em; }
-    .wol-title { font-size:0.8rem; color:var(--muted); margin-top:0.2rem; }
+    .wol-body { padding:1.75rem; display:flex; flex-direction:column; gap:1rem; }
+    .wol-quote { font-family:'Playfair Display',serif; font-size:1.05rem; font-style:italic; color:var(--white); line-height:1.7; position:relative; padding-left:1.25rem; border-left:3px solid var(--gold); margin:0; }
+    .wol-person { display:flex; flex-direction:column; gap:0.5rem; padding-top:0.85rem; border-top:1px solid rgba(201,168,76,0.12); }
+    .wol-name { font-weight:700; font-size:0.95rem; color:var(--white); letter-spacing:0.02em; }
+    .wol-title { display:inline-block; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); border-radius:999px; padding:0.25rem 0.85rem; font-size:0.75rem; font-weight:500; color:var(--gold); width:fit-content; letter-spacing:0.02em; }
     .wol-placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:200px; background:rgba(201,168,76,0.04); border:1px dashed rgba(201,168,76,0.25); border-radius:12px; margin-bottom:0; padding:2rem; text-align:center; }
   </style>
 
@@ -744,8 +745,10 @@
       </div>
       <div class="wol-body">
         <p class="wol-quote">"Sold out a 300-person event with flow and ease — and shortly after, generated $95K in sales in one day."</p>
-        <div class="wol-name">Scottie O</div>
-        <div class="wol-title">#1 Tantra Coach in Texas</div>
+        <div class="wol-person">
+          <div class="wol-name">Scottie O</div>
+          <div class="wol-title">Tantra Coach · Speaker · Event Organizer</div>
+        </div>
       </div>
     </div>
 
@@ -759,8 +762,10 @@
       </div>
       <div class="wol-body">
         <p class="wol-quote">"This has been an amazing retreat — the best I've ever been to. Used Theta to break through fear and self-doubt and 10x'd my income."</p>
-        <div class="wol-name">J Nycole</div>
-        <div class="wol-title">Entrepreneur &amp; Conscious Leader</div>
+        <div class="wol-person">
+          <div class="wol-name">J Nycole</div>
+          <div class="wol-title">Coaching Business Owner</div>
+        </div>
       </div>
     </div>
 
@@ -774,8 +779,10 @@
       </div>
       <div class="wol-body">
         <p class="wol-quote">"It's another level than anything I've ever experienced with another coach before."</p>
-        <div class="wol-name">James</div>
-        <div class="wol-title">Coach &amp; Conscious Entrepreneur</div>
+        <div class="wol-person">
+          <div class="wol-name">James</div>
+          <div class="wol-title">Executive Coach</div>
+        </div>
       </div>
     </div>
 
@@ -789,8 +796,10 @@
       </div>
       <div class="wol-body">
         <p class="wol-quote">"Went from $200 per client to $2,000 — 10X'd monthly recurring revenue in 4 weeks. Now at $7K/month recurring and on track for $20K."</p>
-        <div class="wol-name">Tommy Sobel</div>
-        <div class="wol-title">CEO &amp; Founder, GoBrickNow · Digital Habits Coach</div>
+        <div class="wol-person">
+          <div class="wol-name">Tommy Sobel</div>
+          <div class="wol-title">CEO &amp; Founder, GoBrickNow · Digital Habits Coach</div>
+        </div>
       </div>
     </div>
 
@@ -804,8 +813,10 @@
       </div>
       <div class="wol-body">
         <p class="wol-quote">"Went from $20K to $200K building retreats and masterminds. The vision became real."</p>
-        <div class="wol-name">Mansi</div>
-        <div class="wol-title">Co-Founder, Abundant Tribe</div>
+        <div class="wol-person">
+          <div class="wol-name">Mansi</div>
+          <div class="wol-title">Retreat Facilitator &amp; Mastermind Leader · Co-Founder, Abundant Tribe</div>
+        </div>
       </div>
     </div>
 
@@ -819,8 +830,10 @@
       </div>
       <div class="wol-body">
         <p class="wol-quote">"Miro The Hero — hands down the one to call for a money breakthrough."</p>
-        <div class="wol-name">NFL Champion</div>
-        <div class="wol-title">Super Bowl Champion &amp; Entrepreneur</div>
+        <div class="wol-person">
+          <div class="wol-name">NFL Champion</div>
+          <div class="wol-title">Super Bowl Champion &amp; Entrepreneur</div>
+        </div>
       </div>
     </div>
 
@@ -834,8 +847,10 @@
       </div>
       <div class="wol-body">
         <p class="wol-quote">"From a 6-week sales slump to $27K in 3 weeks — from anxious and scared to abundant and aligned."</p>
-        <div class="wol-name">Marianne Daugherty</div>
-        <div class="wol-title">Entrepreneur &amp; Sales Coach</div>
+        <div class="wol-person">
+          <div class="wol-name">Marianne Daugherty</div>
+          <div class="wol-title">Entrepreneur &amp; Sales Coach</div>
+        </div>
       </div>
     </div>
 
