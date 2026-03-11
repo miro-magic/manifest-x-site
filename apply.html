@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for a Free Clarity Session — Manifest X Mastermind</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --obsidian: #0d0d14; --bg2: #11111f;
+      --gold: #c9a84c; --gold-light: #e4c97e; --gold-dark: #9a7a2e;
+      --violet: #7c3aed; --white: #f5f0ff; --muted: #a89dbf;
+      --glass: rgba(255,255,255,0.04); --glass-border: rgba(201,168,76,0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--obsidian); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(13,13,20,0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12em; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .btn-gold-nav { background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light)); color: #0d0d14; border-radius: 999px; padding: 0.55rem 1.4rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; display: inline-block; }
+
+    /* HERO */
+    .hero { position: relative; z-index: 1; padding: 9rem 2rem 4rem; text-align: center; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.15) 0%, transparent 70%); }
+    .hero-eyebrow { font-size: 0.78rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 1rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 span { background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto 1rem; line-height: 1.7; }
+    .value-note { display: inline-block; background: rgba(201,168,76,0.1); border: 1px solid var(--glass-border); border-radius: 999px; padding: 0.4rem 1.2rem; color: var(--gold); font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem; }
+
+    /* FLOWER OF LIFE */
+    .fol-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; z-index: 0; opacity: 0.1; }
+    .fol-svg { width: 600px; height: 600px; flex-shrink: 0; animation: fol-spin 90s linear infinite; }
+    @keyframes fol-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* FORM SECTION */
+    .form-section { position: relative; z-index: 1; padding: 2rem 2rem 6rem; }
+    .form-wrap { max-width: 680px; margin: 0 auto; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 24px; padding: 3rem; backdrop-filter: blur(20px); box-shadow: 0 32px 80px rgba(0,0,0,0.5); }
+    .form-wrap h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--gold); margin-bottom: 0.4rem; }
+    .form-wrap p { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+    .gold-line { width: 50px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--violet)); border-radius: 2px; margin: 0.5rem 0 1.5rem; }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    @media(max-width: 600px) { .form-grid { grid-template-columns: 1fr; } nav { padding: 1rem 1.5rem; } .nav-links a { display: none; } .form-wrap { padding: 2rem 1.25rem; } }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    input, select, textarea {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
+      border-radius: 10px; padding: 0.85rem 1rem; color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    input::placeholder, textarea::placeholder { color: rgba(168,157,191,0.5); }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    select { cursor: pointer; }
+    select option { background: #1a1a2e; color: var(--white); }
+    textarea { resize: vertical; min-height: 100px; }
+
+    .submit-btn {
+      width: 100%; margin-top: 1.5rem; padding: 1.1rem;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
+      cursor: pointer; letter-spacing: 0.04em; transition: all 0.2s;
+    }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.4); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .form-disclaimer { text-align: center; color: var(--muted); font-size: 0.75rem; margin-top: 1rem; }
+
+    /* SUCCESS STATE */
+    .success-msg { display: none; text-align: center; padding: 2rem 0; }
+    .success-msg .check { font-size: 3.5rem; margin-bottom: 1rem; }
+    .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); margin-bottom: 0.75rem; }
+    .success-msg p { color: var(--muted); line-height: 1.7; }
+
+    /* SOCIAL PROOF */
+    .proof-strip { position: relative; z-index: 1; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; padding: 0 2rem 4rem; }
+    .proof-item { text-align: center; }
+    .proof-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .proof-label { color: var(--muted); font-size: 0.8rem; margin-top: 0.2rem; }
+
+    footer { border-top: 1px solid var(--glass-border); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; position: relative; z-index: 1; }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <a href="index.html" class="nav-logo">MANIFEST X</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#programs">Programs</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><a href="book.html">Book</a></li>
+    <li><a href="life-in-weeks.html">Free Tool</a></li>
+    <li><a href="press.html">Press & Speaker Kit</a></li>
+    <li><a href="apply.html" class="btn-gold-nav">Apply Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="fol-wrap">
+    <svg class="fol-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="fol-clip"><circle cx="0" cy="0" r="150"/></clipPath>
+        <linearGradient id="fol-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#fol-clip)" stroke="url(#fol-grad)" stroke-width="0.7" fill="none">
+        <circle cx="0" cy="0" r="60"/><circle cx="60" cy="0" r="60"/><circle cx="30" cy="51.96" r="60"/>
+        <circle cx="-30" cy="51.96" r="60"/><circle cx="-60" cy="0" r="60"/><circle cx="-30" cy="-51.96" r="60"/>
+        <circle cx="30" cy="-51.96" r="60"/><circle cx="0" cy="0" r="120"/>
+      </g>
+    </svg>
+  </div>
+  <p class="hero-eyebrow">Free Clarity Session</p>
+  <h1>Your Next Level<br/><span>Starts With Clarity</span></h1>
+  <p class="hero-sub">A free 60-minute session with Miro valued at $1,000. We'll identify your biggest block, your fastest path to 10x, and whether Manifest X is your next step.</p>
+  <div class="value-note">✦ Limited spots available each month ✦</div>
+</section>
+
+<section class="form-section">
+  <div class="form-wrap">
+    <h2>Apply Now</h2>
+    <p>Takes 2 minutes. Serious applicants only — this is a real conversation, not a sales call.</p>
+    <div class="gold-line"></div>
+
+    <div id="apply-form-container">
+      <form id="apply-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="firstName">First Name *</label>
+            <input type="text" id="firstName" name="firstName" placeholder="Miro" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name *</label>
+            <input type="text" id="lastName" name="lastName" placeholder="Heyink" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="you@yourbusiness.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required />
+          </div>
+          <div class="form-group full">
+            <label for="business">What do you do / your business *</label>
+            <input type="text" id="business" name="business" placeholder="e.g. Mindset coach, agency owner, healer..." required />
+          </div>
+          <div class="form-group">
+            <label for="revenue">Current monthly revenue</label>
+            <select id="revenue" name="revenue">
+              <option value="">Select range...</option>
+              <option>$0 – $3K/mo</option>
+              <option>$3K – $10K/mo</option>
+              <option>$10K – $30K/mo</option>
+              <option>$30K – $100K/mo</option>
+              <option>$100K+/mo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="goal">Income goal (6 months)</label>
+            <select id="goal" name="goal">
+              <option value="">Select goal...</option>
+              <option>$10K/mo</option>
+              <option>$30K/mo</option>
+              <option>$50K/mo</option>
+              <option>$100K/mo</option>
+              <option>$100K+/mo</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="challenge">Biggest challenge or block right now *</label>
+            <textarea id="challenge" name="challenge" placeholder="What's the one thing holding you back from your next level?" required></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="source">How did you hear about Miro?</label>
+            <select id="source" name="source">
+              <option value="">Select...</option>
+              <option>Instagram</option>
+              <option>Referral / Friend</option>
+              <option>Theta Thursdays</option>
+              <option>SpeakEasy Mastermind</option>
+              <option>LinkedIn</option>
+              <option>YouTube</option>
+              <option>Google Search</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="submit-btn" id="submit-btn">
+          Apply for My Free Clarity Session →
+        </button>
+        <p class="form-disclaimer">By applying you agree to be contacted by the Manifest X team. No spam, ever.</p>
+      </form>
+
+      <div class="success-msg" id="success-msg">
+        <div class="check">✦</div>
+        <h3>Application Received!</h3>
+        <p>Miro's team will be in touch within 24–48 hours to schedule your session.<br/><br/>
+        In the meantime, join the free community at <a href="https://www.facebook.com/groups/consciousentrepreneurcommunity/" target="_blank">Conscious Entrepreneur Community</a> and come to the next <a href="events.html">Theta Thursday</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="proof-strip">
+  <div class="proof-item"><div class="proof-num">1,000+</div><div class="proof-label">Community Members</div></div>
+  <div class="proof-item"><div class="proof-num">$33K</div><div class="proof-label">Closed in 30 Days (client result)</div></div>
+  <div class="proof-item"><div class="proof-num">16</div><div class="proof-label">Global SpeakEasy Chapters</div></div>
+  <div class="proof-item"><div class="proof-num">10x</div><div class="proof-label">Average Income Growth</div></div>
+</div>
+
+<footer>
+  <p>© 2026 Manifest X Mastermind · <a href="index.html">Home</a> · <a href="events.html">Events</a> · <a href="press.html">Press Kit</a></p>
+</footer>
+
+<script>
+  // Particles
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  function mkp() { return { x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.5+0.3, dx: (Math.random()-0.5)*0.3, dy: -Math.random()*0.4-0.1, alpha: Math.random()*0.5+0.1, gold: Math.random()>0.6 }; }
+  for (let i=0;i<80;i++) particles.push(mkp());
+  function animP() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i) => {
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.gold ? `rgba(201,168,76,${p.alpha})` : `rgba(124,58,237,${p.alpha*0.6})`;
+      ctx.fill(); p.x+=p.dx; p.y+=p.dy;
+      if(p.y<-5) particles[i]={...mkp(),x:Math.random()*canvas.width,y:canvas.height+5};
+    });
+    requestAnimationFrame(animP);
+  }
+  animP();
+
+  // Form submission → GHL via Netlify function
+  document.getElementById('apply-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+
+    const data = {
+      firstName: document.getElementById('firstName').value,
+      lastName:  document.getElementById('lastName').value,
+      email:     document.getElementById('email').value,
+      phone:     document.getElementById('phone').value,
+      business:  document.getElementById('business').value,
+      revenue:   document.getElementById('revenue').value,
+      goal:      document.getElementById('goal').value,
+      challenge: document.getElementById('challenge').value,
+      source:    document.getElementById('source').value,
+    };
+
+    try {
+      const res = await fetch('/.netlify/functions/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const result = await res.json();
+      if (result.success) {
+        document.getElementById('apply-form').style.display = 'none';
+        document.getElementById('success-msg').style.display = 'block';
+      } else {
+        throw new Error(result.error || 'Submission failed');
+      }
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Apply for My Free Clarity Session →';
+      alert('Something went wrong. Please email miro@manifestxmastermind.com directly.');
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.5)' : 'none';
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generational Worth — Book Waitlist | Miro Heyink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --obsidian: #0d0d14; --bg2: #11111f;
+      --gold: #c9a84c; --gold-light: #e4c97e; --gold-dark: #9a7a2e;
+      --violet: #7c3aed; --white: #f5f0ff; --muted: #a89dbf;
+      --glass: rgba(255,255,255,0.04); --glass-border: rgba(201,168,76,0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--obsidian); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem; background: rgba(13,13,20,0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.12em; background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-decoration: none; }
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links .nav-active { color: var(--gold); font-size: 0.875rem; font-weight: 600; cursor: default; }
+    .btn-gold-nav { background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light)); color: #0d0d14; border-radius: 999px; padding: 0.55rem 1.4rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; display: inline-block; }
+
+    /* HERO */
+    .hero {
+      position: relative; z-index: 1; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 9rem 2rem 6rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(124,58,237,0.2) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+    }
+    .launch-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,168,76,0.1); border: 1px solid var(--glass-border); border-radius: 999px; padding: 0.4rem 1.2rem; color: var(--gold); font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem; letter-spacing: 0.08em; }
+    .book-title { font-family: 'Playfair Display', serif; font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.05; margin-bottom: 0.5rem; background: linear-gradient(160deg, var(--white) 40%, var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .book-subtitle { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 3vw, 2rem); font-style: italic; color: var(--gold); margin-bottom: 2rem; }
+    .book-author { color: var(--muted); font-size: 1rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3rem; }
+
+    /* FLOWER OF LIFE */
+    .fol-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; z-index: 0; opacity: 0.12; }
+    .fol-svg { width: 700px; height: 700px; flex-shrink: 0; animation: fol-spin 120s linear infinite; }
+    @keyframes fol-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    /* WAITLIST FORM */
+    .waitlist-wrap {
+      position: relative; z-index: 1; max-width: 520px; width: 100%;
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 24px; padding: 2.5rem; backdrop-filter: blur(20px);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .waitlist-wrap h2 { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .waitlist-wrap p { color: var(--muted); font-size: 0.875rem; line-height: 1.6; margin-bottom: 1.5rem; }
+    .gold-line { width: 50px; height: 2px; background: linear-gradient(90deg, var(--gold), var(--violet)); border-radius: 2px; margin: 0.4rem 0 1.2rem; }
+
+    .field-row { display: flex; gap: 0.75rem; margin-bottom: 0.75rem; }
+    @media(max-width: 500px) { .field-row { flex-direction: column; } }
+    input[type="text"], input[type="email"] {
+      flex: 1; background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
+      border-radius: 10px; padding: 0.85rem 1rem; color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s; width: 100%;
+    }
+    input::placeholder { color: rgba(168,157,191,0.5); }
+    input:focus { border-color: var(--gold); }
+    .waitlist-btn {
+      width: 100%; padding: 1rem; margin-top: 0.25rem;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      font-family: 'Inter', sans-serif; font-size: 0.975rem; font-weight: 700;
+      cursor: pointer; transition: all 0.2s; letter-spacing: 0.03em;
+    }
+    .waitlist-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.4); }
+    .waitlist-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-note { text-align: center; color: var(--muted); font-size: 0.72rem; margin-top: 0.75rem; }
+
+    .success-msg { display: none; text-align: center; }
+    .success-msg .icon { font-size: 3rem; margin-bottom: 0.75rem; }
+    .success-msg h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+    /* WHAT YOU GET */
+    .perks-section { position: relative; z-index: 1; padding: 5rem 2rem; }
+    .container { max-width: 900px; margin: 0 auto; text-align: center; }
+    .section-label { font-size: 0.75rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; font-weight: 600; margin-bottom: 0.75rem; }
+    h2.section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; margin-bottom: 1.5rem; }
+    .perks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 2rem; text-align: left; }
+    .perk-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 1.75rem; transition: border-color 0.2s; }
+    .perk-card:hover { border-color: var(--gold); }
+    .perk-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .perk-card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--gold); margin-bottom: 0.4rem; }
+    .perk-card p { color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+
+    footer { border-top: 1px solid var(--glass-border); padding: 2rem; text-align: center; color: var(--muted); font-size: 0.85rem; position: relative; z-index: 1; }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    @media(max-width: 768px) { nav { padding: 1rem 1.5rem; } .nav-links a, .nav-links .nav-active { display: none; } }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav>
+  <a href="index.html" class="nav-logo">MANIFEST X</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#programs">Programs</a></li>
+    <li><a href="events.html">Events</a></li>
+    <li><span class="nav-active">Book</span></li>
+    <li><a href="life-in-weeks.html">Free Tool</a></li>
+    <li><a href="press.html">Press & Speaker Kit</a></li>
+    <li><a href="apply.html" class="btn-gold-nav">Apply Now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="fol-wrap">
+    <svg class="fol-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id="fol-clip"><circle cx="0" cy="0" r="150"/></clipPath>
+        <linearGradient id="fol-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c9a84c"/><stop offset="100%" stop-color="#7c3aed"/>
+        </linearGradient>
+      </defs>
+      <g clip-path="url(#fol-clip)" stroke="url(#fol-grad)" stroke-width="0.7" fill="none">
+        <circle cx="0" cy="0" r="60"/><circle cx="60" cy="0" r="60"/><circle cx="30" cy="51.96" r="60"/>
+        <circle cx="-30" cy="51.96" r="60"/><circle cx="-60" cy="0" r="60"/><circle cx="-30" cy="-51.96" r="60"/>
+        <circle cx="30" cy="-51.96" r="60"/><circle cx="120" cy="0" r="60"/><circle cx="60" cy="103.92" r="60"/>
+        <circle cx="-60" cy="103.92" r="60"/><circle cx="-120" cy="0" r="60"/><circle cx="-60" cy="-103.92" r="60"/>
+        <circle cx="60" cy="-103.92" r="60"/><circle cx="90" cy="51.96" r="60"/><circle cx="0" cy="103.92" r="60"/>
+        <circle cx="-90" cy="51.96" r="60"/><circle cx="-90" cy="-51.96" r="60"/><circle cx="0" cy="-103.92" r="60"/>
+        <circle cx="90" cy="-51.96" r="60"/><circle cx="0" cy="0" r="120"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="launch-badge">✦ Launching October 30, 2026 ✦</div>
+  <h1 class="book-title">Generational Worth</h1>
+  <p class="book-subtitle">Abundance is an Inside Job</p>
+  <p class="book-author">By Miro Heyink · Founder of Manifest X</p>
+
+  <div class="waitlist-wrap">
+    <div id="waitlist-form-container">
+      <h2>Join the Waitlist</h2>
+      <p>Be one of the first to receive the book, exclusive bonuses, and early recognition as a founding reader.</p>
+      <div class="gold-line"></div>
+      <form id="book-form">
+        <div class="field-row">
+          <input type="text" id="wl-name" placeholder="Your name" required />
+          <input type="email" id="wl-email" placeholder="Your email" required />
+        </div>
+        <button type="submit" class="waitlist-btn" id="wl-btn">
+          Join the Waitlist — It's Free →
+        </button>
+        <p class="form-note">No spam. Just book updates and early access bonuses.</p>
+      </form>
+      <div class="success-msg" id="wl-success">
+        <div class="icon">✦</div>
+        <h3>You're on the list!</h3>
+        <p>Watch your inbox for early access, exclusive bonuses, and your recognition as a founding reader of <em>Generational Worth</em>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="perks-section">
+  <div class="container">
+    <p class="section-label">Waitlist Benefits</p>
+    <h2 class="section-title">Why Join Early?</h2>
+    <div class="perks-grid">
+      <div class="perk-card">
+        <div class="perk-icon">🏅</div>
+        <h3>Founding Reader Recognition</h3>
+        <p>Be publicly recognized as one of the first to discover and champion the Generational Worth movement.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">🎁</div>
+        <h3>Exclusive Early Bonuses</h3>
+        <p>Waitlist members receive special launch-day bonuses including resources, meditations, and community access.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">📖</div>
+        <h3>First Access</h3>
+        <p>Get the book before it hits shelves. Waitlist members are notified on October 30, 2026 — launch day.</p>
+      </div>
+      <div class="perk-card">
+        <div class="perk-icon">🌀</div>
+        <h3>The Movement Begins with You</h3>
+        <p>Every reader who breaks their generational money patterns creates a ripple that touches a billion souls. Your name starts the wave.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Manifest X Mastermind · <a href="index.html">Home</a> · <a href="apply.html">Apply</a> · <a href="events.html">Events</a> · <a href="press.html">Press Kit</a></p>
+</footer>
+
+<script>
+  // Particles
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  function mkp() { return { x: Math.random()*canvas.width, y: Math.random()*canvas.height, r: Math.random()*1.5+0.3, dx: (Math.random()-0.5)*0.3, dy: -Math.random()*0.4-0.1, alpha: Math.random()*0.5+0.1, gold: Math.random()>0.6 }; }
+  for (let i=0;i<80;i++) particles.push(mkp());
+  function animP() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i) => {
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.gold ? `rgba(201,168,76,${p.alpha})` : `rgba(124,58,237,${p.alpha*0.6})`;
+      ctx.fill(); p.x+=p.dx; p.y+=p.dy;
+      if(p.y<-5) particles[i]={...mkp(),x:Math.random()*canvas.width,y:canvas.height+5};
+    });
+    requestAnimationFrame(animP);
+  }
+  animP();
+
+  // Waitlist form → GHL
+  document.getElementById('book-form').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('wl-btn');
+    btn.disabled = true; btn.textContent = 'Joining...';
+
+    try {
+      const res = await fetch('/.netlify/functions/book-waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name:  document.getElementById('wl-name').value,
+          email: document.getElementById('wl-email').value,
+        })
+      });
+      const result = await res.json();
+      if (result.success) {
+        document.getElementById('book-form').style.display = 'none';
+        document.getElementById('wl-success').style.display = 'block';
+      } else { throw new Error(); }
+    } catch {
+      btn.disabled = false; btn.textContent = 'Join the Waitlist — It\'s Free →';
+      alert('Something went wrong. Email miro@manifestxmastermind.com to join manually.');
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.boxShadow = window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.5)' : 'none';
+  });
+</script>
+</body>
+</html>
