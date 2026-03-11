@@ -72,12 +72,33 @@
     /* ── HERO ── */
     .hero {
       position: relative; z-index: 1;
-      min-height: 100vh;
+      min-height: 100vh; overflow: hidden;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 8rem 2rem 6rem;
-      background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(124,58,237,0.18) 0%, transparent 70%),
-                  radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
     }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to bottom, rgba(13,13,20,0.55) 0%, rgba(13,13,20,0.45) 60%, rgba(13,13,20,0.8) 100%),
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(124,58,237,0.25) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero > *:not(.hero-video-bg) { position: relative; z-index: 2; }
+    .hero-video-bg {
+      position: absolute; inset: 0; z-index: 0;
+      overflow: hidden; pointer-events: none;
+    }
+    .hero-video-bg iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 177.78vh; height: 100vh;
+      min-width: 100%; min-height: 56.25vw;
+      border: 0;
+    }
+    @media (max-width: 768px) { .hero-video-bg { display: none; } }
     .hero-tag {
       display: inline-block;
       border: 1px solid var(--glass-border);
@@ -395,6 +416,15 @@
 
 <!-- ── HERO ── -->
 <section class="hero">
+  <!-- Background video (muted autoplay, desktop only) -->
+  <div class="hero-video-bg">
+    <iframe
+      src="https://www.youtube.com/embed/vH9Fq28FQeU?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&playsinline=1&iv_load_policy=3&rel=0&playlist=vH9Fq28FQeU"
+      title="Manifest X Adventure Retreat"
+      allow="autoplay; encrypted-media"
+      loading="eager">
+    </iframe>
+  </div>
   <!-- Flower of Life Sacred Geometry -->
   <div class="fol-wrap">
     <svg class="fol-svg" viewBox="-160 -160 320 320" xmlns="http://www.w3.org/2000/svg">
@@ -749,16 +779,63 @@
       </div>
     </div>
 
-    <!-- Tommy Sobel — placeholder, video pending -->
+    <!-- Tommy Sobel -->
     <div class="wol-card">
-      <div class="wol-placeholder">
-        <div style="font-size:2rem;margin-bottom:0.75rem">🎬</div>
-        <div style="color:var(--muted);font-size:0.8rem">Video coming soon</div>
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/a4vqc99jqRs?rel=0&modestbranding=1"
+          title="How Coach Tommy 10X'd from $200 to $2000 per client"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
       </div>
       <div class="wol-body">
-        <p class="wol-quote">"One of the best decisions of my life. Built the confidence to propose to my wife, go all in on my purpose — and now my students are having the same breakthroughs."</p>
+        <p class="wol-quote">"Went from $200 per client to $2,000 — 10X'd monthly recurring revenue in 4 weeks. Now at $7K/month recurring and on track for $20K."</p>
         <div class="wol-name">Tommy Sobel</div>
-        <div class="wol-title">Belief Change Coach &amp; Theta Healer</div>
+        <div class="wol-title">CEO &amp; Founder, GoBrickNow · Digital Habits Coach</div>
+      </div>
+    </div>
+
+    <!-- Mansi -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/lX44JJtpiDI?rel=0&modestbranding=1"
+          title="Mansi — From $20K to $200K with retreats and masterminds"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Went from $20K to $200K building retreats and masterminds. The vision became real."</p>
+        <div class="wol-name">Mansi</div>
+        <div class="wol-title">Co-Founder, Abundant Tribe</div>
+      </div>
+    </div>
+
+    <!-- NFL Champ -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/YCfqah13dJM?rel=0&modestbranding=1"
+          title="NFL Champ — Money Breakthrough with Miro"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Miro The Hero — hands down the one to call for a money breakthrough."</p>
+        <div class="wol-name">NFL Champion</div>
+        <div class="wol-title">Super Bowl Champion &amp; Entrepreneur</div>
+      </div>
+    </div>
+
+    <!-- Marianne Daugherty -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/d4ng53rsNVE?rel=0&modestbranding=1"
+          title="Marianne Daugherty — 6-week sales slump to $27K in 3 weeks"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"From a 6-week sales slump to $27K in 3 weeks — from anxious and scared to abundant and aligned."</p>
+        <div class="wol-name">Marianne Daugherty</div>
+        <div class="wol-title">Entrepreneur &amp; Sales Coach</div>
       </div>
     </div>
 
