@@ -259,6 +259,45 @@
       font-weight: 600;
     }
 
+    /* ── MEDITATION ── */
+    .meditation-section {
+      text-align: center;
+      padding: 48px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .meditation-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .meditation-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      max-width: 520px;
+      margin: 0 auto 32px;
+    }
+
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      max-width: 700px;
+      margin: 0 auto;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+
     /* ── CTA SECTION ── */
     .cta-section {
       text-align: center;
@@ -402,9 +441,25 @@
       <cite>— Miro Heyink, Generational Worth</cite>
     </div>
 
+    <!-- OHANA MEDITATION -->
+    <div class="meditation-section">
+      <p class="eyebrow" style="margin-bottom:16px;">A Gift For This Moment</p>
+      <h3 class="meditation-title">The Ohana Manifesting Meditation</h3>
+      <p class="meditation-desc">Recorded on a sacred yacht retreat in Croatia. 8 minutes to shift your frequency and feel what your next chapter actually feels like from the inside.</p>
+      <div class="video-wrap">
+        <iframe
+          src="https://www.youtube.com/embed/krZdWgVprNs"
+          title="Ohana Manifesting Meditation with Miro Heyink"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
     <div class="cta-section">
       <h3>What would your <span style="color:var(--gold)">Fuck Yes</span> life look like?</h3>
-      <p>Most people see this and feel something shift. If something just moved in you — that's worth a conversation. Come feel what's possible on a Theta Thursday.</p>
+      <p>Most people see this and feel something shift. If something just moved in you, that's worth a conversation. Come feel what's possible on a Theta Thursday.</p>
       <div class="cta-buttons">
         <a href="https://luma.com/tsgi9l4f" class="btn-primary" target="_blank">Join Theta Thursday — Free →</a>
         <a href="/apply.html" class="btn-secondary">Book a Soul Aligned Strategy Session</a>
