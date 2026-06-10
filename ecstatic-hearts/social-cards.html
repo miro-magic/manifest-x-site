@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RadiantHearts Fest — Presenter Social Cards</title>
+  <meta name="description" content="Download your RadiantHearts Fest presenter card and share it to lead the Romance Revolution." />
+  <link rel="icon" href="ecstatic-hearts-logo.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --purple: #8327C4;
+      --pink: #D0006F;
+      --pink-light: #EC4899;
+      --gradient: linear-gradient(135deg, #8327C4, #D0006F);
+      --deep: #080113;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #0d0d1a;
+      color: #fff;
+      padding: 1.5rem 1rem 4rem;
+    }
+
+    /* ── HEADER ── */
+    .page-header {
+      text-align: center;
+      padding: 1.5rem 0 2rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .page-eyebrow {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--pink-light); margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 6vw, 2.6rem);
+      font-weight: 600;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .page-sub {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.7;
+    }
+
+    /* ── ROMANCE REVOLUTION MISSION BLOCK ── */
+    .mission-block {
+      background: linear-gradient(135deg, rgba(131,39,196,0.18), rgba(208,0,111,0.14));
+      border: 1px solid rgba(236,72,153,0.35);
+      border-radius: 16px;
+      padding: 1.5rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+    .mission-block .mission-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--pink-light); margin-bottom: 0.75rem;
+    }
+    .mission-block h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+      font-weight: 600; color: #fff; margin-bottom: 0.75rem;
+    }
+    .mission-block h2 em { font-style: italic; color: var(--pink-light); }
+    .mission-block p {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.75;
+      margin-bottom: 0.75rem;
+    }
+    .mission-block p:last-child { margin-bottom: 0; }
+
+    /* ── SUGGESTED CAPTION ── */
+    .caption-block {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(131,39,196,0.3);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      max-width: 680px;
+      margin: 0 auto 2rem;
+    }
+    .caption-block .caption-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.6rem;
+    }
+    .caption-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.65; margin-bottom: 1rem;
+    }
+    .caption-tags {
+      font-size: 0.78rem; color: var(--pink-light);
+      margin-bottom: 1rem; line-height: 1.6;
+    }
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: var(--gradient); color: #fff;
+      border: none; border-radius: 999px;
+      font-family: 'Jost', sans-serif; font-size: 0.8rem; font-weight: 600;
+      padding: 0.6rem 1.4rem; cursor: pointer;
+      transition: opacity 0.2s, transform 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .copy-btn:active { transform: scale(0.97); }
+    .copy-btn.copied { background: linear-gradient(135deg, #10b981, #059669); }
+
+    /* ── HOW TO SHARE ── */
+    .how-to-share {
+      background: rgba(131,39,196,0.1);
+      border: 1px solid rgba(131,39,196,0.25);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      max-width: 680px;
+      margin: 0 auto 2.5rem;
+    }
+    .how-to-share .share-label {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--pink-light); margin-bottom: 1rem;
+    }
+    .share-steps {
+      display: flex; flex-direction: column; gap: 0.65rem;
+    }
+    .share-step {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+    }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; font-weight: 700; color: #fff; flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+    .step-text {
+      font-size: 0.84rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 1.55;
+    }
+    .step-text strong { color: #fff; font-weight: 600; }
+    .device-note {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.38);
+      margin-top: 0.9rem;
+      line-height: 1.55;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 0.9rem;
+    }
+
+    /* ── GRID ── */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 1.25rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    @media(max-width: 400px) {
+      .grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+      body { padding: 1rem 0.75rem 3rem; }
+    }
+
+    /* ── CARD WRAPPER ── */
+    .card-wrap {
+      cursor: pointer;
+      transition: transform 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-wrap:hover { transform: scale(1.02); }
+    .card-wrap:active { transform: scale(0.98); }
+    .card-wrap label {
+      display: block;
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    /* THE CARD — 1:1 square */
+    .card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--deep);
+    }
+    .card-photo {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top center;
+    }
+    .card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,1,19,0.15) 0%,
+        rgba(8,1,19,0.0) 30%,
+        rgba(8,1,19,0.55) 65%,
+        rgba(8,1,19,0.92) 100%
+      );
+    }
+    .card-top {
+      position: absolute; top: 0; left: 0; right: 0;
+      padding: 6% 7%;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .card-logo {
+      height: 9%; max-height: 36px; min-height: 20px;
+      width: auto; mix-blend-mode: screen;
+    }
+    .card-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.6rem, 2.2%, 0.9rem);
+      font-weight: 600; color: #fff;
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+    }
+    .card-brand span { color: #EC4899; }
+    .card-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 5% 7% 7%;
+    }
+    .card-eyebrow {
+      font-size: clamp(0.4rem, 1.5%, 0.62rem);
+      font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #EC4899;
+      margin-bottom: 3%;
+      text-shadow: 0 0 12px rgba(236,72,153,0.5);
+    }
+    .card-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 5.5%, 2rem);
+      font-weight: 600; line-height: 1.1; color: #fff;
+      margin-bottom: 3%;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.8);
+    }
+    .card-headline em { font-style: italic; color: #EC4899; }
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.1rem, 6.5%, 2.4rem);
+      font-weight: 700; color: #fff;
+      line-height: 1.0; margin-bottom: 4%;
+      text-shadow: 0 2px 24px rgba(0,0,0,0.9);
+    }
+    .card-details {
+      display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+    }
+    .card-pill {
+      font-size: clamp(0.4rem, 1.4%, 0.6rem);
+      font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; padding: 2% 4%;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .card-pill-gradient { background: var(--gradient); color: #fff; }
+    .card-pill-outline { border: 1px solid rgba(255,255,255,0.5); color: rgba(255,255,255,0.85); }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(8,1,19,0.97);
+      align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.25rem; padding: 1.25rem;
+      overscroll-behavior: contain;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-card {
+      position: relative;
+      width: min(88vw, 88vh, 540px);
+      height: min(88vw, 88vh, 540px);
+      border-radius: 18px; overflow: hidden;
+      box-shadow: 0 0 80px rgba(131,39,196,0.4), 0 0 160px rgba(208,0,111,0.2);
+    }
+    .lightbox-actions {
+      display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
+    }
+    .lightbox-btn {
+      padding: 0.75rem 1.5rem; border-radius: 999px;
+      font-family: 'Jost', sans-serif; font-size: 0.85rem;
+      font-weight: 600; cursor: pointer; border: none;
+      transition: opacity 0.2s; min-width: 80px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .lightbox-btn:active { opacity: 0.75; }
+    .btn-close { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-prev, .btn-next { background: var(--gradient); color: #fff; }
+    .lightbox-save-hint {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      line-height: 1.55;
+      max-width: 300px;
+    }
+    .lightbox-save-hint strong { color: var(--pink-light); }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="page-eyebrow">RadiantHearts Fest · Austin, Texas · Dec 4–6, 2026</div>
+    <h1>Your Presenter<br>Social Cards</h1>
+    <p class="page-sub">Tap any card below to open it full-screen, then save &amp; share.</p>
+  </div>
+
+  <!-- ROMANCE REVOLUTION MISSION -->
+  <div class="mission-block">
+    <div class="mission-label">🌹 The Movement</div>
+    <h2>Together We Lead the<br><em>Romance Revolution.</em></h2>
+    <p>
+      Every time you share your card, tag a fellow presenter, repost someone else's story,
+      or use the caption below — you are actively advancing a movement.
+    </p>
+    <p>
+      Sharing, reposting, and tagging each other is how we elevate each other's brands
+      and carry this mission forward. When we show up together publicly,
+      we grow together. The Romance Revolution wins when we move as one.
+    </p>
+    <p style="color:rgba(255,255,255,0.5);font-size:0.8rem">
+      Use <strong style="color:var(--pink-light)">#RadiantHeartsFest</strong> &nbsp;·&nbsp;
+      <strong style="color:var(--pink-light)">#RomanceRevolution</strong> &nbsp;·&nbsp;
+      <strong style="color:var(--pink-light)">#AustinTantra</strong> &nbsp;·&nbsp;
+      Tag <strong style="color:var(--pink-light)">@ecstatichearts</strong>
+    </p>
+  </div>
+
+  <!-- SUGGESTED CAPTION -->
+  <div class="caption-block">
+    <div class="caption-label">📋 Suggested Caption — tap to copy</div>
+    <p class="caption-text" id="captionText">
+      "See me lead the Romance Revolution at RadiantHearts Fest alongside some amazing presenters — link in bio 🌹"
+    </p>
+    <p class="caption-tags">#RadiantHeartsFest #RomanceRevolution #AustinTantra #EcstaticHearts #ConsciousLove</p>
+    <button class="copy-btn" id="copyBtn" onclick="copyCaption()">
+      <span id="copyIcon">📋</span> <span id="copyLabel">Copy Caption</span>
+    </button>
+  </div>
+
+  <!-- HOW TO SHARE -->
+  <div class="how-to-share">
+    <div class="share-label">📱 How to Save &amp; Share</div>
+    <div class="share-steps">
+      <div class="share-step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Tap your card</strong> below to open it full-screen.</div>
+      </div>
+      <div class="share-step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>Save to your phone:</strong> on iPhone, press the Home + Power buttons (or use the Screenshot button). On Android, press Power + Volume Down.
+        </div>
+      </div>
+      <div class="share-step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>Post to Instagram or Facebook</strong> as a Story or Feed post. Use the caption above and tag your fellow presenters!
+        </div>
+      </div>
+      <div class="share-step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          <strong>Repost &amp; tag</strong> — when you see another presenter share their card, repost it and tag them. We rise together.
+        </div>
+      </div>
+    </div>
+    <p class="device-note">
+      On desktop? Cmd+Shift+4 (Mac) · Windows+Shift+S (PC) to screenshot the full-screen card.
+      Or right-click → Save Image As on Chrome.
+    </p>
+  </div>
+
+  <!-- CARD GRID -->
+  <div class="grid" id="card-grid">
+    <!-- cards injected by JS -->
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-card" id="lightbox-card"></div>
+    <div class="lightbox-actions">
+      <button class="lightbox-btn btn-prev" onclick="shiftCard(-1)">← Prev</button>
+      <button class="lightbox-btn btn-close" onclick="closeLightbox()">✕ Close</button>
+      <button class="lightbox-btn btn-next" onclick="shiftCard(1)">Next →</button>
+    </div>
+    <p class="lightbox-save-hint">
+      <strong>iPhone:</strong> Home + Power button &nbsp;·&nbsp;
+      <strong>Android:</strong> Power + Vol Down<br>
+      Then post directly to Instagram or Facebook
+    </p>
+  </div>
+
+  <script>
+    const presenters = [
+      { file: 'scottieo-mcclure',              name: 'ScottieO McClure',              role: 'Festival Founder & Host' },
+      { file: 'amaya-shiva',                   name: 'Amaya Shiva',                   role: 'Presenter' },
+      { file: 'mikaal-bates',                  name: 'Mikaal Bates',                  role: 'Presenter' },
+      { file: 'rina-trevi',                    name: 'Rina Trevi',                    role: 'Presenter' },
+      { file: 'naughty-monkey',                name: 'Naughty Monkey',                role: 'Presenter' },
+      { file: 'lea-benavides',                 name: 'Lea Benavides',                 role: 'Presenter' },
+      { file: 'orion',                         name: 'Orion',                         role: 'Presenter' },
+      { file: 'kanixa-satori',                 name: 'Kanixa Satori',                 role: 'Presenter' },
+      { file: 'dala',                          name: 'Dala',                          role: 'Presenter' },
+      { file: 'chelsae-zirna',                 name: 'Chelsae Zirna',                 role: 'Presenter' },
+      { file: 'julia-vieau',                   name: 'Julia Vieau',                   role: 'Presenter' },
+      { file: 'tony-and-cris-hatch',           name: 'Tony & Cris Hatch',             role: 'Presenters' },
+      { file: 'sharon-scott',                  name: 'Sharon Scott',                  role: 'Presenter' },
+      { file: 'ben-raya-and-larinda-michelle', name: 'Ben Raya & Larinda Michelle',   role: 'Presenters' },
+      { file: 'samantha-marvels',              name: 'Samantha Marvels',              role: 'Presenter' },
+    ];
+
+    // ─────────────────────────────────────────────────────
+    // TO SWAP A PRESENTER:
+    //   1. Add their photo to the /presenters/ folder as
+    //      firstname-lastname.jpg  (or .png)
+    //   2. Add a new entry to the array above:
+    //      { file: 'firstname-lastname', name: 'Full Name', role: 'Presenter' }
+    //   3. To remove, delete that line from the array.
+    //   4. Re-deploy the site (npx netlify deploy --prod --dir=.)
+    // ─────────────────────────────────────────────────────
+
+    function imgSrc(file) {
+      return `presenters/${file}.jpg`;
+    }
+
+    function buildCard(p) {
+      const wrap = document.createElement('div');
+      wrap.className = 'card';
+      wrap.innerHTML = `
+        <img class="card-photo" src="${imgSrc(p.file)}"
+             onerror="this.src='presenters/${p.file}.png'"
+             alt="${p.name}">
+        <div class="card-overlay"></div>
+        <div class="card-top">
+          <img class="card-logo" src="ecstatic-hearts-logo.png" alt="Ecstatic Hearts">
+          <span class="card-brand">Ecstatic <span>Hearts</span></span>
+        </div>
+        <div class="card-bottom">
+          <div class="card-eyebrow">Leading the Romance Revolution at</div>
+          <div class="card-headline"><em>RadiantHearts</em> Fest</div>
+          <div class="card-name">${p.name}</div>
+          <div class="card-details">
+            <span class="card-pill card-pill-gradient">Dec 4–6, 2026</span>
+            <span class="card-pill card-pill-outline">📍 Austin, Texas</span>
+          </div>
+        </div>
+      `;
+      return wrap;
+    }
+
+    const grid = document.getElementById('card-grid');
+    let currentIndex = 0;
+
+    presenters.forEach((p, i) => {
+      const outer = document.createElement('div');
+      outer.className = 'card-wrap';
+      outer.id = p.file;
+      const lbl = document.createElement('label');
+      lbl.textContent = p.name;
+      outer.appendChild(lbl);
+      outer.appendChild(buildCard(p));
+      outer.addEventListener('click', () => openLightbox(i));
+      grid.appendChild(outer);
+    });
+
+    // auto-open card when arriving via URL hash (e.g. social-cards.html#scottieo-mcclure)
+    if (location.hash) {
+      const idx = presenters.findIndex(p => p.file === location.hash.slice(1));
+      if (idx >= 0) setTimeout(() => openLightbox(idx), 150);
+    }
+
+    function openLightbox(index) {
+      currentIndex = index;
+      renderLightboxCard();
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function shiftCard(dir) {
+      currentIndex = (currentIndex + dir + presenters.length) % presenters.length;
+      renderLightboxCard();
+    }
+
+    function renderLightboxCard() {
+      const container = document.getElementById('lightbox-card');
+      container.innerHTML = '';
+      container.appendChild(buildCard(presenters[currentIndex]));
+    }
+
+    // close on backdrop
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    // keyboard nav
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') shiftCard(1);
+      if (e.key === 'ArrowLeft') shiftCard(-1);
+    });
+
+    // swipe support for mobile
+    let touchStartX = 0;
+    document.getElementById('lightbox').addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+    document.getElementById('lightbox').addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].clientX;
+      if (Math.abs(diff) > 50) shiftCard(diff > 0 ? 1 : -1);
+    }, { passive: true });
+
+    // copy caption
+    function copyCaption() {
+      const text = document.getElementById('captionText').textContent.trim()
+        + '\n\n#RadiantHeartsFest #RomanceRevolution #AustinTantra #EcstaticHearts #ConsciousLove';
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const lbl = document.getElementById('copyLabel');
+        btn.classList.add('copied');
+        lbl.textContent = 'Copied!';
+        setTimeout(() => { btn.classList.remove('copied'); lbl.textContent = 'Copy Caption'; }, 2500);
+      }).catch(() => {
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+        document.getElementById('copyLabel').textContent = 'Copied!';
+        setTimeout(() => { document.getElementById('copyLabel').textContent = 'Copy Caption'; }, 2500);
+      });
+    }
+  </script>
+
+</body>
+</html>

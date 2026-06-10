@@ -1,0 +1,2265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ⚠️ Festival name TBD — update title once ScottieO decides -->
+  <title>Radiant Hearts Fest - Austin · Dec 4–6, 2026 | Ecstatic Hearts</title>
+  <meta name="description" content="Three days in Austin that will change how you love, connect, and feel alive. Radiant Hearts Fest - Austin — Dec 4–6, 2026." />
+  <link rel="icon" href="ecstatic-hearts-logo.png" type="image/png" />
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Radiant Hearts Fest - Austin · Dec 4–6, 2026 | Ecstatic Hearts" />
+  <meta property="og:description" content="Three days in Austin that will change how you love, connect, and feel alive. Community oriented. Creative. Alive." />
+  <meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/62bdad5b6a06017c25a469c4/1656597857849-E6X3708KZ5QKVG01IRRQ/3.jpeg" />
+  <meta property="og:url" content="https://manifestxmastermind.com/ecstatic-hearts/festival" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ecstatic Hearts" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Radiant Hearts Fest - Austin · Dec 4–6, 2026" />
+  <meta name="twitter:description" content="Three days in Austin that will change how you love, connect, and feel alive." />
+  <meta name="twitter:image" content="https://images.squarespace-cdn.com/content/v1/62bdad5b6a06017c25a469c4/1656597857849-E6X3708KZ5QKVG01IRRQ/3.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── ECSTATIC HEARTS — ScottieO's actual brand ──
+       Purple → Pink · White · Enchanted
+       ZERO ManifestX tokens. */
+    :root {
+      --purple:       #6B1D4A;
+      --purple-light: #9B4F6E;
+      --purple-deep:  #4A1232;
+      --pink:         #B3123D;
+      --pink-light:   #D4AF37;
+      --pink-deep:    #8B0D2E;
+      --gradient:     linear-gradient(135deg, #6B1D4A, #B3123D);
+      --gradient-45:  linear-gradient(45deg,  #6B1D4A, #B3123D);
+      --gradient-v:   linear-gradient(180deg, #6B1D4A, #B3123D);
+      --deep:         #080113;
+      --deep2:        #100120;
+      --soft:         #FDF7F0;
+      --soft-deep:    #F3E6C7;
+      --text-dark:    #1A0A12;
+      --text-muted:   #8B5A5A;
+      --white:        #FFFFFF;
+      --light:        #FFFFFF;  /* alias used in gallery/partners headings */
+      --white-75:     rgba(255,255,255,0.75);
+      --white-50:     rgba(255,255,255,0.5);
+      --white-15:     rgba(255,255,255,0.15);
+      --glass:        rgba(255,255,255,0.07);
+      --glass-p:      rgba(107,29,74,0.12);
+      --border:       rgba(255,255,255,0.13);
+      --border-p:     rgba(107,29,74,0.45);
+      --border-pk:    rgba(212,175,55,0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Jost', sans-serif; background: var(--soft); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
+
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; font-weight: 600; }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    @keyframes shimmer {
+      0%   { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, #B3123D 0%, #D4AF37 40%, #B3123D 80%, #D4AF37 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    .section-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--pink); margin-bottom: 1rem;
+    }
+    .rule { width: 48px; height: 2px; background: var(--gradient); margin: 1.25rem 0; }
+    .rule-center { margin: 1.25rem auto; }
+
+    .btn-primary {
+      display: inline-block; padding: 1rem 2.2rem;
+      border-radius: 999px; font-family: 'Jost', sans-serif;
+      font-size: 0.9rem; font-weight: 600; letter-spacing: 0.04em;
+      text-decoration: none; cursor: pointer;
+      background: var(--gradient);
+      color: #fff;
+      border: none;
+      box-shadow: 0 4px 28px rgba(179,18,61,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 36px rgba(179,18,61,0.55), 0 8px 36px rgba(107,29,74,0.3); }
+
+    .btn-outline {
+      display: inline-block; padding: 0.9rem 2rem;
+      border-radius: 999px; font-family: 'Jost', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      text-decoration: none; cursor: pointer;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      border: 1.5px solid rgba(255,255,255,0.3);
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); color: #fff; }
+
+    /* ── ENCHANTED FX ── */
+    @keyframes float-orb {
+      0%   { transform: translate(0,0)      scale(1);    opacity: 0.45; }
+      33%  { transform: translate(40px,-55px) scale(1.1); opacity: 0.62; }
+      66%  { transform: translate(-25px,30px) scale(0.9); opacity: 0.38; }
+      100% { transform: translate(0,0)      scale(1);    opacity: 0.45; }
+    }
+    @keyframes pulse-slow {
+      0%,100% { opacity: 0.5; transform: scale(1); }
+      50%     { opacity: 0.8; transform: scale(1.04); }
+    }
+    .orb {
+      position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+      filter: blur(70px); animation: float-orb linear infinite;
+    }
+    .orb-purple { background: radial-gradient(circle, rgba(107,29,74,0.75), transparent 70%); }
+    .orb-pink   { background: radial-gradient(circle, rgba(179,18,61,0.65),  transparent 70%); }
+    .orb-lav    { background: radial-gradient(circle, rgba(168,85,247,0.55),  transparent 70%); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2.5rem;
+      background: rgba(8,1,19,0.92);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(107,29,74,0.25);
+    }
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;
+      font-weight: 600; color: #fff; text-decoration: none; letter-spacing: 0.04em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a { font-size: 0.82rem; font-weight: 500; color: rgba(255,255,255,0.7); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      padding: 0.55rem 1.4rem; border-radius: 999px;
+      background: var(--gradient); color: #fff !important;
+      font-size: 0.82rem; font-weight: 600;
+      box-shadow: 0 2px 16px rgba(179,18,61,0.4);
+    }
+    @media(max-width:700px) {
+      nav { padding: 0.9rem 1.25rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+    @media(max-width:640px) {
+      .hero-content { padding: 7rem 1.5rem 4rem; }
+      .hero-title { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+      .hero-sub { font-size: 0.95rem; }
+      .hero-sub br { display: none; }
+      .hero-details { gap: 0.75rem; font-size: 0.78rem; flex-direction: column; align-items: center; }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      #hero .orb { display: none; }
+      .invest-inner > div[style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      /* Heart poster as CSS fallback — shows instantly before video loads,
+         and persists on low-bandwidth / autoplay-blocked devices */
+      background: var(--deep) url('heart-hero-poster.jpg') center center / cover no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    #hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 1; pointer-events: none;
+    }
+    #hero-overlay {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,1,19,0.45) 0%,
+        rgba(8,1,19,0.2) 40%,
+        rgba(8,1,19,0.55) 100%
+      );
+    }
+    .hero-content {
+      position: relative; z-index: 3; text-align: center;
+      padding: 10rem 2rem 6rem; max-width: 860px; margin: 0 auto;
+    }
+    .festival-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+      color: rgba(255,255,255,0.6); margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 999px;
+      padding: 0.45rem 1.2rem;
+    }
+    .festival-eyebrow span { color: var(--pink-light); }
+    .hero-title {
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      color: #fff; line-height: 1.0; margin-bottom: 1rem;
+      text-shadow: 0 0 80px rgba(179,18,61,0.3), 0 0 160px rgba(107,29,74,0.2);
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(255,250,255,0.7);
+      max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.85;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 3rem; }
+    .hero-details {
+      display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;
+      font-size: 0.8rem; color: rgba(255,255,255,0.5); letter-spacing: 0.06em;
+    }
+    .hero-details span { display: flex; align-items: center; gap: 0.4rem; }
+
+    /* ── ESSENCE STRIP ── */
+    #essence {
+      background: var(--gradient);
+      padding: 1.25rem 2rem;
+      overflow: hidden;
+    }
+    .essence-track {
+      display: flex; gap: 3rem; align-items: center;
+      white-space: nowrap;
+      animation: scroll-essence 18s linear infinite;
+    }
+    @keyframes scroll-essence {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .essence-word {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 500; color: rgba(255,255,255,0.9);
+      letter-spacing: 0.08em; flex-shrink: 0;
+    }
+    .essence-dot { color: rgba(255,255,255,0.4); flex-shrink: 0; font-size: 0.5rem; }
+
+    /* ── WHAT IS THIS ── */
+    #what {
+      padding: 7rem 2rem;
+      background: var(--soft);
+    }
+    .what-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .what-text h2 { font-size: clamp(2rem,4vw,3.2rem); color: var(--text-dark); margin-bottom: 1rem; }
+    .what-text p { font-size: 0.97rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 1.25rem; }
+    .what-photo { position: relative; }
+    .what-photo img { width: 100%; height: 440px; object-fit: cover; border-radius: 24px; display: block; }
+    @media(max-width:768px) {
+      .what-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .what-photo img { height: 280px; }
+    }
+
+    /* ── THE EXPERIENCE (3-DAY ARC) ── */
+    #experience {
+      padding: 7rem 2rem;
+      background: var(--deep);
+      position: relative; overflow: hidden;
+    }
+    .experience-header { text-align: center; max-width: 680px; margin: 0 auto 4rem; }
+    .experience-header h2 { font-size: clamp(2rem,4vw,3.2rem); color: #fff; margin-bottom: 1rem; }
+    .experience-header p { font-size: 1rem; color: rgba(255,250,255,0.6); line-height: 1.85; }
+    .day-cards {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+      max-width: 1060px; margin: 0 auto;
+    }
+    .day-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(107,29,74,0.3);
+      border-radius: 20px; padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .day-card:hover { border-color: rgba(179,18,61,0.5); transform: translateY(-4px); }
+    .day-num {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--gradient); display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: #fff;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 20px rgba(179,18,61,0.4);
+    }
+    .day-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pink-light); margin-bottom: 0.5rem; }
+    .day-card h3 { font-size: 1.3rem; color: #fff; margin-bottom: 0.75rem; font-weight: 600; }
+    .day-card p { font-size: 0.88rem; color: rgba(255,250,255,0.6); line-height: 1.8; }
+    @media(max-width:768px) { .day-cards { grid-template-columns: 1fr; } }
+
+    /* ── PHOTO STRIP ── */
+    .photo-strip {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 6px; max-width: 100%;
+    }
+    .photo-strip img { width: 100%; height: 240px; object-fit: cover; display: block; transition: transform 0.4s; }
+    .photo-strip img:hover { transform: scale(1.03); }
+    @media(max-width:640px) {
+      .photo-strip { grid-template-columns: 1fr 1fr; }
+      .photo-strip img { height: 160px; }
+    }
+
+    /* ── WHO THIS IS FOR ── */
+    #who {
+      padding: 7rem 2rem;
+      background: var(--soft-deep);
+    }
+    .who-inner { max-width: 860px; margin: 0 auto; text-align: center; }
+    .who-inner h2 { font-size: clamp(2rem,4vw,3rem); color: var(--text-dark); margin-bottom: 1rem; }
+    .who-inner > p { font-size: 0.97rem; color: var(--text-muted); max-width: 580px; margin: 0 auto 3rem; line-height: 1.85; }
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; text-align: left; }
+    .who-card {
+      background: #fff; border: 1px solid rgba(107,29,74,0.15);
+      border-radius: 20px; padding: 2rem;
+    }
+    .who-card.for-you { border-color: rgba(107,29,74,0.3); }
+    .who-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-dark); }
+    .who-card h4.for { color: var(--purple); }
+    .who-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .who-list li { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; display: flex; align-items: flex-start; gap: 0.6rem; }
+    .marker-x   { color: rgba(26,1,42,0.25); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+    .marker-yes { color: var(--pink); font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+    @media(max-width:640px) { .who-grid { grid-template-columns: 1fr; } }
+
+    /* ── WALL OF LOVE ── */
+    #love {
+      padding: 7rem 2rem;
+      background: var(--soft);
+    }
+    .love-header { text-align: center; margin-bottom: 4rem; }
+    .love-header h2 { font-size: clamp(2rem,4vw,3.2rem); color: var(--text-dark); margin-bottom: 1rem; }
+    .love-header p { font-size: 1rem; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.8; }
+    .video-wrap {
+      max-width: 800px; margin: 0 auto 2.5rem;
+    }
+    .video-embed {
+      position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--border-p);
+      box-shadow: 0 20px 60px rgba(107,29,74,0.3);
+    }
+    .video-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .video-pull {
+      margin-top: 1.75rem; padding: 1.5rem 2rem;
+      background: rgba(107,29,74,0.06);
+      border-left: 3px solid var(--pink);
+      border-radius: 0 12px 12px 0;
+    }
+    .video-pull blockquote { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--text-dark); line-height: 1.7; margin-bottom: 0.6rem; }
+    .video-pull cite { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); font-style: normal; }
+
+    .testimonials {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+      max-width: 1060px; margin: 3rem auto 0;
+    }
+    .t-card {
+      background: #fff; border: 1px solid rgba(107,29,74,0.12);
+      border-radius: 16px; padding: 1.75rem;
+    }
+    .t-avatar { width: 48px; height: 48px; border-radius: 50%; overflow: hidden; margin-bottom: 1rem; border: 2px solid var(--border-pk); }
+    .t-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .t-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-style: italic; color: var(--text-dark); line-height: 1.7; margin-bottom: 0.75rem; }
+    .t-name { font-size: 0.78rem; font-weight: 700; color: var(--purple); letter-spacing: 0.04em; }
+    .t-tag { font-size: 0.72rem; color: var(--text-muted); }
+    @media(max-width:900px) { .testimonials { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:600px) { .testimonials { grid-template-columns: 1fr; } }
+
+    /* ── COMMUNITY / SOUL FAMILY ── */
+    #community {
+      padding: 7rem 2rem;
+      background: var(--deep);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .community-inner { max-width: 760px; margin: 0 auto; position: relative; z-index: 1; }
+    .community-inner h2 { font-size: clamp(2.2rem,4.5vw,3.8rem); color: #fff; margin-bottom: 1.5rem; }
+    .community-inner h2 em { font-style: italic; color: var(--pink-light); }
+    .community-inner p { font-size: 1rem; color: rgba(255,250,255,0.65); line-height: 1.95; margin-bottom: 1.5rem; }
+    .community-inner p strong { color: rgba(255,250,255,0.9); font-weight: 500; }
+    .soul-words { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2.5rem; }
+    .soul-word {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 999px; padding: 0.5rem 1.25rem;
+      font-size: 0.88rem; color: rgba(255,255,255,0.8);
+      font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic;
+    }
+
+    /* ── NAME THE FESTIVAL (Build It In Public) ── */
+    #name-poll {
+      padding: 6rem 2rem;
+      background: var(--gradient);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #name-poll::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 70% at 50% 50%, rgba(255,255,255,0.08), transparent 70%);
+      pointer-events: none;
+    }
+    .poll-inner { max-width: 680px; margin: 0 auto; position: relative; z-index: 1; }
+    .poll-inner h2 { font-size: clamp(2rem,4vw,3rem); color: #fff; margin-bottom: 1rem; line-height: 1.15; }
+    .poll-inner p { font-size: 1rem; color: rgba(255,255,255,0.85); line-height: 1.85; margin-bottom: 2rem; }
+    .poll-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2rem; text-align: left; }
+    .poll-option {
+      background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 12px; padding: 1rem 1.25rem; cursor: pointer;
+      display: flex; align-items: center; gap: 1rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .poll-option:hover { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.5); }
+    .poll-option.selected { background: rgba(255,255,255,0.25); border-color: #fff; }
+    .poll-radio {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.7);
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .poll-option.selected .poll-radio { background: #fff; border-color: #fff; }
+    .poll-option.selected .poll-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
+    .poll-label { font-size: 0.95rem; font-weight: 500; color: #fff; }
+    .poll-label span { display: block; font-size: 0.78rem; color: rgba(255,255,255,0.65); font-weight: 400; margin-top: 0.2rem; }
+    .poll-write-in {
+      width: 100%; padding: 1rem 1.25rem;
+      background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.3);
+      border-radius: 12px; color: #fff; font-family: 'Jost', sans-serif; font-size: 0.95rem;
+    }
+    .poll-write-in::placeholder { color: rgba(255,255,255,0.5); }
+    .poll-write-in:focus { outline: none; border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.2); }
+    .poll-submit {
+      margin-top: 1.5rem;
+      background: #fff; color: var(--purple);
+      border: none; padding: 1rem 2.5rem;
+      border-radius: 999px; font-family: 'Jost', sans-serif;
+      font-size: 0.95rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .poll-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+    .poll-success { display: none; font-size: 1.1rem; color: #fff; font-family: 'Cormorant Garamond', serif; font-style: italic; }
+
+    /* ── INVESTMENT ── */
+    #invest {
+      padding: 7rem 2rem;
+      background: linear-gradient(180deg, var(--deep2), var(--deep));
+      text-align: center;
+    }
+    .invest-inner { max-width: 640px; margin: 0 auto; }
+    .invest-inner h2 { font-size: clamp(2rem,4vw,3rem); color: #fff; margin-bottom: 1rem; }
+    .invest-inner > p { font-size: 1rem; color: rgba(255,250,255,0.6); line-height: 1.85; margin-bottom: 3rem; }
+    .invest-card {
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(107,29,74,0.4);
+      border-radius: 24px; padding: 3rem 2.5rem;
+      position: relative;
+    }
+    .invest-card::before {
+      content: ''; position: absolute; inset: -1.5px;
+      border-radius: 24px;
+      background: var(--gradient);
+      z-index: -1; opacity: 0.4;
+    }
+    .invest-event { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink-light); margin-bottom: 0.75rem; }
+    .invest-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem,3vw,2.6rem); color: #fff; margin-bottom: 0.5rem; font-weight: 600; }
+    .invest-when { font-size: 0.88rem; color: rgba(255,250,255,0.5); margin-bottom: 2rem; }
+    .invest-includes {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1.5rem;
+      background: rgba(107,29,74,0.08); border: 1px solid rgba(107,29,74,0.2);
+      border-radius: 12px; padding: 1.25rem 1.5rem; text-align: left; margin-bottom: 2rem;
+    }
+    .invest-includes-label { grid-column: span 2; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple-light); margin-bottom: 0.5rem; }
+    .invest-item { font-size: 0.82rem; color: rgba(255,250,255,0.7); }
+    @media(max-width:480px) { .invest-includes { grid-template-columns: 1fr; } }
+    .invest-note { margin-top: 1.25rem; font-size: 0.78rem; color: rgba(255,250,255,0.45); line-height: 1.6; }
+
+    /* ── FAQ ── */
+    #faq {
+      padding: 7rem 2rem;
+      background: var(--soft-deep);
+    }
+    .faq-inner { max-width: 860px; margin: 0 auto; }
+    .faq-inner h2 { font-size: clamp(2rem,4vw,3rem); color: var(--text-dark); text-align: center; margin-bottom: 0.75rem; }
+    .faq-inner > p { text-align: center; color: var(--text-muted); font-size: 0.95rem; margin-bottom: 3rem; }
+    .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .faq-item { background: #fff; border: 1px solid rgba(107,29,74,0.12); border-radius: 16px; padding: 1.75rem; }
+    .faq-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.75rem; line-height: 1.3; }
+    .faq-item p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+    @media(max-width:640px) { .faq-grid { grid-template-columns: 1fr; } }
+
+    /* ── CTA (Heart Close) ── */
+    #cta {
+      padding: 9rem 2rem;
+      background: var(--deep);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-inner { max-width: 700px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-inner h2 { font-size: clamp(2.5rem,5vw,4rem); color: #fff; line-height: 1.1; margin-bottom: 1.5rem; }
+    .cta-inner h2 em { font-style: italic; color: var(--pink-light); }
+    .cta-inner p { font-size: 1rem; color: rgba(255,250,255,0.65); line-height: 1.9; margin-bottom: 2.5rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .cta-sub { margin-top: 1.5rem; font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+
+    /* ── LAYOUT CONTAINERS ── */
+    .container        { max-width: 1080px; margin: 0 auto; padding: 0 2rem; }
+    .container-narrow { max-width: 760px;  margin: 0 auto; padding: 0 2rem; }
+    .container-wide   { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep);
+      border-top: 1px solid rgba(107,29,74,0.15);
+      padding: 3.5rem 2rem; text-align: center;
+    }
+    .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: #fff; margin-bottom: 0.5rem; }
+    footer p { font-size: 0.8rem; color: rgba(255,255,255,0.35); line-height: 1.8; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin: 1.25rem 0; }
+    .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="mainNav">
+  <a href="https://www.ecstatichearts.com" class="nav-brand">
+    <img src="rhf-logo-new.svg" alt="Radiant Hearts Fest" style="height:clamp(52px,8vw,80px);width:auto;display:block;mix-blend-mode:multiply">
+  </a>
+  <div class="nav-links">
+    <a href="#experience">The Experience</a>
+    <a href="#love">Stories</a>
+    <a href="#invest">Tickets</a>
+    <a href="#invest" class="nav-cta">Reserve Your Spot →</a>
+  </div>
+</nav>
+
+
+<!-- ══ HERO — 3D Glass Exploding Heart ══ -->
+<section id="hero">
+  <!-- Hero video -->
+  <video id="hero-video" autoplay muted loop playsinline webkit-playsinline
+         preload="auto"
+         poster="heart-hero-poster.jpg">
+    <source src="heart-hero.mp4" type="video/mp4">
+  </video>
+  <div id="hero-overlay"></div>
+
+  <!-- Enchanted orbs behind content -->
+  <div class="orb orb-purple" style="width:500px;height:500px;top:-100px;left:-80px;animation-duration:14s"></div>
+  <div class="orb orb-pink"   style="width:400px;height:400px;bottom:0;right:-80px;animation-duration:10s;animation-delay:5s"></div>
+
+  <div class="hero-content">
+    <div class="festival-eyebrow">
+      🌹 &nbsp; Austin, Texas &nbsp;·&nbsp; <span>Dec 4–6, 2026</span>
+    </div>
+
+    <h1 class="hero-title">
+      <span class="shimmer-text">Radiant Hearts</span><br>
+      Fest Austin
+    </h1>
+
+    <p class="hero-sub" style="font-size:clamp(1.15rem,2.4vw,1.5rem);font-style:italic;margin-bottom:0.75rem">
+      Experience Euphoria that Elevates Everything
+    </p>
+    <p class="hero-sub" style="font-size:clamp(0.9rem,1.6vw,1.05rem);opacity:0.82;font-style:normal;max-width:580px">
+      An immersive transformational festival for open-minded adults seeking deeper connection,
+      authentic attraction, elevated vitality, and more fulfilling relationships.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="#invest" class="btn-primary">Get Your Ticket →</a>
+      <a href="#experience" class="btn-outline">What to Expect ↓</a>
+    </div>
+
+    <div class="hero-details">
+      <span>📍 Austin, Texas</span>
+      <span>📅 December 4–6, 2026</span>
+      <span>🎉 Play Party Dec 7</span>
+      <span>✦ Limited Attendance</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ ESSENCE STRIP — scrolling brand words ══ -->
+<div id="essence" aria-hidden="true">
+  <div class="essence-track">
+    <!-- duplicated for seamless loop -->
+    <span class="essence-word">Love</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Unity</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Intimacy</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Deep Connection</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Authenticity</span><span class="essence-dot">◆</span>
+    <span class="essence-word">The Divine Within</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Soul Family</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Being Seen</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Love</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Unity</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Intimacy</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Deep Connection</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Authenticity</span><span class="essence-dot">◆</span>
+    <span class="essence-word">The Divine Within</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Soul Family</span><span class="essence-dot">◆</span>
+    <span class="essence-word">Being Seen</span><span class="essence-dot">◆</span>
+  </div>
+</div>
+
+
+<!-- ══ WHAT IS THIS ══ -->
+<section id="what">
+  <!-- Photo mosaic leads the section -->
+  <div style="max-width:960px;margin:0 auto 3rem;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0.5rem;height:300px;border-radius:20px;overflow:hidden">
+    <img src="2%20pic.webp" alt="Radiant Hearts community — connection and presence" style="width:100%;height:100%;object-fit:cover;object-position:center" loading="lazy">
+    <img src="4pic.webp" alt="Authentic relating at Radiant Hearts" style="width:100%;height:100%;object-fit:cover;object-position:center" loading="lazy">
+    <img src="Presenters-5.webp" alt="Facilitators at Radiant Hearts Fest" style="width:100%;height:100%;object-fit:cover;object-position:top" loading="lazy">
+  </div>
+  <div class="what-inner container">
+    <div class="what-text">
+      <div class="section-label">What This Is</div>
+      <h2>Not a<br><span class="gradient-text">Conference.</span><br>Not a Retreat.</h2>
+      <div class="rule"></div>
+      <p>
+        Radiant Hearts Fest is an immersive transformational experience designed to help you
+        experience deeper connection, authentic attraction, expanded self-expression, elevated vitality,
+        and more fulfilling relationships — within a safe, intentional, and deeply engaging community.
+      </p>
+      <p>
+        This is not a typical party, retreat, dating event, or personal growth workshop.
+        It's a space where connection becomes real, attraction becomes authentic,
+        and self-expression becomes liberating.
+      </p>
+      <p>
+        Through playshops, breathwork, music, dance, authentic relating, embodiment practices,
+        and conscious community — you'll have the opportunity to deepen relationships,
+        meet incredible people, and experience yourself more fully than ever before.
+        Whether you come for freedom, vitality, connection, or simply to feel more alive —
+        <strong>you belong here.</strong>
+      </p>
+      <!-- AUTHORITY STRIP -->
+      <div style="margin-top:2rem">
+
+        <!-- Claim badge -->
+        <div style="margin-bottom:1.5rem">
+          <span style="display:inline-block;background:linear-gradient(135deg,rgba(107,29,74,0.08),rgba(179,18,61,0.08));border:1.5px solid rgba(107,29,74,0.22);border-radius:999px;padding:0.45rem 1.2rem;font-size:0.7rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--purple)">
+            &#9733; North America's Largest Tantra Festival
+          </span>
+        </div>
+
+        <!-- Press strip — real logo images -->
+        <p style="font-size:0.63rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);opacity:0.55;margin-bottom:1.1rem">As Seen In</p>
+        <div style="display:flex;flex-wrap:wrap;gap:1.5rem 2.8rem;align-items:center">
+          <img src="press-new-york-post.png" alt="New York Post" style="height:28px;width:auto;opacity:0.5;filter:grayscale(1);">
+          <span style="color:rgba(107,29,74,0.25);font-size:0.7rem">&#9670;</span>
+          <img src="press-mens-health.png" alt="Men's Health" style="height:22px;width:auto;opacity:0.5;filter:grayscale(1);">
+          <span style="color:rgba(107,29,74,0.25);font-size:0.7rem">&#9670;</span>
+          <img src="press-womens-health.png" alt="Women's Health" style="height:22px;width:auto;opacity:0.5;filter:grayscale(1);">
+
+        </div>
+      </div>
+    </div>
+    <div class="what-photo">
+      <img src="Tantra%20is%20the%20art%20of%20intimacy..webp"
+           alt="Tantra circle gathering — community seated in a circle, present and connected"
+           loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<!-- ══ VIBE IMAGE — full-width bridge ══ -->
+<div style="overflow:hidden;line-height:0;background:var(--soft)">
+  <img src="31%20pic%20love.webp"
+       alt="Dancers and audience at Radiant Hearts Fest — joy, presence, community"
+       loading="lazy"
+       style="width:100%;height:clamp(280px,45vw,580px);object-fit:cover;object-position:center 35%;display:block;
+              mask-image:linear-gradient(to bottom,transparent,black 8%,black 92%,transparent);
+              -webkit-mask-image:linear-gradient(to bottom,transparent,black 8%,black 92%,transparent)">
+</div>
+
+
+<!-- ══ 3 PILLARS ══ -->
+<section style="padding:6rem 2rem;background:var(--soft);text-align:center">
+  <div style="max-width:960px;margin:0 auto">
+    <div class="section-label">What You'll Experience</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text-dark);margin:0.75rem 0 1rem">
+      Three Transformational Pillars
+    </h2>
+    <div class="rule rule-center" style="background:var(--gradient);margin:0 auto 2rem"></div>
+
+    <!-- Photo mosaic before pillars -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;height:260px;border-radius:20px;overflow:hidden;margin-bottom:2.5rem">
+      <img src="7pic.webp" alt="Vibrant connection at Radiant Hearts Fest" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+      <img src="10pic.webp" alt="Joy and freedom at Radiant Hearts" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+      <img src="13pic.webp" alt="Community moments at Radiant Hearts" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem">
+
+      <div style="background:#fff;border-radius:20px;padding:2.5rem 2rem;box-shadow:0 4px 40px rgba(107,29,74,0.09);border-top:4px solid var(--purple);text-align:left">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <span style="font-size:1.4rem">💗</span>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--text-dark);margin-bottom:0.75rem">Vibrant Love</h3>
+        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.75">Catalyze embodied connection, celebrated belonging, and a legendary love life.</p>
+      </div>
+
+      <div style="background:#fff;border-radius:20px;padding:2.5rem 2rem;box-shadow:0 4px 40px rgba(179,18,61,0.09);border-top:4px solid var(--pink);text-align:left">
+        <div style="width:48px;height:48px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <span style="font-size:1.4rem">✨</span>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--text-dark);margin-bottom:0.75rem">Euphoric Vitality</h3>
+        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.75">Experience transformational joy, vibrant health, and divine freedom in every area of your life.</p>
+      </div>
+
+      <div style="background:#fff;border-radius:20px;padding:2.5rem 2rem;box-shadow:0 4px 40px rgba(212,175,55,0.12);border-top:4px solid var(--pink-light);text-align:left">
+        <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--pink-light),#B8900A);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+          <span style="font-size:1.4rem">🌟</span>
+        </div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--text-dark);margin-bottom:0.75rem">Elevated Life</h3>
+        <p style="color:var(--text-muted);font-size:0.95rem;line-height:1.75">Create inspired alignment, expanding consciousness, and a thriving legacy.</p>
+      </div>
+
+    </div>
+
+    <p style="margin-top:2.5rem;font-size:0.85rem;color:var(--text-muted)">
+      <a href="#culture" style="color:var(--purple);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(107,29,74,0.3)">
+        Explore our Culture &amp; Values ↓
+      </a>
+    </p>
+  </div>
+</section>
+
+<style>
+  @media(max-width:680px) {
+    #pillars-grid { grid-template-columns:1fr !important; }
+  }
+</style>
+
+<!-- ══ SOUL FAMILY ══ -->
+<section id="community">
+  <div class="orb orb-purple" style="width:450px;height:450px;top:-80px;left:-60px;animation-duration:16s;opacity:0.35"></div>
+  <div class="orb orb-pink"   style="width:380px;height:380px;bottom:-60px;right:-40px;animation-duration:12s;opacity:0.3"></div>
+
+  <div class="community-inner">
+    <div class="section-label" style="color:var(--pink-light)">The Community</div>
+    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--pink-light);margin-bottom:0.75rem">Who We Are</div>
+    <h2 style="font-size:clamp(2rem,5vw,3.5rem);color:#fff;line-height:1.1;margin-bottom:1rem">Radiant Hearts is leading the<br><em style="font-style:italic;color:var(--pink-light)">Romance Revolution.</em></h2>
+    <p style="font-size:1.05rem;color:rgba(255,250,255,0.7);max-width:600px;margin:0 auto 2rem">Become part of the movement. A community devoted to love as a way of life — creative, collaborative, and fully alive.</p>
+    <h2 style="color:#fff">You Are<br><em style="font-style:italic;color:var(--pink-light)">Heard. Seen. Known.</em><br>You Matter.</h2>
+    <div class="rule rule-center" style="background:var(--gradient)"></div>
+    <p style="color:rgba(255,250,255,0.82)">
+      The most profound thing that happens at this festival is not in a workshop.
+      It's in the spaces between: the conversations at dinner, the connections that form
+      in ceremony, the moment someone looks at you and you realize: <strong style="color:#fff">they get it.</strong>
+    </p>
+    <p style="color:rgba(255,250,255,0.82)">
+      We are building a collective soul family. People who carry each other forward.
+      People who show up for the hard work of being fully human, together.
+      People who understand that love is not a feeling. It's a practice.
+    </p>
+    <div class="soul-words">
+      <span class="soul-word">Heard</span>
+      <span class="soul-word">Seen</span>
+      <span class="soul-word">Known</span>
+      <span class="soul-word">Belonging</span>
+      <span class="soul-word">Trust</span>
+      <span class="soul-word">Depth</span>
+      <span class="soul-word">Family</span>
+      <span class="soul-word">Alive</span>
+      <span class="soul-word">Whole</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ COMMUNITY PHOTO BRIDGE ══ -->
+<div style="overflow:hidden;line-height:0;background:var(--deep)">
+  <img src="30%20pic.webp"
+       alt="Radiant Hearts community — presenters and community members together"
+       loading="lazy"
+       style="width:100%;height:clamp(260px,38vw,520px);object-fit:cover;object-position:center 25%;display:block;
+              mask-image:linear-gradient(to bottom,transparent,black 8%,black 92%,transparent);
+              -webkit-mask-image:linear-gradient(to bottom,transparent,black 8%,black 92%,transparent)">
+</div>
+
+
+<!-- ══ PRESENTERS ══ -->
+<section id="presenters" style="padding:7rem 2rem;background:var(--soft)">
+  <style>
+    .presenters-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.5rem;
+      max-width:1060px;
+      margin:0 auto;
+    }
+    @media(max-width:900px) { .presenters-grid { grid-template-columns:1fr 1fr; } }
+    @media(max-width:560px) { .presenters-grid { grid-template-columns:1fr; } }
+    .presenter-card {
+      position:relative;
+      border-radius:20px;
+      overflow:hidden;
+      aspect-ratio:3/4;
+      background:var(--soft-deep);
+      box-shadow:0 8px 32px rgba(107,29,74,0.15);
+      transition:transform 0.3s,box-shadow 0.3s;
+      display:block;
+      text-decoration:none;
+      cursor:pointer;
+    }
+    .presenter-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(107,29,74,0.28); }
+    .presenter-card img {
+      width:100%;height:100%;object-fit:cover;object-position:top;display:block;
+    }
+    .presenter-card-hint {
+      position:absolute;top:44%;left:50%;
+      transform:translate(-50%,-50%) scale(0.85);
+      background:rgba(107,29,74,0.92);
+      color:#fff;padding:0.45rem 1.1rem;
+      border-radius:999px;font-family:'Jost',sans-serif;
+      font-size:0.7rem;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;
+      opacity:0;transition:opacity 0.2s,transform 0.2s;
+      white-space:nowrap;pointer-events:none;
+    }
+    .presenter-card:hover .presenter-card-hint { opacity:1; transform:translate(-50%,-50%) scale(1); }
+    .presenter-name-overlay {
+      position:absolute;bottom:0;left:0;right:0;
+      background:linear-gradient(to top,rgba(8,1,19,0.92) 0%,rgba(8,1,19,0.45) 60%,transparent 100%);
+      padding:2.5rem 1.25rem 1.25rem;
+    }
+    .presenter-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.15rem;font-weight:600;color:#fff;
+      line-height:1.2;text-shadow:0 1px 6px rgba(0,0,0,0.5);
+    }
+    .presenter-workshop {
+      font-size:0.72rem;font-weight:500;letter-spacing:0.04em;
+      color:var(--pink-light);margin-top:0.35rem;
+      line-height:1.4;opacity:0.88;
+    }
+  </style>
+
+  <div style="text-align:center;max-width:680px;margin:0 auto 4rem">
+    <div class="section-label" style="color:var(--purple)">The Guides</div>
+    <h2 style="font-size:clamp(2rem,4vw,3.2rem);color:var(--text-dark);margin-bottom:1rem">Meet the Guides</h2>
+    <div class="rule rule-center"></div>
+    <p style="font-size:0.97rem;color:var(--text-muted);line-height:1.85">The teachers, facilitators, and leaders creating this experience.</p>
+  </div>
+
+  <div class="presenters-grid">
+    <a href="social-cards.html#scottieo-mcclure" class="presenter-card">
+      <img src="presenters/scottieo-mcclure.jpg" alt="ScottieO McClure" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">ScottieO McClure</div>
+        <div class="presenter-workshop">Festival Founder &amp; Host</div>
+      </div>
+    </a>
+    <a href="social-cards.html#amaya-shiva" class="presenter-card">
+      <img src="presenters/amaya-shiva.png" alt="Amaya Shiva" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Amaya Shiva</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#mikaal-bates" class="presenter-card">
+      <img src="presenters/mikaal-bates.jpg" alt="Mikaal Bates" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Mikaal Bates</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#rina-trevi" class="presenter-card">
+      <img src="presenters/rina-trevi.png" alt="Rina Trevi" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Rina Trevi</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#naughty-monkey" class="presenter-card">
+      <img src="presenters/naughty-monkey.jpg" alt="Naughty Monkey" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Naughty Monkey</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#lea-benavides" class="presenter-card">
+      <img src="presenters/lea-benavides.jpg" alt="Lea Benavides" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Lea Benavides</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#orion" class="presenter-card">
+      <img src="presenters/orion.jpg" alt="Orion" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Orion</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#kanixa-satori" class="presenter-card">
+      <img src="presenters/kanixa-satori.jpg" alt="Kanixa Satori" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Kanixa Satori</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#dala" class="presenter-card">
+      <img src="presenters/dala.jpg" alt="Dala" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Dala</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#chelsae-zirna" class="presenter-card">
+      <img src="presenters/chelsae-zirna.jpg" alt="Chelsae Zirna" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Chelsae Zirna</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#julia-vieau" class="presenter-card">
+      <img src="presenters/julia-vieau.jpg" alt="Julia Vieau" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Julia Vieau</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#tony-and-cris-hatch" class="presenter-card">
+      <img src="presenters/tony-and-cris-hatch.jpg" alt="Tony &amp; Cris Hatch" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Tony &amp; Cris Hatch</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#sharon-scott" class="presenter-card">
+      <img src="presenters/sharon-scott.jpg" alt="Sharon Scott" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Sharon Scott</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#ben-raya-and-larinda-michelle" class="presenter-card">
+      <img src="presenters/ben-raya-and-larinda-michelle.jpg" alt="Ben Raya &amp; Larinda Michelle" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Ben Raya &amp; Larinda Michelle</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+    <a href="social-cards.html#samantha-marvels" class="presenter-card">
+      <img src="presenters/samantha-marvels.jpg" alt="Samantha Marvels" loading="lazy">
+      <div class="presenter-card-hint">Get Social Card</div>
+      <div class="presenter-name-overlay">
+        <div class="presenter-name">Samantha Marvels</div>
+        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+
+<!-- ══ PHOTO STRIP ══ -->
+<div style="width:100%;height:500px;overflow:hidden;position:relative">
+  <img src="https://images.squarespace-cdn.com/content/v1/62bdad5b6a06017c25a469c4/1656597857849-E6X3708KZ5QKVG01IRRQ/3.jpeg"
+       style="width:100%;height:100%;object-fit:cover;object-position:center" alt="Radiant Hearts community moment" loading="lazy">
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(8,1,19,0.7))"></div>
+</div>
+
+
+<!-- ══ THE 3-DAY ARC ══ -->
+<section id="experience">
+  <div class="orb orb-purple" style="width:380px;height:380px;top:5%;right:5%;animation-duration:13s;opacity:0.4"></div>
+  <div class="orb orb-pink"   style="width:300px;height:300px;bottom:10%;left:0;animation-duration:11s;opacity:0.35"></div>
+
+  <div class="experience-header">
+    <div class="section-label" style="color:var(--pink-light)">The Experience</div>
+    <h2>What You May <span class="shimmer-text">Experience</span></h2>
+    <p>Every experience is invitational, consent-centered, and designed to support authentic connection, embodied presence, and personal freedom.</p>
+  </div>
+
+  <div class="container" style="max-width:900px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Authentic relating and conscious connection</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Dance, movement, and embodiment</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Tantra-inspired workshops and practices</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Playful attraction and social experiences</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Emotional intimacy and relational growth</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Music, celebration, and community gatherings</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Expanded states of joy, vitality, and freedom</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Deep conversations and meaningful friendships</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ CULTURE & CONSENT ══ -->
+<section id="culture" style="padding:6rem 2rem;background:var(--soft)">
+  <div style="max-width:860px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:3rem">
+      <div class="section-label">Safety &amp; Culture</div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text-dark);margin:0.75rem 0 1rem">
+        A Space of Trust, Depth &amp; Freedom
+      </h2>
+      <p style="color:var(--text-muted);max-width:600px;margin:0 auto;font-size:0.97rem;line-height:1.8">
+        Radiant Hearts Fest is a welcoming, consent-centered environment where authentic attraction,
+        meaningful connection, emotional safety, and self-expression are deeply valued.
+        While sensuality and personal expression are welcomed, our focus is on connection,
+        chemistry, and embodied experience.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
+
+      <div style="background:#fff;border-radius:16px;padding:1.75rem;border-left:4px solid var(--purple)">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:0.5rem">Consent First, Always</h4>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7">All interactions are based on clear, informed, and enthusiastic consent. Ask before engaging. Listen for a clear yes. Consent can be withdrawn at any time.</p>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:1.75rem;border-left:4px solid var(--pink)">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:0.5rem">No Pressure Environment</h4>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7">Connection, expression, and exploration are always invited — never expected. You are free to participate at your own pace and depth.</p>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:1.75rem;border-left:4px solid var(--pink-light)">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:0.5rem">Inclusion &amp; Non-Judgment</h4>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7">All identities, orientations, relationship styles, and backgrounds are welcome. We practice curiosity over judgment and create space for all to belong.</p>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:1.75rem;border-left:4px solid var(--purple)">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:0.5rem">Confidentiality &amp; Discretion</h4>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7">Respect the privacy of others. Personal experiences shared within the space are not to be shared outside without explicit permission.</p>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:1.75rem;border-left:4px solid var(--pink)">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:0.5rem">Personal Responsibility</h4>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7">You are responsible for your choices, actions, and impact. We invite awareness of how you show up and how you contribute to the collective experience.</p>
+      </div>
+
+      <div style="background:#fff;border-radius:16px;padding:1.75rem;border-left:4px solid var(--pink-light)">
+        <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:700;color:var(--text-dark);margin-bottom:0.5rem">Embodied Awareness</h4>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7">Stay connected to your body, your emotions, and your environment. We encourage mindful engagement, grounded presence, and respect for personal limits.</p>
+      </div>
+
+    </div>
+
+    <p style="text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--text-muted)">
+      18+ Only &nbsp;·&nbsp; These agreements create the container for everything that's possible here.
+    </p>
+  </div>
+</section>
+
+
+<!-- ══ WALL OF LOVE ══ -->
+<section id="love">
+  <style>
+    #love { background: var(--deep) !important; }
+    .love-header h2 { color: #fff !important; }
+    .love-header p  { color: rgba(255,255,255,0.65) !important; }
+    .love-vid-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 1.5rem;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .love-vid-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,175,55,0.18);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .love-vid-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(179,18,61,0.22); }
+    .love-vid-thumb {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .love-vid-thumb img { width:100%; height:100%; object-fit:cover; display:block; transition: transform 0.4s; }
+    .love-vid-thumb:hover img { transform: scale(1.04); }
+    .love-vid-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,1,19,0.6) 0%, rgba(8,1,19,0.1) 55%, transparent 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .love-vid-play-btn {
+      width: 52px; height: 52px;
+      background: rgba(255,255,255,0.92);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .love-vid-thumb:hover .love-vid-play-btn { transform: scale(1.12); background: #fff; }
+    .love-vid-body { padding: 1.5rem; }
+    .love-vid-hook {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--pink-light);
+      margin-bottom: 0.75rem; line-height: 1.5;
+    }
+    .love-vid-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem; font-style: italic;
+      color: rgba(255,255,255,0.88); line-height: 1.7;
+      margin-bottom: 1rem;
+      border-left: 2px solid rgba(212,175,55,0.6);
+      padding-left: 0.9rem;
+    }
+    .love-vid-name { font-size: 0.8rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; }
+    .love-vid-role {
+      display: inline-block; margin-top: 0.35rem;
+      font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--pink-light);
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.22);
+      border-radius: 999px; padding: 0.2rem 0.8rem;
+    }
+    @media(max-width:900px) { .love-vid-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:560px) { .love-vid-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <div class="love-header container-narrow">
+    <div class="section-label" style="color:var(--pink-light)">What People Say</div>
+    <h2>Hear It From the People<br><em style="font-style:italic;color:var(--pink-light)">Who Came to the Edge.</em></h2>
+    <p>These aren't curated highlights. These are real humans, telling you what happened inside of them.</p>
+  </div>
+
+  <!-- NOTE FOR MIRO: Quotes below are drawn from the existing testimonial library.
+       Verify each against its video and update if needed.
+       Video IDs are in each onclick attribute. -->
+  <div class="love-vid-grid container-wide">
+
+    <!-- Card 1 — Amaya Shiva -->
+    <div class="love-vid-card">
+      <div class="love-vid-thumb" onclick="playLoveVid(this,'Q6s850WkDXE')">
+        <img src="https://img.youtube.com/vi/Q6s850WkDXE/hqdefault.jpg" alt="Amaya Shiva — festival testimonial" loading="lazy">
+        <div class="love-vid-overlay">
+          <div class="love-vid-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6B1D4A"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="love-vid-body">
+        <div class="love-vid-hook">A teacher of consciousness found herself a student.</div>
+        <p class="love-vid-quote">"All these puzzle pieces that fit together to make just an insanely powerful, transformative experience."</p>
+        <div class="love-vid-name">Amaya Shiva</div>
+        <span class="love-vid-role">Festival Presenter</span>
+      </div>
+    </div>
+
+    <!-- Card 2 — Sam -->
+    <div class="love-vid-card">
+      <div class="love-vid-thumb" onclick="playLoveVid(this,'AS30_HY9lVc')">
+        <img src="https://img.youtube.com/vi/AS30_HY9lVc/hqdefault.jpg" alt="Sam — festival testimonial" loading="lazy">
+        <div class="love-vid-overlay">
+          <div class="love-vid-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6B1D4A"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="love-vid-body">
+        <div class="love-vid-hook">He discovered that feeling more makes you stronger.</div>
+        <p class="love-vid-quote">"Being in touch with my emotions, my ability to cry and release — has no bearing on my physical capabilities to defend what I love."</p>
+        <div class="love-vid-name">Sam</div>
+        <span class="love-vid-role">Festival Attendee</span>
+      </div>
+    </div>
+
+    <!-- Card 3 — Dala -->
+    <div class="love-vid-card">
+      <div class="love-vid-thumb" onclick="playLoveVid(this,'NygHkwgJJhY')">
+        <img src="https://img.youtube.com/vi/NygHkwgJJhY/hqdefault.jpg" alt="Dala — festival testimonial" loading="lazy">
+        <div class="love-vid-overlay">
+          <div class="love-vid-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6B1D4A"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="love-vid-body">
+        <div class="love-vid-hook">20 years of silence. One weekend. A father forgiven.</div>
+        <p class="love-vid-quote">"I had a conflict with my dad for like 20 years — and I really did get on the path of forgiving my dad on this weekend."</p>
+        <div class="love-vid-name">Dala</div>
+        <span class="love-vid-role">Festival Presenter</span>
+      </div>
+    </div>
+
+    <!-- Card 4 — Lea Benavides -->
+    <div class="love-vid-card">
+      <div class="love-vid-thumb" onclick="playLoveVid(this,'VSuUPNfD4mc')">
+        <img src="https://img.youtube.com/vi/VSuUPNfD4mc/hqdefault.jpg" alt="Lea Benavides — festival testimonial" loading="lazy">
+        <div class="love-vid-overlay">
+          <div class="love-vid-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6B1D4A"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="love-vid-body">
+        <div class="love-vid-hook">She knew what love looked like. Then she finally felt it.</div>
+        <p class="love-vid-quote">"When I got into ScottieO's workshops, that's when I really got to experientially feel what it's like to connect with people. And really just feel what love is like."</p>
+        <div class="love-vid-name">Lea Benavides</div>
+        <span class="love-vid-role">Festival Presenter</span>
+      </div>
+    </div>
+
+    <!-- Card 5 — Rina Trevi -->
+    <div class="love-vid-card">
+      <div class="love-vid-thumb" onclick="playLoveVid(this,'jhCoQ80ToTQ')">
+        <img src="https://img.youtube.com/vi/jhCoQ80ToTQ/hqdefault.jpg" alt="Rina Trevi — festival testimonial" loading="lazy">
+        <div class="love-vid-overlay">
+          <div class="love-vid-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6B1D4A"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="love-vid-body">
+        <div class="love-vid-hook">She was doing this work alone for years. Not anymore.</div>
+        <p class="love-vid-quote">"I've always felt like I was doing this work on my own. Now I feel much more connection in the community, knowing we're doing this together."</p>
+        <div class="love-vid-name">Rina Trevi</div>
+        <span class="love-vid-role">Festival Presenter</span>
+      </div>
+    </div>
+
+    <!-- Card 6 — Amaya Shiva #2 -->
+    <div class="love-vid-card">
+      <div class="love-vid-thumb" onclick="playLoveVid(this,'s5tjmgUXfH4')">
+        <img src="https://img.youtube.com/vi/s5tjmgUXfH4/hqdefault.jpg" alt="Amaya Shiva — festival testimonial 2" loading="lazy">
+        <div class="love-vid-overlay">
+          <div class="love-vid-play-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#6B1D4A"><polygon points="5,3 19,12 5,21"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="love-vid-body">
+        <div class="love-vid-hook">She blew her own mind — and she teaches this for a living.</div>
+        <p class="love-vid-quote">"Totally blew my own mind of what I was capable of holding with just unconditional, rich love."</p>
+        <div class="love-vid-name">Amaya Shiva</div>
+        <span class="love-vid-role">Returning Presenter &amp; Teacher</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:3.5rem">
+    <a href="https://www.youtube.com/playlist?list=PL1_nEjXYHSSbMEz8QD5gUwBF8O4LEgeUe"
+       target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:0.6rem;font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--pink-light);text-decoration:none;border-bottom:1px solid rgba(212,175,55,0.35);padding-bottom:0.2rem">
+      Watch all testimonials on YouTube &nbsp;&#8594;
+    </a>
+  </div>
+
+  <script>
+  function playLoveVid(el, id) {
+    el.innerHTML = '<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>';
+    el.style.cursor = 'default';
+  }
+  </script>
+</section>
+
+
+<!-- ══ WHO THIS IS FOR ══ -->
+<section id="who">
+  <div class="who-inner">
+    <div class="section-label">Who This Is For</div>
+    <h2>You Are <span class="gradient-text">Welcome Here.</span></h2>
+    <div class="rule rule-center"></div>
+    <p>
+      Radiant Hearts Fest is for open-minded, growth-oriented adults who value authentic connection,
+      embodiment, attraction, vitality, emotional depth, and meaningful relationships.
+    </p>
+
+    <div class="who-grid">
+      <div class="who-card for-you" style="grid-column:span 1">
+        <h4 class="for">You'll thrive here if…</h4>
+        <ul class="who-list">
+          <li><span class="marker-yes">✦</span> You desire deeper intimacy, real connection, and more fulfilling relationships</li>
+          <li><span class="marker-yes">✦</span> You're single, partnered, shy, expressive, experienced, or simply ready for something more real</li>
+          <li><span class="marker-yes">✦</span> You're curious about tantra, embodiment, polarity, or conscious relating</li>
+          <li><span class="marker-yes">✦</span> You want to feel more alive, free, and fully expressed</li>
+          <li><span class="marker-yes">✦</span> You value a community that holds depth, safety, and joy at the same time</li>
+        </ul>
+      </div>
+      <div class="who-card">
+        <h4>This may not be aligned if…</h4>
+        <ul class="who-list">
+          <li><span class="marker-x">×</span> You're highly conservative or strongly uncomfortable with sensuality or self-expression</li>
+          <li><span class="marker-x">×</span> You're seeking an explicitly sexual environment</li>
+          <li><span class="marker-x">×</span> You're under 18</li>
+        </ul>
+        <p style="margin-top:1.25rem;font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+          If you're unsure whether this is right for you — come with an open heart.
+          That's always been enough.
+        </p>
+      </div>
+    </div>
+
+    <!-- Photo mosaic using local images -->
+    <div style="max-width:860px;margin:3rem auto 0">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:190px 190px;gap:6px;border-radius:20px;overflow:hidden">
+        <img src="9pic.webp"
+             style="width:100%;height:100%;object-fit:cover;grid-row:span 2;display:block"
+             alt="Radiant Hearts community — circle gathering" loading="lazy" />
+        <img src="1pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Festival connection" loading="lazy" />
+        <img src="3pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Authentic connection — festival moment" loading="lazy" />
+        <img src="20pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Community dance circle" loading="lazy" />
+        <img src="21pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Presence and connection" loading="lazy" />
+      </div>
+      <p style="text-align:center;font-size:0.74rem;color:var(--text-muted);margin-top:0.75rem;letter-spacing:0.06em">Real moments · Eyes open. Hearts open. Fully here.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+<!-- ══ EARLY ACCESS ══ -->
+<section id="name-poll" style="padding:6rem 2rem;background:var(--deep2);text-align:center;position:relative;overflow:hidden">
+  <div class="orb orb-purple" style="width:500px;height:500px;top:-80px;left:-100px;animation-duration:20s;opacity:0.25"></div>
+  <div class="orb orb-pink"   style="width:400px;height:400px;bottom:-60px;right:-80px;animation-duration:14s;opacity:0.2"></div>
+
+  <div style="position:relative;z-index:1;max-width:580px;margin:0 auto">
+    <div class="section-label" style="color:var(--pink-light)">Join the Movement</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:#fff;margin:0.75rem 0 1rem;line-height:1.15">
+      Be the First to Know<br><em style="font-style:italic;color:var(--pink-light)">When Tickets Drop.</em>
+    </h2>
+    <p style="color:rgba(255,255,255,0.7);margin-bottom:2rem;font-size:1rem;line-height:1.75">
+      Early access, founder pricing, and community updates —<br>straight to your inbox.
+    </p>
+
+    <form onsubmit="submitEarlyAccess(event)"
+          style="display:flex;flex-direction:column;gap:0.85rem;max-width:420px;margin:0 auto">
+      <input type="text" id="eaFirst" placeholder="First name"
+             style="padding:0.9rem 1.25rem;border-radius:12px;border:1.5px solid rgba(212,175,55,0.3);background:rgba(255,255,255,0.06);color:#fff;font-family:'Jost',sans-serif;font-size:0.95rem;outline:none"
+             required />
+      <input type="email" id="eaEmail" placeholder="Your email"
+             style="padding:0.9rem 1.25rem;border-radius:12px;border:1.5px solid rgba(212,175,55,0.3);background:rgba(255,255,255,0.06);color:#fff;font-family:'Jost',sans-serif;font-size:0.95rem;outline:none"
+             required />
+      <button type="submit" class="btn-primary" style="font-size:1rem;padding:1rem 2rem">
+        Get Early Access &#8594;
+      </button>
+    </form>
+
+    <p id="eaSuccess" style="display:none;margin-top:1.5rem;color:var(--pink-light);font-size:0.95rem;font-weight:600">
+      ✦ &nbsp; You're in. We'll be in touch soon.
+    </p>
+    <p style="margin-top:1.25rem;font-size:0.78rem;color:rgba(255,255,255,0.35)">No spam. Unsubscribe anytime. 18+ only.</p>
+  </div>
+</section>
+
+<script>
+function submitEarlyAccess(e) {
+  e.preventDefault();
+  var first = document.getElementById('eaFirst').value.trim();
+  var email = document.getElementById('eaEmail').value.trim();
+  if (!first || !email) return;
+  fetch('/netlify/functions/ecstatic-hearts', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ formType: 'earlyAccess', firstName: first, lastName: '', email: email, phone: '' })
+  }).catch(function(){});
+  document.querySelector('form[onsubmit="submitEarlyAccess(event)"]').style.display = 'none';
+  document.getElementById('eaSuccess').style.display = 'block';
+}
+</script>
+
+
+<!-- ══ INVESTMENT ══ -->
+<section id="invest">
+  <div class="invest-inner">
+    <div class="section-label" style="color:var(--pink-light)">Your Investment</div>
+    <h2>What You're Deciding</h2>
+    <div class="rule rule-center"></div>
+    <p>
+      Not whether this is worth it.<br>
+      You already know the answer to that.<br><br>
+      The real question is: is this the right moment?<br>
+      Your exploration call is the place to answer that.
+    </p>
+
+    <!-- PRE-LAUNCH — ACTIVE -->
+    <div class="invest-card" style="margin-bottom:1.5rem;border-color:rgba(212,175,55,0.6);position:relative">
+      <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gradient);color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 1.2rem;border-radius:999px;white-space:nowrap">
+        🔥 Pre-Launch Sale — Limited Time
+      </div>
+      <div class="invest-event" style="margin-top:1.25rem">Austin, Texas · December 4–6, 2026</div>
+      <div class="invest-name">Radiant Hearts<br>Fest Austin</div>
+
+      <div style="display:flex;align-items:baseline;justify-content:center;gap:0.75rem;margin:0.5rem 0 0.15rem">
+        <div style="font-size:2.8rem;font-weight:700;color:#fff;font-family:'Cormorant Garamond',serif">$299</div>
+        <div style="font-size:1.1rem;color:rgba(255,255,255,0.4);text-decoration:line-through;font-family:'Cormorant Garamond',serif">$449</div>
+      </div>
+      <div class="invest-when" style="color:var(--pink-light)">Pre-launch sale price · Save $150</div>
+
+      <div class="invest-includes">
+        <div class="invest-includes-label">What's Included</div>
+        <span class="invest-item">✦ Full 3-day festival pass</span>
+        <span class="invest-item">✦ All workshops &amp; practices</span>
+        <span class="invest-item">✦ Guided ceremonies</span>
+        <span class="invest-item">✦ Evening celebrations</span>
+        <span class="invest-item">✦ Community connection</span>
+        <span class="invest-item">✦ Integration support</span>
+      </div>
+
+      <a href="mailto:tantra@ecstatichearts.com?subject=Radiant%20Hearts%20Fest%20Ticket%20%E2%80%94%20Pre-Launch%20%24299" class="btn-primary" style="display:block;text-align:center">
+        Get My Ticket at $299 &#8594;
+      </a>
+      <div class="invest-note">
+        Pre-launch price ends when the sale closes. Regular price: $449.<br>
+        Questions? Email tantra@ecstatichearts.com
+      </div>
+    </div>
+
+    <!-- Regular price reference -->
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(107,29,74,0.25);border-radius:16px;padding:1.5rem;text-align:center">
+      <div style="font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:0.5rem">Regular Price</div>
+      <div style="font-size:2rem;font-weight:700;color:rgba(255,255,255,0.5);font-family:'Cormorant Garamond',serif">$449</div>
+      <div style="font-size:0.78rem;color:rgba(255,255,255,0.35);margin-top:0.4rem">After pre-launch sale ends</div>
+    </div>
+    <div style="margin-top:0.75rem;font-size:0.75rem;color:rgba(255,255,255,0.35);text-align:center;line-height:1.6">
+      Volunteer discount available · Email tantra@ecstatichearts.com
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ FAQ ══ -->
+<section id="faq">
+  <div class="faq-inner">
+    <h2>Questions People Ask</h2>
+    <p>If something isn't here, your exploration call will answer it.</p>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>Is this explicit or sexual?</h4>
+        <p>No. Tantra is not about explicit sexual activity. Ecstatic Hearts has never taught it.
+           What we do teach: how to use breath, movement, and conscious presence to open your heart,
+           deepen intimacy, and feel more alive in your body. There is nothing you would not feel
+           comfortable describing to a curious friend.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I come alone, or do I need a partner?</h4>
+        <p>Both are welcome and common. Many of the most profound transformations happen
+           for individuals who arrive alone. You will not feel out of place. You will feel at home.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What if I've never done tantra before?</h4>
+        <p>This festival is designed for people who have done significant inner work,
+           not necessarily tantra specifically. If you've been on this path for years in any form
+           (therapy, ceremony, yoga, coaching), you will not be starting from zero. You'll recognize it.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What should I expect emotionally?</h4>
+        <p>Expect to feel things you didn't expect to feel. Expect to be surprised by your own capacity
+           for love, grief, joy, and connection. ScottieO holds the space with over 20 years of
+           experience. You will be safe. And you will not regret going there.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What's your safety protocol?</h4>
+        <p>Explicit consent and clear boundaries are built into every practice. Facilitators are
+           trained and present throughout. You will never be asked to do anything you're not
+           comfortable with. The container is firm. The experience is free.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Will I stay connected after?</h4>
+        <p>Yes. The community that forms at this festival is real and ongoing.
+           Most people stay in contact, join the broader Ecstatic Hearts community,
+           and return the following year. The practice you build here is designed to be ongoing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ HEART CLOSE CTA ══ -->
+<section id="cta">
+  <div class="orb orb-purple" style="width:500px;height:500px;top:-120px;left:-100px;animation-duration:18s;opacity:0.3"></div>
+  <div class="orb orb-pink"   style="width:420px;height:420px;bottom:-100px;right:-80px;animation-duration:13s;animation-delay:6s;opacity:0.3"></div>
+
+  <div class="cta-inner">
+    <div class="section-label" style="color:var(--pink-light)">The Invitation</div>
+    <h2>Something in You<br><em>Already Knows.</em></h2>
+    <div class="rule rule-center"></div>
+    <p>
+      The practical questions will get answered on your call.<br>
+      What matters right now is simpler than that.<br><br>
+      <strong style="color:rgba(255,255,255,0.9)">Is your heart saying yes?</strong><br><br>
+      That's enough. That's always been enough.<br>
+      The rest is just logistics.
+    </p>
+    <a href="https://calendly.com/ecstatichearts" target="_blank" class="btn-primary" style="font-size:1rem;padding:1.1rem 2.75rem">
+      Begin Your Journey →
+    </a>
+    <p class="cta-sub">Free · Unhurried · No obligation</p>
+  </div>
+</section>
+
+
+
+
+
+<!-- ══ GALLERY — Living Mosaic ══ -->
+<section id="gallery" style="padding:5rem 0 0;background:var(--deep);overflow:hidden">
+  <div style="text-align:center;margin-bottom:3rem;padding:0 2rem">
+    <div class="section-label">The Vibe</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:#fff;margin:0.5rem 0 0;text-shadow:0 2px 40px rgba(0,0,0,0.6)">
+      Feel What's Possible
+    </h2>
+  </div>
+
+  <style>
+    .gallery-strip { display:flex; gap:12px; width:max-content; }
+    .gallery-strip.row1 { animation:gstrip-left 35s linear infinite; }
+    .gallery-strip.row2 { animation:gstrip-right 45s linear infinite; margin-top:12px; }
+    .gallery-strip.row3 { animation:gstrip-left 28s linear infinite; margin-top:12px; }
+    .gallery-overflow { overflow:hidden; mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 6%,black 94%,transparent); }
+    @keyframes gstrip-left  { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    @keyframes gstrip-right { from{transform:translateX(-50%)} to{transform:translateX(0)} }
+    .gallery-overflow:hover .gallery-strip { animation-play-state:paused; }
+    .gallery-img {
+      height:240px; width:320px; object-fit:cover; border-radius:12px; flex-shrink:0;
+      filter:saturate(0.9) brightness(0.88);
+      transition:transform 0.4s ease, filter 0.4s ease, box-shadow 0.4s ease;
+      cursor:pointer;
+    }
+    .gallery-img:hover {
+      transform:scale(1.04) translateY(-4px);
+      filter:saturate(1.2) brightness(1.05);
+      box-shadow:0 12px 40px rgba(107,29,74,0.5), 0 0 0 2px rgba(179,18,61,0.3);
+    }
+    @media(max-width:640px) {
+      .gallery-img { height:160px; width:220px; border-radius:8px; }
+      .gallery-strip { gap:8px; }
+    }
+  </style>
+
+  <!-- Row 1 → left — DARK/PURPLE: matches deep brand palette -->
+  <div class="gallery-overflow">
+    <div class="gallery-strip row1">
+      <img class="gallery-img" src="5pic.webp" alt="Festival energy" loading="lazy">
+      <img class="gallery-img" src="6pic.webp" alt="Festival stage" loading="lazy">
+      <img class="gallery-img" src="2%20pic.webp" alt="Festival connection" loading="lazy">
+      <img class="gallery-img" src="22pic.webp" alt="Festival community" loading="lazy">
+      <img class="gallery-img" src="19pic.webp" alt="Festival gathering" loading="lazy">
+      <!-- duplicate for seamless loop -->
+      <img class="gallery-img" src="5pic.webp" alt="Festival energy" loading="lazy">
+      <img class="gallery-img" src="6pic.webp" alt="Festival stage" loading="lazy">
+      <img class="gallery-img" src="2%20pic.webp" alt="Festival connection" loading="lazy">
+      <img class="gallery-img" src="22pic.webp" alt="Festival community" loading="lazy">
+      <img class="gallery-img" src="19pic.webp" alt="Festival gathering" loading="lazy">
+    </div>
+  </div>
+
+  <!-- Row 2 ← right (reverse) — WARM PINK/ROSE: intimate, glowing -->
+  <div class="gallery-overflow">
+    <div class="gallery-strip row2">
+      <img class="gallery-img" src="10pic.webp" alt="Festival breathwork" loading="lazy">
+      <img class="gallery-img" src="8pic.webp" alt="Festival meditation" loading="lazy">
+      <img class="gallery-img" src="16pic.webp" alt="Festival presence" loading="lazy">
+      <img class="gallery-img" src="29pic.webp" alt="ScottieO on stage" loading="lazy">
+      <img class="gallery-img" src="31%20pic%20love.webp" alt="Festival dance" loading="lazy">
+      <!-- duplicate -->
+      <img class="gallery-img" src="10pic.webp" alt="Festival breathwork" loading="lazy">
+      <img class="gallery-img" src="8pic.webp" alt="Festival meditation" loading="lazy">
+      <img class="gallery-img" src="16pic.webp" alt="Festival presence" loading="lazy">
+      <img class="gallery-img" src="29pic.webp" alt="ScottieO on stage" loading="lazy">
+      <img class="gallery-img" src="31%20pic%20love.webp" alt="Festival dance" loading="lazy">
+    </div>
+  </div>
+
+  <!-- Row 3 → left (fastest) — MIXED: shows the full range of the experience -->
+  <div class="gallery-overflow" style="padding-bottom:1px">
+    <div class="gallery-strip row3">
+      <img class="gallery-img" src="7pic.webp" alt="Festival intimacy" loading="lazy">
+      <img class="gallery-img" src="12pic.webp" alt="Festival audience" loading="lazy">
+      <img class="gallery-img" src="14pic.webp" alt="ScottieO community" loading="lazy">
+      <img class="gallery-img" src="23%20pic.webp" alt="Festival circle" loading="lazy">
+      <img class="gallery-img" src="9pic.webp" alt="Festival workshop" loading="lazy">
+      <!-- duplicate -->
+      <img class="gallery-img" src="7pic.webp" alt="Festival intimacy" loading="lazy">
+      <img class="gallery-img" src="12pic.webp" alt="Festival audience" loading="lazy">
+      <img class="gallery-img" src="14pic.webp" alt="ScottieO community" loading="lazy">
+      <img class="gallery-img" src="23%20pic.webp" alt="Festival circle" loading="lazy">
+      <img class="gallery-img" src="9pic.webp" alt="Festival workshop" loading="lazy">
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:3rem 2rem 0">
+    <p style="color:rgba(255,255,255,0.45);font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase">
+      Photos from Austin Tantra Festival · ScottieO McClure
+    </p>
+  </div>
+</section>
+
+
+<!-- ══ PARTNERS ══ -->
+<section id="partners" style="padding:5rem 0;background:linear-gradient(to bottom,var(--deep),rgba(8,1,19,0.95));overflow:hidden">
+  <div style="text-align:center;margin-bottom:2.5rem;padding:0 2rem">
+    <div class="section-label">Community</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--light);margin-top:0.5rem">
+      Built With Purpose, Backed By Leaders
+    </h2>
+  </div>
+
+  <style>
+    .eh-partners-track { display:flex; gap:3rem; align-items:center; width:max-content; animation:eh-scroll 40s linear infinite; }
+    .eh-partners-track2 { animation-direction:reverse; animation-duration:50s; margin-top:2rem; }
+    .eh-partners-wrap { overflow:hidden; mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent); }
+    @keyframes eh-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .eh-partner-logo { height:48px; width:auto; object-fit:contain; filter:grayscale(1) brightness(2) contrast(1.1); opacity:0.65; transition:opacity 0.3s,filter 0.3s; flex-shrink:0; }
+    .eh-partner-logo:hover { filter:none; opacity:1; }
+    .eh-partner-text { white-space:nowrap; font-size:0.9rem; font-weight:600; letter-spacing:0.08em; color:rgba(255,255,255,0.45); text-transform:uppercase; padding:0 1rem; }
+  </style>
+
+  <!-- Row 1 — ScottieO's community & partners -->
+  <div class="eh-partners-wrap">
+    <div class="eh-partners-track">
+      <span class="eh-partner-text">Austin Tantra Festival</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Ecstatic Hearts Community</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Body Electric School</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">ISTA</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Sacred Intimacy Arts</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Institute for Inner Peace</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Rock Your Gift</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="eh-partner-text">Austin Tantra Festival</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Ecstatic Hearts Community</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Body Electric School</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">ISTA</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Sacred Intimacy Arts</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Institute for Inner Peace</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Rock Your Gift</span>
+      <span style="color:var(--purple);font-size:1.2rem">◆</span>
+    </div>
+  </div>
+
+  <!-- Row 2 reverse -->
+  <div class="eh-partners-wrap" style="margin-top:2rem">
+    <div class="eh-partners-track eh-partners-track2">
+      <span class="eh-partner-text">Breathwork Austin</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Conscious Love Collective</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Wheel of Consent</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Embodied Awakening</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Ecstatic Dance Austin</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Sacred Sexuality Summit</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Somatic Arts Collective</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <!-- duplicate for seamless loop -->
+      <span class="eh-partner-text">Breathwork Austin</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Conscious Love Collective</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Wheel of Consent</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Embodied Awakening</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Ecstatic Dance Austin</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Sacred Sexuality Summit</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+      <span class="eh-partner-text">Somatic Arts Collective</span>
+      <span style="color:var(--pink);font-size:1.2rem">◆</span>
+    </div>
+  </div>
+  <!-- ⚠️ Replace with ScottieO's actual partner logos once sourced -->
+</section>
+
+
+<!-- ══ FINALE — Closing Bang ══ -->
+<style>
+  #finale {
+    background: var(--deep) url('heart-hero-poster.jpg') center center / cover no-repeat;
+  }
+</style>
+<section id="finale" style="position:relative;min-height:100vh;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 2rem;">
+
+  <!-- Background video — same source as hero, visual bookend -->
+  <video id="finale-video" autoplay muted loop playsinline webkit-playsinline
+         preload="auto" poster="heart-hero-poster.jpg"
+         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0">
+    <source src="heart-hero.mp4" type="video/mp4">
+  </video>
+
+  <!-- Dark radial overlay (denser than hero for readability) -->
+  <div style="position:absolute;inset:0;z-index:1;
+    background:radial-gradient(ellipse at center,rgba(8,1,19,0.45) 0%,rgba(8,1,19,0.82) 65%,rgba(8,1,19,0.95) 100%)"></div>
+
+  <!-- Animated orbs -->
+  <div class="orb orb-purple" style="position:absolute;width:600px;height:600px;
+    top:-120px;left:-150px;animation-duration:22s;opacity:0.22;z-index:1"></div>
+  <div class="orb orb-pink" style="position:absolute;width:500px;height:500px;
+    bottom:-100px;right:-120px;animation-duration:16s;animation-delay:5s;opacity:0.22;z-index:1"></div>
+
+  <!-- Content -->
+  <div style="position:relative;z-index:2;max-width:740px;margin:0 auto">
+    <div class="section-label" style="color:var(--pink-light)">The Last Word</div>
+
+    <h2 style="font-family:'Cormorant Garamond',serif;
+      font-size:clamp(2.6rem,7vw,5rem);
+      font-weight:700;color:#fff;line-height:1.1;margin:1rem 0 1.25rem;
+      text-shadow:0 4px 80px rgba(179,18,61,0.5),0 2px 20px rgba(0,0,0,0.8)">
+      "Feel it to heal it,<br>but know it's not true."
+    </h2>
+
+    <p style="font-size:0.78rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
+      color:rgba(255,255,255,0.45);margin-bottom:2rem">— ScottieO McClure</p>
+
+    <div class="rule rule-center" style="margin:0 auto 2rem"></div>
+
+    <p style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.15rem,2.5vw,1.5rem);
+      font-style:italic;color:rgba(255,255,255,0.78);line-height:1.65;margin-bottom:3rem">
+      Join us for a transformational weekend of vibrant love and connection,
+      euphoric vitality and play,<br>and aligned, expanding consciousness.
+    </p>
+
+    <a href="https://calendly.com/ecstatichearts" target="_blank" class="btn-primary"
+       style="font-size:1.05rem;padding:1.15rem 3rem">
+      Begin Your Journey &#8594;
+    </a>
+
+    <p style="margin-top:1.25rem;font-size:0.82rem;color:rgba(255,255,255,0.38);letter-spacing:0.08em">
+      Free &middot; Unhurried &middot; No obligation
+    </p>
+
+    <p style="margin-top:3.5rem;font-size:0.72rem;font-weight:700;letter-spacing:0.22em;
+      text-transform:uppercase;color:rgba(255,255,255,0.28)">
+      Radiant Hearts Fest &middot; August 2026 &middot; Austin, Texas
+    </p>
+  </div>
+</section>
+
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-brand">
+    <a href="https://www.ecstatichearts.com" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none">
+      <img src="ecstatic-hearts-logo.png" alt="Ecstatic Hearts" style="height:36px;width:auto;mix-blend-mode:screen;filter:brightness(1.1)">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:#fff;letter-spacing:0.04em">Ecstatic <span class="gradient-text">Hearts</span></span>
+    </a>
+  </div>
+  <p>ScottieO McClure · Austin, Texas</p>
+  <div class="footer-links">
+    <a href="https://www.ecstatichearts.com">Home</a>
+    <a href="retreat.html">Dominican Republic Retreat</a>
+    <a href="https://www.ecstatichearts.com/live-events">All Events</a>
+    <a href="https://www.ecstatichearts.com/about">About ScottieO</a>
+    <a href="mailto:tantra@ecstatichearts.com">Contact</a>
+  </div>
+  <p>© 2026 Ecstatic Hearts · ScottieO McClure · <a href="#" style="color:inherit">Privacy</a> · <a href="#" style="color:inherit">Terms</a></p>
+</footer>
+
+
+<!-- ══ Hero video: mobile autoplay fix ══ -->
+<script>
+(function() {
+  var v = document.getElementById('hero-video');
+  if (!v) return;
+
+  function tryPlay() {
+    v.muted = true; // ensure muted at runtime (some mobile browsers need this set in JS too)
+    var p = v.play();
+    if (p !== undefined) {
+      p.catch(function() {
+        // Autoplay blocked — retry on first touch anywhere on the page
+        var retry = function() {
+          v.play().catch(function(){});
+          document.removeEventListener('touchstart', retry);
+          document.removeEventListener('click', retry);
+        };
+        document.addEventListener('touchstart', retry, { once: true, passive: true });
+        document.addEventListener('click', retry, { once: true });
+      });
+    }
+  }
+
+  // Play when ready
+  if (v.readyState >= 3) {
+    tryPlay();
+  } else {
+    v.addEventListener('canplay', function() { tryPlay(); }, { once: true });
+    v.load(); // force load on mobile which may defer it
+  }
+
+  // Re-trigger play if video gets paused by OS (e.g. backgrounded tab, Low Power Mode)
+  v.addEventListener('pause', function() {
+    if (document.visibilityState !== 'hidden') {
+      setTimeout(function() { v.play().catch(function(){}); }, 300);
+    }
+  });
+
+  // Resume when tab becomes visible again
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && v.paused) {
+      v.play().catch(function(){});
+    }
+  });
+})();
+</script>
+
+<!-- ══ Hero: Three.js dead code (removed) ══ -->
+<script>
+(function() {
+  'use strict';
+  return; // Three.js removed — video hero is active. Dead code below kept for reference only.
+
+  // ── RENDERER ──
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+
+  // ── SCENE & CAMERA ──
+  const scene = new THREE.Scene();
+  const W = canvas.offsetWidth  || window.innerWidth;
+  const H = canvas.offsetHeight || window.innerHeight;
+  renderer.setSize(W, H);
+
+  const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 100);
+  camera.position.set(0, 0, 5);
+
+  // ── HEART GEOMETRY ──
+  function buildHeartShape() {
+    const s = new THREE.Shape();
+    // Parametric heart path
+    for (let i = 0; i <= 64; i++) {
+      const t = (i / 64) * Math.PI * 2;
+      const x = 0.8 * (16 * Math.pow(Math.sin(t), 3)) / 16;
+      const y = 0.8 * (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) / 13;
+      i === 0 ? s.moveTo(x, y) : s.lineTo(x, y);
+    }
+    return s;
+  }
+
+  const heartShape = buildHeartShape();
+  const extrudeSettings = {
+    depth: 0.22,
+    bevelEnabled: true,
+    bevelSegments: 6,
+    bevelSize: 0.04,
+    bevelThickness: 0.04,
+    curveSegments: 24
+  };
+  const heartGeo = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+  heartGeo.center();
+
+  // ── GLASS MATERIAL ──
+  // Using MeshPhysicalMaterial with transparency (fallback for non-transmission browsers)
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(0xffffff),
+    metalness: 0.05,
+    roughness: 0.08,
+    transparent: true,
+    opacity: 0.55,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+
+  // ── INNER GLOW LAYER ──
+  const glowMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(0xA855F7),
+    transparent: true,
+    opacity: 0.18,
+    side: THREE.BackSide,
+  });
+
+  // ── HEART MESH ──
+  const heartMesh = new THREE.Mesh(heartGeo, glassMat);
+  const glowMesh  = new THREE.Mesh(heartGeo, glowMat);
+  glowMesh.scale.setScalar(1.06);
+  scene.add(glowMesh);
+  scene.add(heartMesh);
+
+  // ── WIREFRAME OVERLAY ──
+  const wireframeGeo = new THREE.WireframeGeometry(heartGeo);
+  const wireMat = new THREE.LineBasicMaterial({
+    color: new THREE.Color(0xD0006F),
+    transparent: true,
+    opacity: 0.25
+  });
+  const wireframe = new THREE.LineSegments(wireframeGeo, wireMat);
+  scene.add(wireframe);
+
+  // ── GRADIENT RING (pink-purple halo) ──
+  const ringGeo  = new THREE.TorusGeometry(1.3, 0.015, 12, 80);
+  const ringMat  = new THREE.MeshBasicMaterial({ color: 0x8327C4, transparent: true, opacity: 0.5 });
+  const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+  scene.add(ringMesh);
+
+  const ring2Geo  = new THREE.TorusGeometry(1.1, 0.01, 12, 80);
+  const ring2Mat  = new THREE.MeshBasicMaterial({ color: 0xD0006F, transparent: true, opacity: 0.35 });
+  const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
+  ring2.rotation.z = Math.PI / 4;
+  scene.add(ring2);
+
+  // ── PARTICLE SHARDS ──
+  const NUM_SHARDS = 40;
+  const shards = [];
+  const shardGeo = new THREE.TetrahedronGeometry(0.04, 0);
+  const shardMats = [
+    new THREE.MeshBasicMaterial({ color: 0xA855F7, transparent: true, opacity: 0.7 }),
+    new THREE.MeshBasicMaterial({ color: 0xD0006F, transparent: true, opacity: 0.65 }),
+    new THREE.MeshBasicMaterial({ color: 0xffffff,  transparent: true, opacity: 0.5 }),
+  ];
+  for (let i = 0; i < NUM_SHARDS; i++) {
+    const mat = shardMats[i % shardMats.length].clone();
+    const mesh = new THREE.Mesh(shardGeo, mat);
+    // Start position: clustered near heart center
+    const angle  = Math.random() * Math.PI * 2;
+    const radius = Math.random() * 0.7;
+    mesh.position.set(
+      Math.cos(angle) * radius,
+      Math.sin(angle) * radius,
+      (Math.random() - 0.5) * 0.3
+    );
+    mesh.userData = {
+      origin: mesh.position.clone(),
+      velocity: new THREE.Vector3(
+        (Math.random() - 0.5) * 0.04,
+        (Math.random() - 0.5) * 0.04,
+        (Math.random() - 0.5) * 0.025
+      ),
+      rotVel: new THREE.Vector3(
+        (Math.random() - 0.5) * 0.08,
+        (Math.random() - 0.5) * 0.08,
+        (Math.random() - 0.5) * 0.08
+      ),
+      phase: Math.random() * Math.PI * 2,
+      exploding: false,
+      t: 0,
+    };
+    shards.push(mesh);
+    scene.add(mesh);
+  }
+
+  // ── LIGHTING ──
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+
+  const pLight1 = new THREE.PointLight(0xA855F7, 3, 12);
+  pLight1.position.set(-2, 2, 3);
+  scene.add(pLight1);
+
+  const pLight2 = new THREE.PointLight(0xD0006F, 2.5, 12);
+  pLight2.position.set(2, -1.5, 3);
+  scene.add(pLight2);
+
+  const pLight3 = new THREE.PointLight(0xffffff, 1.2, 10);
+  pLight3.position.set(0, 0, 5);
+  scene.add(pLight3);
+
+  // ── EXPLOSION STATE ──
+  let exploded = false;
+  let explodeTimer = 0;
+  const EXPLODE_INTERVAL = 5.0;  // seconds between explosions
+  const EXPLODE_DURATION = 2.2;
+  const REASSEMBLE_DURATION = 1.8;
+  let phase = 'idle'; // 'idle' | 'exploding' | 'reassembling'
+  let phaseTime = 0;
+
+  // ── ANIMATION ──
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const delta = clock.getDelta();
+    const elapsed = clock.getElapsedTime();
+
+    // Gentle float rotation
+    heartMesh.rotation.y = Math.sin(elapsed * 0.4) * 0.3;
+    heartMesh.rotation.x = Math.sin(elapsed * 0.25) * 0.12;
+    glowMesh.rotation.copy(heartMesh.rotation);
+    wireframe.rotation.copy(heartMesh.rotation);
+    ringMesh.rotation.z = elapsed * 0.2;
+    ring2.rotation.z    = -elapsed * 0.15;
+
+    // Heartbeat scale pulse
+    const beat = 1 + Math.sin(elapsed * 1.8) * 0.02 + Math.sin(elapsed * 0.9) * 0.015;
+    heartMesh.scale.setScalar(beat);
+    glowMesh.scale.setScalar(beat * 1.06);
+    wireframe.scale.setScalar(beat);
+
+    // Glow pulse
+    glowMat.opacity = 0.12 + Math.sin(elapsed * 1.2) * 0.06;
+    wireMat.opacity = 0.15 + Math.sin(elapsed * 0.7) * 0.08;
+
+    // Light orbit
+    pLight1.position.x = Math.cos(elapsed * 0.6) * 2.5;
+    pLight1.position.y = Math.sin(elapsed * 0.6) * 1.5;
+    pLight2.position.x = -Math.cos(elapsed * 0.4) * 2.5;
+    pLight2.position.y = -Math.sin(elapsed * 0.4) * 1.5;
+
+    // ── EXPLOSION STATE MACHINE ──
+    explodeTimer += delta;
+    phaseTime += delta;
+
+    if (phase === 'idle' && explodeTimer > EXPLODE_INTERVAL) {
+      // Trigger explosion
+      phase = 'exploding';
+      phaseTime = 0;
+      explodeTimer = 0;
+      // Give shards random outward velocities
+      shards.forEach(s => {
+        const d = s.userData;
+        const speed = 0.8 + Math.random() * 1.4;
+        d.velocity = new THREE.Vector3(
+          (Math.random() - 0.5) * speed,
+          (Math.random() - 0.5) * speed,
+          (Math.random() - 0.5) * speed * 0.5
+        );
+        d.t = 0;
+      });
+    }
+
+    if (phase === 'exploding') {
+      const progress = Math.min(phaseTime / EXPLODE_DURATION, 1);
+      const heartOpacity = Math.max(0, 1 - progress * 3);
+      glassMat.opacity = heartOpacity * 0.55;
+      glowMat.opacity  = heartOpacity * 0.18;
+      wireMat.opacity  = heartOpacity * 0.25;
+      ringMesh.material.opacity = heartOpacity * 0.5;
+      ring2.material.opacity    = heartOpacity * 0.35;
+
+      shards.forEach(s => {
+        const d = s.userData;
+        d.t += delta;
+        const t = Math.min(d.t / EXPLODE_DURATION, 1);
+        // Eased outward movement
+        const ease = 1 - Math.pow(1 - t, 3);
+        s.position.x = d.origin.x + d.velocity.x * ease * EXPLODE_DURATION;
+        s.position.y = d.origin.y + d.velocity.y * ease * EXPLODE_DURATION;
+        s.position.z = d.origin.z + d.velocity.z * ease * EXPLODE_DURATION;
+        s.rotation.x += d.rotVel.x;
+        s.rotation.y += d.rotVel.y;
+        s.rotation.z += d.rotVel.z;
+        s.material.opacity = Math.max(0, 0.7 * (1 - t * 0.5));
+      });
+
+      if (progress >= 1) {
+        phase = 'reassembling';
+        phaseTime = 0;
+      }
+    }
+
+    if (phase === 'reassembling') {
+      const progress = Math.min(phaseTime / REASSEMBLE_DURATION, 1);
+      const heartOpacity = progress;
+      glassMat.opacity = heartOpacity * 0.55;
+      glowMat.opacity  = heartOpacity * 0.18;
+      wireMat.opacity  = heartOpacity * 0.25;
+      ringMesh.material.opacity = heartOpacity * 0.5;
+      ring2.material.opacity    = heartOpacity * 0.35;
+
+      shards.forEach(s => {
+        const d = s.userData;
+        // Ease back to origin
+        const ease = Math.pow(progress, 2);
+        s.position.lerpVectors(
+          new THREE.Vector3(
+            d.origin.x + d.velocity.x * EXPLODE_DURATION,
+            d.origin.y + d.velocity.y * EXPLODE_DURATION,
+            d.origin.z + d.velocity.z * EXPLODE_DURATION * 0.5
+          ),
+          d.origin,
+          ease
+        );
+        s.material.opacity = Math.max(0, 0.7 * (1 - progress));
+      });
+
+      if (progress >= 1) {
+        phase = 'idle';
+        phaseTime = 0;
+        // Reset shards to origin
+        shards.forEach(s => { s.position.copy(s.userData.origin); s.material.opacity = 0; });
+      }
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  // ── RESIZE ──
+  function onResize() {
+    const w = canvas.offsetWidth  || window.innerWidth;
+    const h = canvas.offsetHeight || window.innerHeight;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', onResize);
+  onResize();
+})();
+</script>
+
+<!-- ══ STICKY NAV ══ -->
+<script>
+(function() {
+  const nav = document.getElementById('mainNav');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 60
+      ? 'rgba(8,1,19,0.97)'
+      : 'rgba(8,1,19,0.92)';
+  }, { passive: true });
+})();
+</script>
+
+<!-- ══ SCROLL-IN ANIMATION FOR PRESENTER CARDS ══ -->
+<script>
+(function() {
+  if (!window.IntersectionObserver) return;
+  const cards = document.querySelectorAll('.presenter-card');
+  cards.forEach(c => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(24px)';
+    c.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  });
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  cards.forEach((c, i) => {
+    setTimeout(() => obs.observe(c), i * 60);
+  });
+})();
+</script>
+
+<!-- ══ Finale video: mobile autoplay fix ══ -->
+<script>
+(function() {
+  var v = document.getElementById('finale-video');
+  if (!v) return;
+  function tryPlay() {
+    v.muted = true;
+    var p = v.play();
+    if (p !== undefined) {
+      p.catch(function() {
+        var retry = function() {
+          v.play().catch(function(){});
+          document.removeEventListener('touchstart', retry);
+          document.removeEventListener('click', retry);
+        };
+        document.addEventListener('touchstart', retry, { once: true, passive: true });
+        document.addEventListener('click', retry, { once: true });
+      });
+    }
+  }
+  if (v.readyState >= 3) { tryPlay(); }
+  else { v.addEventListener('canplay', function() { tryPlay(); }, { once: true }); v.load(); }
+  v.addEventListener('pause', function() {
+    if (document.visibilityState !== 'hidden') {
+      setTimeout(function() { v.play().catch(function(){}); }, 300);
+    }
+  });
+  document.addEventListener('visibilitychange', function() {
+    if (document.visibilityState === 'visible' && v.paused) { v.play().catch(function(){}); }
+  });
+})();
+</script>
+
+<!-- ══ POLL INTERACTIVITY ══ -->
+<script>
+function selectOption(el) {
+  document.querySelectorAll('.poll-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const isWriteIn = el.querySelector('.poll-label').textContent.trim().startsWith("I have");
+  document.getElementById('writeIn').style.display = isWriteIn ? 'block' : 'none';
+}
+function submitPoll() {
+  const selected = document.querySelector('.poll-option.selected');
+  if (!selected) { alert('Please select an option first.'); return; }
+  const voteName = selected.querySelector('.poll-label').textContent.split('\n')[0].trim();
+  const writeIn  = document.getElementById('writeIn').value.trim();
+  const email    = document.getElementById('pollEmail').value.trim();
+  const vote     = writeIn || voteName;
+
+  // Capture vote via GHL contact endpoint (email optional)
+  const payload = {
+    formType:   'festivalNamePoll',
+    firstName:  'Festival',
+    lastName:   'Voter',
+    email:      email || 'poll-anon@ecstatichearts.com',
+    phone:      '',
+    pollVote:   vote
+  };
+  fetch('/netlify/functions/ecstatic-hearts', {
+    method:  'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body:    JSON.stringify(payload)
+  }).catch(() => {}); // fire-and-forget; UX not blocked on success
+
+  // Show success state
+  document.getElementById('pollOptions').style.display   = 'none';
+  document.getElementById('writeIn').style.display       = 'none';
+  document.getElementById('pollEmail').style.display     = 'none';
+  document.querySelector('.poll-submit').style.display   = 'none';
+  document.getElementById('pollSuccess').style.display   = 'block';
+}
+</script>
+
+</body>
+</html>
+
