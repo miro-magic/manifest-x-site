@@ -10,14 +10,14 @@
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="Radiant Hearts Fest - Austin · Dec 4–6, 2026 | Ecstatic Hearts" />
   <meta property="og:description" content="Three days in Austin that will change how you love, connect, and feel alive. Community oriented. Creative. Alive." />
-  <meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/62bdad5b6a06017c25a469c4/1656597857849-E6X3708KZ5QKVG01IRRQ/3.jpeg" />
+  <meta property="og:image" content="https://radiantheartsfest.com/rhf-logo-transparent.png" />
   <meta property="og:url" content="https://manifestxmastermind.com/ecstatic-hearts/festival" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Ecstatic Hearts" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Radiant Hearts Fest - Austin · Dec 4–6, 2026" />
   <meta name="twitter:description" content="Three days in Austin that will change how you love, connect, and feel alive." />
-  <meta name="twitter:image" content="https://images.squarespace-cdn.com/content/v1/62bdad5b6a06017c25a469c4/1656597857849-E6X3708KZ5QKVG01IRRQ/3.jpeg" />
+  <meta name="twitter:image" content="https://radiantheartsfest.com/rhf-logo-transparent.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -54,8 +54,12 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Jost', sans-serif; background: var(--soft); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body { font-family: 'Jost', sans-serif; font-size: 1.0625rem; background: var(--soft); color: var(--text-dark); line-height: 1.75; overflow-x: hidden; }
+    img, video { max-width: 100%; height: auto; }
+    @media(max-width:480px) {
+      .community-inner p, .what-text p, .who-inner > p { word-break: break-word; overflow-wrap: break-word; }
+    }
 
     h1, h2, h3, h4 { font-family: 'Cormorant Garamond', serif; line-height: 1.15; font-weight: 600; }
 
@@ -149,9 +153,32 @@
       font-size: 0.82rem; font-weight: 600;
       box-shadow: 0 2px 16px rgba(179,18,61,0.4);
     }
+    .nav-hamburger {
+      display: none;
+      background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 6px;
+    }
+    .nav-hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: rgba(255,255,255,0.85); border-radius: 2px;
+    }
     @media(max-width:700px) {
       nav { padding: 0.9rem 1.25rem; }
-      .nav-links a:not(.nav-cta) { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-links {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(8,1,19,0.97);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.25rem 1.5rem 1.75rem;
+        gap: 0.75rem;
+        border-bottom: 1px solid rgba(107,29,74,0.3);
+        z-index: 99;
+      }
+      .nav-links.mobile-open { display: flex; }
+      .nav-links a { font-size: 0.95rem; }
+      .nav-cta { width: 100%; text-align: center; margin-top: 0.5rem; }
     }
     @media(max-width:640px) {
       .hero-content { padding: 7rem 1.5rem 4rem; }
@@ -171,12 +198,12 @@
       position: relative; min-height: 100vh; overflow: hidden;
       /* Heart poster as CSS fallback — shows instantly before video loads,
          and persists on low-bandwidth / autoplay-blocked devices */
-      background: var(--deep) url('heart-hero-poster.jpg') center center / cover no-repeat;
+      background: var(--deep) url('heart-hero-poster.jpg') center 15% / cover no-repeat;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
     }
     #hero-video {
       position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; z-index: 1; pointer-events: none;
+      object-fit: cover; object-position: center 15%; z-index: 1; pointer-events: none;
     }
     #hero-overlay {
       position: absolute; inset: 0; z-index: 2; pointer-events: none;
@@ -242,14 +269,26 @@
       padding: 7rem 2rem;
       background: var(--soft);
     }
+    .event-mosaic {
+      width: 100%;
+      margin: 0 0 3rem;
+      overflow: hidden;
+    }
+    .event-mosaic img {
+      width: 100%;
+      height: clamp(260px, 50vw, 540px);
+      object-fit: cover;
+      object-position: center 60%;
+      display: block;
+    }
     .what-inner { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
     .what-text h2 { font-size: clamp(2rem,4vw,3.2rem); color: var(--text-dark); margin-bottom: 1rem; }
     .what-text p { font-size: 0.97rem; color: var(--text-muted); line-height: 1.9; margin-bottom: 1.25rem; }
     .what-photo { position: relative; }
-    .what-photo img { width: 100%; height: 440px; object-fit: cover; border-radius: 24px; display: block; }
+    .what-photo img { width: 100%; height: auto; border-radius: 24px; display: block; box-shadow: 0 20px 60px rgba(0,0,0,0.18); }
     @media(max-width:768px) {
       .what-inner { grid-template-columns: 1fr; gap: 2.5rem; }
-      .what-photo img { height: 280px; }
+      .what-photo img { height: auto; }
     }
 
     /* ── THE EXPERIENCE (3-DAY ARC) ── */
@@ -509,21 +548,36 @@
     .footer-links { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin: 1.25rem 0; }
     .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: #fff; }
+
+    /* ── MOBILE GRID FIXES ── */
+    @media(max-width:640px) {
+      #pillars-photo-mosaic { grid-template-columns:1fr !important; height:200px !important; }
+      #pillars-photo-mosaic img:not(:first-child) { display:none; }
+      #pillars-grid { grid-template-columns:1fr !important; }
+      #love-photo-mosaic { grid-template-columns:1fr 1fr !important; grid-template-rows:160px !important; }
+      #love-photo-mosaic img { grid-row:auto !important; height:160px; }
+      #love-photo-mosaic img:nth-child(n+3) { display:none; }
+    }
   </style>
 </head>
 <body>
 
 <!-- ══ NAV ══ -->
 <nav id="mainNav">
-  <a href="https://www.ecstatichearts.com" class="nav-brand">
-    <img src="rhf-logo-new.svg" alt="Radiant Hearts Fest" style="height:clamp(52px,8vw,80px);width:auto;display:block;mix-blend-mode:multiply">
+  <a href="festival.html" class="nav-brand">
+    <img src="rhf-logo-transparent.png" alt="Radiant Hearts Fest" style="height:clamp(52px,8vw,80px);width:auto;display:block">
   </a>
   <div class="nav-links">
-    <a href="#experience">The Experience</a>
+    <a href="about.html">About</a>
+    <a href="presenters.html">Presenters</a>
+    <a href="https://evokemedia.io/order-form-radiant-hearts-page">Tickets</a>
     <a href="#love">Stories</a>
-    <a href="#invest">Tickets</a>
-    <a href="#invest" class="nav-cta">Reserve Your Spot →</a>
+    <a href="faq.html">FAQ</a>
+    <a href="https://evokemedia.io/order-form-radiant-hearts-page" class="nav-cta">Reserve Your Spot →</a>
   </div>
+  <button class="nav-hamburger" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 
@@ -552,16 +606,15 @@
     </h1>
 
     <p class="hero-sub" style="font-size:clamp(1.15rem,2.4vw,1.5rem);font-style:italic;margin-bottom:0.75rem">
-      Experience Euphoria that Elevates Everything
+      Vibrant Love Elevates Us All
     </p>
-    <p class="hero-sub" style="font-size:clamp(0.9rem,1.6vw,1.05rem);opacity:0.82;font-style:normal;max-width:580px">
-      An immersive transformational festival for open-minded adults seeking deeper connection,
-      authentic attraction, elevated vitality, and more fulfilling relationships.
+    <p class="hero-sub" style="font-size:clamp(0.9rem,1.6vw,1.05rem);opacity:0.82;font-style:normal;max-width:560px">
+      Welcome to your immersive transformational festival for open-minded adults seeking deeper connection, authentic attraction, elevated vitality, expanded consciousness, and more fulfilling relationships.
     </p>
 
     <div class="hero-ctas">
-      <a href="#invest" class="btn-primary">Get Your Ticket →</a>
-      <a href="#experience" class="btn-outline">What to Expect ↓</a>
+      <a href="https://evokemedia.io/order-form-radiant-hearts-page" class="btn-primary">Get Your Ticket →</a>
+      <a href="#" class="btn-outline" onclick="return false;" style="cursor:not-allowed;opacity:0.7">▶ Watch the Welcome Video</a>
     </div>
 
     <div class="hero-details">
@@ -601,32 +654,24 @@
 <!-- ══ WHAT IS THIS ══ -->
 <section id="what">
   <!-- Photo mosaic leads the section -->
-  <div style="max-width:960px;margin:0 auto 3rem;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0.5rem;height:300px;border-radius:20px;overflow:hidden">
-    <img src="2%20pic.webp" alt="Radiant Hearts community — connection and presence" style="width:100%;height:100%;object-fit:cover;object-position:center" loading="lazy">
-    <img src="4pic.webp" alt="Authentic relating at Radiant Hearts" style="width:100%;height:100%;object-fit:cover;object-position:center" loading="lazy">
-    <img src="Presenters-5.webp" alt="Facilitators at Radiant Hearts Fest" style="width:100%;height:100%;object-fit:cover;object-position:top" loading="lazy">
+  <div class="event-mosaic">
+    <img src="event-photo-3.jpg" alt="Daytime dance circle at Radiant Hearts" loading="lazy">
   </div>
   <div class="what-inner container">
     <div class="what-text">
-      <div class="section-label">What This Is</div>
-      <h2>Not a<br><span class="gradient-text">Conference.</span><br>Not a Retreat.</h2>
+      <h2>Welcome to<br><span class="gradient-text">Radiant Hearts</span><br>Fest.</h2>
       <div class="rule"></div>
+      <p><strong>This is more than just a festival.</strong></p>
       <p>
-        Radiant Hearts Fest is an immersive transformational experience designed to help you
-        experience deeper connection, authentic attraction, expanded self-expression, elevated vitality,
-        and more fulfilling relationships — within a safe, intentional, and deeply engaging community.
+        Radiant Hearts Fest is an immersive transformational experience for open-minded adults
+        who desire deeper connection, authentic attraction, passionate intimacy, elevated vitality,
+        and more fulfilling relationships.
       </p>
       <p>
-        This is not a typical party, retreat, dating event, or personal growth workshop.
-        It's a space where connection becomes real, attraction becomes authentic,
-        and self-expression becomes liberating.
-      </p>
-      <p>
-        Through playshops, breathwork, music, dance, authentic relating, embodiment practices,
-        and conscious community — you'll have the opportunity to deepen relationships,
-        meet incredible people, and experience yourself more fully than ever before.
-        Whether you come for freedom, vitality, connection, or simply to feel more alive —
-        <strong>you belong here.</strong>
+        Whether you're looking to expand your capacity for love, develop your skills, revitalize
+        your relationships, deepen your self-expression, experience greater belonging and freedom,
+        or simply feel more alive and connected — this is a space designed to elevate your
+        experience of connection, love, and life.
       </p>
       <!-- AUTHORITY STRIP -->
       <div style="margin-top:2rem">
@@ -634,25 +679,24 @@
         <!-- Claim badge -->
         <div style="margin-bottom:1.5rem">
           <span style="display:inline-block;background:linear-gradient(135deg,rgba(107,29,74,0.08),rgba(179,18,61,0.08));border:1.5px solid rgba(107,29,74,0.22);border-radius:999px;padding:0.45rem 1.2rem;font-size:0.7rem;font-weight:800;letter-spacing:0.16em;text-transform:uppercase;color:var(--purple)">
-            &#9733; North America's Largest Tantra Festival
+            &#9733; One of North America's Largest Tantra Festivals
           </span>
         </div>
 
         <!-- Press strip — real logo images -->
         <p style="font-size:0.63rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--text-muted);opacity:0.55;margin-bottom:1.1rem">As Seen In</p>
-        <div style="display:flex;flex-wrap:wrap;gap:1.5rem 2.8rem;align-items:center">
-          <img src="press-new-york-post.png" alt="New York Post" style="height:28px;width:auto;opacity:0.5;filter:grayscale(1);">
-          <span style="color:rgba(107,29,74,0.25);font-size:0.7rem">&#9670;</span>
-          <img src="press-mens-health.png" alt="Men's Health" style="height:22px;width:auto;opacity:0.5;filter:grayscale(1);">
-          <span style="color:rgba(107,29,74,0.25);font-size:0.7rem">&#9670;</span>
-          <img src="press-womens-health.png" alt="Women's Health" style="height:22px;width:auto;opacity:0.5;filter:grayscale(1);">
-
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.2rem 1.8rem;">
+          <img src="press-new-york-post.png" alt="New York Post" style="height:28px;width:auto;flex-shrink:0;">
+          <span style="color:rgba(107,29,74,0.25);font-size:0.7rem;flex-shrink:0">&#9670;</span>
+          <img src="press-mens-health.png" alt="Men's Health" style="height:28px;width:auto;flex-shrink:0;">
+          <span style="color:rgba(107,29,74,0.25);font-size:0.7rem;flex-shrink:0">&#9670;</span>
+          <img src="press-womens-health-cropped.png" alt="Women's Health" style="height:28px;width:auto;flex-shrink:0;">
         </div>
       </div>
     </div>
     <div class="what-photo">
-      <img src="Tantra%20is%20the%20art%20of%20intimacy..webp"
-           alt="Tantra circle gathering — community seated in a circle, present and connected"
+      <img src="event-photo-what.jpg"
+           alt="Radiant Hearts Fest — community connection"
            loading="lazy" />
     </div>
   </div>
@@ -679,13 +723,13 @@
     <div class="rule rule-center" style="background:var(--gradient);margin:0 auto 2rem"></div>
 
     <!-- Photo mosaic before pillars -->
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;height:260px;border-radius:20px;overflow:hidden;margin-bottom:2.5rem">
+    <div id="pillars-photo-mosaic" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;height:260px;border-radius:20px;overflow:hidden;margin-bottom:2.5rem">
       <img src="7pic.webp" alt="Vibrant connection at Radiant Hearts Fest" style="width:100%;height:100%;object-fit:cover" loading="lazy">
       <img src="10pic.webp" alt="Joy and freedom at Radiant Hearts" style="width:100%;height:100%;object-fit:cover" loading="lazy">
       <img src="13pic.webp" alt="Community moments at Radiant Hearts" style="width:100%;height:100%;object-fit:cover" loading="lazy">
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem">
+    <div id="pillars-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem">
 
       <div style="background:#fff;border-radius:20px;padding:2.5rem 2rem;box-shadow:0 4px 40px rgba(107,29,74,0.09);border-top:4px solid var(--purple);text-align:left">
         <div style="width:48px;height:48px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
@@ -713,9 +757,9 @@
 
     </div>
 
-    <p style="margin-top:2.5rem;font-size:0.85rem;color:var(--text-muted)">
-      <a href="#culture" style="color:var(--purple);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(107,29,74,0.3)">
-        Explore our Culture &amp; Values ↓
+    <p style="margin-top:2.5rem">
+      <a href="about.html#culture" style="display:inline-block;padding:0.75rem 1.75rem;border-radius:999px;border:2px solid var(--purple);color:var(--purple);font-weight:600;font-size:0.85rem;text-decoration:none;letter-spacing:0.04em;transition:background 0.2s,color 0.2s" onmouseover="this.style.background='var(--purple)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--purple)'">
+        Explore the Radiant Hearts Framework on our Culture Page →
       </a>
     </p>
   </div>
@@ -733,30 +777,31 @@
   <div class="orb orb-pink"   style="width:380px;height:380px;bottom:-60px;right:-40px;animation-duration:12s;opacity:0.3"></div>
 
   <div class="community-inner">
-    <div class="section-label" style="color:var(--pink-light)">The Community</div>
-    <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--pink-light);margin-bottom:0.75rem">Who We Are</div>
-    <h2 style="font-size:clamp(2rem,5vw,3.5rem);color:#fff;line-height:1.1;margin-bottom:1rem">Radiant Hearts is leading the<br><em style="font-style:italic;color:var(--pink-light)">Romance Revolution.</em></h2>
-    <p style="font-size:1.05rem;color:rgba(255,250,255,0.7);max-width:600px;margin:0 auto 2rem">Become part of the movement. A community devoted to love as a way of life — creative, collaborative, and fully alive.</p>
-    <h2 style="color:#fff">You Are<br><em style="font-style:italic;color:var(--pink-light)">Heard. Seen. Known.</em><br>You Matter.</h2>
+    <h2 style="font-size:clamp(2rem,5vw,3.5rem);color:#fff;line-height:1.1">What Is<br><em style="font-style:italic;color:var(--pink-light)">Radiant Hearts Fest?</em></h2>
     <div class="rule rule-center" style="background:var(--gradient)"></div>
-    <p style="color:rgba(255,250,255,0.82)">
-      The most profound thing that happens at this festival is not in a workshop.
-      It's in the spaces between: the conversations at dinner, the connections that form
-      in ceremony, the moment someone looks at you and you realize: <strong style="color:#fff">they get it.</strong>
+    <p style="color:rgba(255,250,255,0.82);max-width:680px;margin:0 auto 1.5rem">
+      Radiant Hearts Fest is an immersive transformational experience designed to help people experience deeper connection, authentic attraction, expanded self-expression, elevated vitality, and more fulfilling relationships — within a safe, intentional, and deeply engaging community.
     </p>
-    <p style="color:rgba(255,250,255,0.82)">
-      We are building a collective soul family. People who carry each other forward.
-      People who show up for the hard work of being fully human, together.
-      People who understand that love is not a feeling. It's a practice.
+    <p style="color:rgba(255,250,255,0.65);max-width:620px;margin:0 auto 1.5rem;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.1rem;line-height:1.6">
+      This is not a typical party, retreat, dating event, or personal growth workshop.
+    </p>
+    <p style="color:rgba(255,250,255,0.82);max-width:680px;margin:0 auto 1.5rem">
+      It's a space where <strong style="color:#fff">connection becomes real</strong>, attraction becomes authentic, and self-expression becomes liberating.
+    </p>
+    <p style="color:rgba(255,250,255,0.72);max-width:680px;margin:0 auto 1.5rem">
+      Through playshops, breathwork, music, dance, Tantric experiences, authentic relating, embodiment practices, playful games, and conscious community — you'll have the opportunity to deepen relationships, meet incredible people, explore intimacy and attraction naturally, and experience yourself more fully than ever before.
+    </p>
+    <p style="color:rgba(255,250,255,0.82);max-width:660px;margin:0 auto 2rem">
+      Whether you come to deepen your relationships, meet like-minded people, experience more freedom and vitality, expand your consciousness, or simply <strong style="color:#fff">feel more alive and inspired</strong> — you belong here.
     </p>
     <div class="soul-words">
-      <span class="soul-word">Heard</span>
-      <span class="soul-word">Seen</span>
-      <span class="soul-word">Known</span>
+      <span class="soul-word">Connection</span>
+      <span class="soul-word">Attraction</span>
+      <span class="soul-word">Self-Expression</span>
+      <span class="soul-word">Vitality</span>
       <span class="soul-word">Belonging</span>
-      <span class="soul-word">Trust</span>
       <span class="soul-word">Depth</span>
-      <span class="soul-word">Family</span>
+      <span class="soul-word">Freedom</span>
       <span class="soul-word">Alive</span>
       <span class="soul-word">Whole</span>
     </div>
@@ -765,44 +810,155 @@
 
 <!-- ══ COMMUNITY PHOTO BRIDGE ══ -->
 <div style="overflow:hidden;line-height:0;background:var(--deep)">
-  <img src="30%20pic.webp"
+  <img src="presenters-group.jpg"
        alt="Radiant Hearts community — presenters and community members together"
        loading="lazy"
-       style="width:100%;height:clamp(260px,38vw,520px);object-fit:cover;object-position:center 25%;display:block;
+       style="width:100%;height:clamp(320px,45vw,600px);object-fit:cover;object-position:center top;display:block;
               mask-image:linear-gradient(to bottom,transparent,black 8%,black 92%,transparent);
               -webkit-mask-image:linear-gradient(to bottom,transparent,black 8%,black 92%,transparent)">
 </div>
 
 
 <!-- ══ PRESENTERS ══ -->
-<section id="presenters" style="padding:7rem 2rem;background:var(--soft)">
+<section id="presenters" style="padding:7rem 2rem 5rem;background:var(--deep);position:relative;overflow:hidden;text-align:center">
   <style>
-    .presenters-grid {
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:1.5rem;
-      max-width:1060px;
-      margin:0 auto;
-    }
-    @media(max-width:900px) { .presenters-grid { grid-template-columns:1fr 1fr; } }
-    @media(max-width:560px) { .presenters-grid { grid-template-columns:1fr; } }
-    .presenter-card {
+    /* ── PRESENTER TEASER STYLES ── */
+    .presenter-teaser-strip {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:0;
+      max-width:1100px;
+      margin:0 auto 0;
+      padding:0 1rem;
       position:relative;
-      border-radius:20px;
+    }
+    .pt-card {
+      position:relative;
+      flex-shrink:0;
+      border-radius:18px;
       overflow:hidden;
-      aspect-ratio:3/4;
-      background:var(--soft-deep);
-      box-shadow:0 8px 32px rgba(107,29,74,0.15);
-      transition:transform 0.3s,box-shadow 0.3s;
-      display:block;
+      cursor:pointer;
       text-decoration:none;
+      display:block;
+      transition:transform 0.35s, box-shadow 0.35s, filter 0.35s;
+    }
+    .pt-card img { width:100%;height:100%;object-fit:cover;object-position:top;display:block; }
+    .pt-card-overlay {
+      position:absolute;bottom:0;left:0;right:0;
+      background:linear-gradient(to top,rgba(8,1,19,0.95) 0%,rgba(8,1,19,0.4) 55%,transparent 100%);
+      padding:2rem 1rem 1rem;
+    }
+    .pt-name { font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;color:#fff;line-height:1.2; }
+    .pt-role { font-size:0.65rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink-light);margin-top:0.25rem; }
+
+    /* center card — spotlit */
+    .pt-card.center {
+      width:240px; height:360px;
+      box-shadow:0 0 60px rgba(179,18,61,0.45), 0 20px 60px rgba(0,0,0,0.6);
+      z-index:5;
+    }
+    .pt-card.center:hover { transform:translateY(-8px) scale(1.03); box-shadow:0 0 80px rgba(179,18,61,0.65), 0 28px 70px rgba(0,0,0,0.7); }
+
+    /* adjacent cards */
+    .pt-card.near {
+      width:200px; height:300px;
+      filter:brightness(0.65);
+      z-index:4;
+      margin:0 -18px;
+      border-radius:16px;
+    }
+    .pt-card.near:hover { filter:brightness(0.9); transform:translateY(-4px); z-index:6; }
+
+    /* outer cards */
+    .pt-card.far {
+      width:170px; height:250px;
+      filter:brightness(0.35) blur(1.5px);
+      z-index:3;
+      margin:0 -14px;
+      border-radius:14px;
+    }
+    .pt-card.far:hover { filter:brightness(0.6) blur(0); transform:translateY(-3px); z-index:6; }
+
+    /* mystery card */
+    .pt-more {
+      width:140px; height:220px;
+      flex-shrink:0;
+      border-radius:14px;
+      background:rgba(255,255,255,0.04);
+      border:1px dashed rgba(212,175,55,0.3);
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      cursor:pointer;
+      text-decoration:none;
+      z-index:2;
+      margin:0 -14px;
+      transition:background 0.3s, border-color 0.3s;
+    }
+    .pt-more:hover { background:rgba(179,18,61,0.12); border-color:rgba(212,175,55,0.6); }
+    .pt-more-count {
+      font-family:'Cormorant Garamond',serif;
+      font-size:2.2rem;font-weight:600;color:var(--pink-light);line-height:1;
+    }
+    .pt-more-label {
+      font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+      color:rgba(255,255,255,0.45);margin-top:0.5rem;text-align:center;padding:0 0.5rem;
+    }
+
+    @media(max-width:768px) {
+      .pt-card.far, .pt-more { display:none; }
+      .pt-card.near { width:150px;height:230px;margin:0 -12px; }
+      .pt-card.center { width:190px;height:290px; }
+    }
+    @media(max-width:480px) {
+      .presenter-teaser-strip {
+        overflow-x: auto;
+        justify-content: flex-start;
+        padding: 0.5rem 1rem 1.5rem;
+        -webkit-overflow-scrolling: touch;
+        scroll-snap-type: x mandatory;
+        gap: 0.6rem;
+      }
+      .pt-card.far { display:block !important; width:140px; height:210px; margin:0 !important; filter:brightness(0.75); scroll-snap-align:start; }
+      .pt-card.near { display:block !important; width:150px; height:225px; margin:0 !important; filter:brightness(0.9); scroll-snap-align:start; }
+      .pt-card.center { width:165px; height:245px; margin:0 !important; scroll-snap-align:start; }
+      .pt-more { display:flex !important; width:120px; height:210px; margin:0 !important; scroll-snap-align:start; }
+    }
+
+    /* unused grid styles kept to avoid breaking anything */
+    .presenters-grid { display:none; }
+    /* flip wrapper */
+    .card-scene {
+      aspect-ratio:3/4;
+      perspective:1200px;
       cursor:pointer;
     }
-    .presenter-card:hover { transform:translateY(-4px); box-shadow:0 16px 48px rgba(107,29,74,0.28); }
-    .presenter-card img {
-      width:100%;height:100%;object-fit:cover;object-position:top;display:block;
+    /* the flipping element */
+    .presenter-card {
+      position:relative;
+      width:100%;height:100%;
+      transform-style:preserve-3d;
+      transition:transform 0.65s cubic-bezier(0.45,0.05,0.55,0.95),box-shadow 0.3s;
+      border-radius:20px;
+      box-shadow:0 8px 32px rgba(107,29,74,0.15);
     }
-    .presenter-card-hint {
+    .card-scene:not(.flipped):hover .presenter-card {
+      transform:translateY(-4px);
+      box-shadow:0 16px 48px rgba(107,29,74,0.28);
+    }
+    .card-scene.flipped .presenter-card { transform:rotateY(180deg); }
+
+    /* shared face */
+    .card-face {
+      position:absolute;inset:0;
+      border-radius:20px;
+      overflow:hidden;
+      backface-visibility:hidden;
+      -webkit-backface-visibility:hidden;
+    }
+    /* front */
+    .card-front { background:var(--soft-deep); }
+    .card-front img { width:100%;height:100%;object-fit:cover;object-position:top;display:block; }
+    .card-flip-hint {
       position:absolute;top:44%;left:50%;
       transform:translate(-50%,-50%) scale(0.85);
       background:rgba(107,29,74,0.92);
@@ -812,7 +968,7 @@
       opacity:0;transition:opacity 0.2s,transform 0.2s;
       white-space:nowrap;pointer-events:none;
     }
-    .presenter-card:hover .presenter-card-hint { opacity:1; transform:translate(-50%,-50%) scale(1); }
+    .card-scene:not(.flipped):hover .card-flip-hint { opacity:1; transform:translate(-50%,-50%) scale(1); }
     .presenter-name-overlay {
       position:absolute;bottom:0;left:0;right:0;
       background:linear-gradient(to top,rgba(8,1,19,0.92) 0%,rgba(8,1,19,0.45) 60%,transparent 100%);
@@ -828,143 +984,503 @@
       color:var(--pink-light);margin-top:0.35rem;
       line-height:1.4;opacity:0.88;
     }
+    /* back */
+    .card-back {
+      background:var(--deep);
+      transform:rotateY(180deg);
+      display:flex;flex-direction:column;
+      padding:1.75rem 1.4rem 1.4rem;
+      overflow-y:auto;
+    }
+    .card-back-name {
+      font-family:'Cormorant Garamond',serif;
+      font-size:1.25rem;font-weight:600;color:#fff;
+      line-height:1.2;margin-bottom:0.2rem;
+    }
+    .card-back-role {
+      font-size:0.68rem;font-weight:700;letter-spacing:0.12em;
+      text-transform:uppercase;color:var(--pink-light);
+      margin-bottom:1rem;
+    }
+    .card-back-divider { width:32px;height:1.5px;background:var(--gradient);margin-bottom:1rem; }
+    .card-back-bio {
+      font-size:0.8rem;color:rgba(255,255,255,0.72);
+      line-height:1.75;flex:1;
+    }
+    .card-back-workshops {
+      margin-top:1rem;padding-top:0.85rem;
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+    .card-back-workshops-label {
+      font-size:0.62rem;font-weight:700;letter-spacing:0.12em;
+      text-transform:uppercase;color:var(--pink-light);margin-bottom:0.4rem;
+    }
+    .card-back-workshops p { font-size:0.78rem;color:rgba(255,255,255,0.85);line-height:1.55; }
+    .card-back-close {
+      position:absolute;top:0.75rem;right:0.9rem;
+      font-size:1.1rem;color:rgba(255,255,255,0.4);
+      cursor:pointer;line-height:1;user-select:none;transition:color 0.2s;
+    }
+    .card-back-close:hover { color:#fff; }
   </style>
 
-  <div style="text-align:center;max-width:680px;margin:0 auto 4rem">
-    <div class="section-label" style="color:var(--purple)">The Guides</div>
-    <h2 style="font-size:clamp(2rem,4vw,3.2rem);color:var(--text-dark);margin-bottom:1rem">Meet the Guides</h2>
-    <div class="rule rule-center"></div>
-    <p style="font-size:0.97rem;color:var(--text-muted);line-height:1.85">The teachers, facilitators, and leaders creating this experience.</p>
+  <!-- background orbs -->
+  <div style="position:absolute;width:500px;height:500px;top:-100px;left:-80px;border-radius:50%;background:radial-gradient(circle,rgba(107,29,74,0.45),transparent 70%);filter:blur(60px);pointer-events:none"></div>
+  <div style="position:absolute;width:400px;height:400px;bottom:-80px;right:-60px;border-radius:50%;background:radial-gradient(circle,rgba(179,18,61,0.35),transparent 70%);filter:blur(60px);pointer-events:none"></div>
+
+  <div style="position:relative;z-index:1;text-align:center;max-width:700px;margin:0 auto 4rem">
+    <div class="section-label" style="color:var(--pink-light)">The Presenters</div>
+    <h2 style="font-size:clamp(2rem,4vw,3.4rem);color:#fff;margin-bottom:1rem;line-height:1.15">15 Voices.<br><span class="shimmer-text">One Weekend That Could Change Everything.</span></h2>
+    <div class="rule rule-center" style="background:var(--gradient)"></div>
+    <p style="font-size:1rem;color:rgba(255,255,255,0.6);line-height:1.85;max-width:540px;margin:0 auto">World-class teachers, healers, and facilitators — each bringing a unique gift. Each session designed to take you somewhere new.</p>
   </div>
 
-  <div class="presenters-grid">
-    <a href="social-cards.html#scottieo-mcclure" class="presenter-card">
-      <img src="presenters/scottieo-mcclure.jpg" alt="ScottieO McClure" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">ScottieO McClure</div>
-        <div class="presenter-workshop">Festival Founder &amp; Host</div>
-      </div>
-    </a>
-    <a href="social-cards.html#amaya-shiva" class="presenter-card">
-      <img src="presenters/amaya-shiva.png" alt="Amaya Shiva" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Amaya Shiva</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#mikaal-bates" class="presenter-card">
-      <img src="presenters/mikaal-bates.jpg" alt="Mikaal Bates" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Mikaal Bates</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#rina-trevi" class="presenter-card">
-      <img src="presenters/rina-trevi.png" alt="Rina Trevi" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Rina Trevi</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#naughty-monkey" class="presenter-card">
-      <img src="presenters/naughty-monkey.jpg" alt="Naughty Monkey" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Naughty Monkey</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#lea-benavides" class="presenter-card">
-      <img src="presenters/lea-benavides.jpg" alt="Lea Benavides" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Lea Benavides</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#orion" class="presenter-card">
-      <img src="presenters/orion.jpg" alt="Orion" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Orion</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#kanixa-satori" class="presenter-card">
-      <img src="presenters/kanixa-satori.jpg" alt="Kanixa Satori" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Kanixa Satori</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#dala" class="presenter-card">
-      <img src="presenters/dala.jpg" alt="Dala" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Dala</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#chelsae-zirna" class="presenter-card">
-      <img src="presenters/chelsae-zirna.jpg" alt="Chelsae Zirna" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Chelsae Zirna</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#julia-vieau" class="presenter-card">
-      <img src="presenters/julia-vieau.jpg" alt="Julia Vieau" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Julia Vieau</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#tony-and-cris-hatch" class="presenter-card">
-      <img src="presenters/tony-and-cris-hatch.jpg" alt="Tony &amp; Cris Hatch" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Tony &amp; Cris Hatch</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
-      </div>
-    </a>
-    <a href="social-cards.html#sharon-scott" class="presenter-card">
+  <!-- TEASER STRIP -->
+  <div class="presenter-teaser-strip">
+
+    <!-- far left -->
+    <a href="presenters.html" class="pt-card far">
       <img src="presenters/sharon-scott.jpg" alt="Sharon Scott" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Sharon Scott</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+      <div class="pt-card-overlay">
+        <div class="pt-name">Sharon Scott</div>
+        <div class="pt-role">Somatic Guide</div>
       </div>
     </a>
-    <a href="social-cards.html#ben-raya-and-larinda-michelle" class="presenter-card">
-      <img src="presenters/ben-raya-and-larinda-michelle.jpg" alt="Ben Raya &amp; Larinda Michelle" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Ben Raya &amp; Larinda Michelle</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+
+    <!-- near left -->
+    <a href="presenters.html" class="pt-card near">
+      <img src="presenters/rina-trevi.png" alt="Rina Trevi" loading="lazy">
+      <div class="pt-card-overlay">
+        <div class="pt-name">Rina Trevi</div>
+        <div class="pt-role">Intimacy Coach</div>
       </div>
     </a>
-    <a href="social-cards.html#samantha-marvels" class="presenter-card">
-      <img src="presenters/samantha-marvels.jpg" alt="Samantha Marvels" loading="lazy">
-      <div class="presenter-card-hint">Get Social Card</div>
-      <div class="presenter-name-overlay">
-        <div class="presenter-name">Samantha Marvels</div>
-        <div class="presenter-workshop">Workshop Title Coming Soon</div>
+
+    <!-- center spotlight -->
+    <a href="presenters.html" class="pt-card center">
+      <img src="presenters/scottieo-mcclure.jpg" alt="ScottieO McClure" loading="lazy">
+      <div class="pt-card-overlay">
+        <div class="pt-name">ScottieO McClure</div>
+        <div class="pt-role">Creator &amp; Visionary</div>
       </div>
     </a>
+
+    <!-- near right -->
+    <a href="presenters.html" class="pt-card near">
+      <img src="presenters/amaya-shiva.png" alt="Amaya Shiva" loading="lazy">
+      <div class="pt-card-overlay">
+        <div class="pt-name">Amaya Shiva</div>
+        <div class="pt-role">Sacred Arts Facilitator</div>
+      </div>
+    </a>
+
+    <!-- far right -->
+    <a href="presenters.html" class="pt-card far">
+      <img src="presenters/mikaal-bates.jpg" alt="Mikaal Bates" loading="lazy">
+      <div class="pt-card-overlay">
+        <div class="pt-name">Mikaal Bates</div>
+        <div class="pt-role">Embodiment Guide</div>
+      </div>
+    </a>
+
+    <!-- +10 mystery card -->
+    <a href="presenters.html" class="pt-more">
+      <div class="pt-more-count">+10</div>
+      <div class="pt-more-label">more<br>presenters</div>
+    </a>
+
+  </div>
+
+  <div style="text-align:center;margin-top:2.5rem;position:relative;z-index:1">
+    <p style="font-size:0.9rem;color:rgba(255,255,255,0.45);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.5rem">Each one brings a gift you won't find anywhere else.</p>
+    <a href="presenters.html" class="btn-primary" style="font-size:1.05rem;padding:1rem 2.5rem">Meet the Full Lineup →</a>
+  </div>
+
+  <!-- hidden old grid (preserved for reference) -->
+  <div class="presenters-grid">
+
+    <!-- ScottieO McClure -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/scottieo-mcclure.jpg" alt="ScottieO McClure" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">ScottieO McClure</div>
+            <div class="presenter-workshop">Festival Founder &amp; Host</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">ScottieO McClure</div>
+          <div class="card-back-role">Festival Founder &amp; Host</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">ScottieO McClure is the visionary founder of Radiant Hearts Fest and the Ecstatic Hearts community. For over a decade he has guided thousands of people to break through emotional walls, reclaim authentic connection, and discover the full depth of love they are capable of giving and receiving.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Amaya Shiva -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/amaya-shiva.png" alt="Amaya Shiva" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Amaya Shiva</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Amaya Shiva</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Amaya Shiva is a returning presenter whose work weaves together embodiment, sensuality, and authentic connection into a powerful transformative experience.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mikaal Bates -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/mikaal-bates.jpg" alt="Mikaal Bates" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Mikaal Bates</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Mikaal Bates</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Mikaal brings a grounded, heart-centered presence to everything he facilitates — creating spaces where participants feel safe to go deep.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rina Trevi -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/rina-trevi.png" alt="Rina Trevi" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Rina Trevi</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Rina Trevi</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Rina Trevi is a returning presenter known for her ability to hold profound space for emotional opening and authentic relating.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Naughty Monkey -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/naughty-monkey.jpg" alt="Naughty Monkey" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Naughty Monkey</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Naughty Monkey</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Naughty Monkey brings playful energy and deep wisdom to the festival, helping participants reconnect with joy, freedom, and embodied expression.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lea Benavides -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/lea-benavides.jpg" alt="Lea Benavides" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Lea Benavides</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Lea Benavides</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Lea Benavides is a returning presenter whose work with connection and love has moved hundreds of participants to open their hearts in ways they never imagined possible.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orion -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/orion.jpg" alt="Orion" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Orion</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Orion</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Orion's facilitation style blends presence, compassion, and transformative tools that guide participants into new levels of aliveness and connection.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kanixa Satori -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/kanixa-satori.jpg" alt="Kanixa Satori" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Kanixa Satori</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Kanixa Satori</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Kanixa Satori brings a rare combination of warmth and depth to her work, creating experiences that stay with participants long after the festival ends.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dala -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/dala.jpg" alt="Dala" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Dala</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Dala</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Dala is a returning presenter whose personal journey through the festival — including profound healing with her family — makes her one of the most inspiring voices at Radiant Hearts.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chelsae Zirna -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/chelsae-zirna.jpg" alt="Chelsae Zirna" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Chelsae Zirna</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Chelsae Zirna</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Chelsae Zirna's work centers on embodied healing and authentic self-expression, guiding participants to release what no longer serves them and step into their fullest selves.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Julia Vieau -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/julia-vieau.jpg" alt="Julia Vieau" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Julia Vieau</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Julia Vieau</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Julia Vieau brings a deep well of presence and compassion to every space she holds, weaving together the ancient and the modern in transformative ways.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tony & Cris Hatch -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/tony-and-cris-hatch.jpg" alt="Tony &amp; Cris Hatch" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Tony &amp; Cris Hatch</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Tony &amp; Cris Hatch</div>
+          <div class="card-back-role">Presenters &amp; Facilitators</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Tony &amp; Cris Hatch present together as a couple, offering a living example of what deep, conscious partnership looks like — and how to cultivate it in your own life.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sharon Scott -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/sharon-scott.jpg" alt="Sharon Scott" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Sharon Scott</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Sharon Scott</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Sharon Scott is a gifted facilitator whose work bridges the heart and the body, helping participants move beyond the mind and into a felt sense of love and safety.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ben Raya & Larinda Michelle -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/ben-raya-and-larinda-michelle.jpg" alt="Ben Raya &amp; Larinda Michelle" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Ben Raya &amp; Larinda Michelle</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Ben Raya &amp; Larinda Michelle</div>
+          <div class="card-back-role">Presenters &amp; Facilitators</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Ben Raya &amp; Larinda Michelle co-facilitate with a rare chemistry and depth that creates unforgettable experiences for everyone in the room.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Samantha Marvels -->
+    <div class="card-scene" onclick="flipCard(this)">
+      <div class="presenter-card">
+        <div class="card-face card-front">
+          <img src="presenters/samantha-marvels.jpg" alt="Samantha Marvels" loading="lazy">
+          <div class="card-flip-hint">Learn More</div>
+          <div class="presenter-name-overlay">
+            <div class="presenter-name">Samantha Marvels</div>
+            <div class="presenter-workshop">Workshop Title Coming Soon</div>
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-back-close" onclick="closeCard(event,this)">✕</span>
+          <div class="card-back-name">Samantha Marvels</div>
+          <div class="card-back-role">Presenter &amp; Facilitator</div>
+          <div class="card-back-divider"></div>
+          <div class="card-back-bio">Bio coming soon. Samantha Marvels is a powerhouse facilitator who creates spaces of radical permission — where people finally feel free to be exactly who they are.</div>
+          <div class="card-back-workshops">
+            <div class="card-back-workshops-label">Workshops</div>
+            <p>Workshop titles coming soon</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
 
 <!-- ══ PHOTO STRIP ══ -->
 <div style="width:100%;height:500px;overflow:hidden;position:relative">
-  <img src="https://images.squarespace-cdn.com/content/v1/62bdad5b6a06017c25a469c4/1656597857849-E6X3708KZ5QKVG01IRRQ/3.jpeg"
+  <img src="1pic.webp"
        style="width:100%;height:100%;object-fit:cover;object-position:center" alt="Radiant Hearts community moment" loading="lazy">
   <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(8,1,19,0.7))"></div>
 </div>
@@ -977,12 +1493,12 @@
 
   <div class="experience-header">
     <div class="section-label" style="color:var(--pink-light)">The Experience</div>
-    <h2>What You May <span class="shimmer-text">Experience</span></h2>
-    <p>Every experience is invitational, consent-centered, and designed to support authentic connection, embodied presence, and personal freedom.</p>
+    <h2>What Happens When You <span class="shimmer-text">Show Up Fully</span></h2>
+    <p>Throughout the weekend, you may experience any or all of the following. Every moment is invitational — nothing required, everything possible.</p>
   </div>
 
-  <div class="container" style="max-width:900px;margin:0 auto">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+  <div class="container" style="max-width:960px;margin:0 auto">
+    <div id="experience-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
         <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
         <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Authentic relating and conscious connection</span>
@@ -1005,17 +1521,29 @@
       </div>
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
         <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Touch, energetic attunement, and sensual exploration</span>
+      </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
         <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Music, celebration, and community gatherings</span>
       </div>
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
         <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
-        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Expanded states of joy, vitality, and freedom</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Expanded states of joy, vitality, freedom, and connection</span>
       </div>
       <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
         <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
         <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Deep conversations and meaningful friendships</span>
       </div>
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:1.25rem 1.5rem;display:flex;align-items:flex-start;gap:0.85rem">
+        <span style="color:var(--pink-light);font-size:1.1rem;margin-top:2px">✦</span>
+        <span style="color:rgba(255,255,255,0.85);font-size:0.95rem;line-height:1.6">Opportunities for growth, healing, self-expression, and transformation</span>
+      </div>
     </div>
+
+    <p style="text-align:center;margin-top:2.5rem;font-size:0.92rem;color:rgba(255,255,255,0.5);max-width:680px;margin-left:auto;margin-right:auto;line-height:1.8">
+      Every experience is <strong style="color:rgba(255,255,255,0.75)">invitational, consent-centered</strong>, and designed to support authentic connection, embodied presence, emotional safety, and personal freedom.
+    </p>
   </div>
 </section>
 
@@ -1024,7 +1552,7 @@
 <section id="culture" style="padding:6rem 2rem;background:var(--soft)">
   <div style="max-width:860px;margin:0 auto">
     <div style="text-align:center;margin-bottom:3rem">
-      <div class="section-label">Safety &amp; Culture</div>
+      <div class="section-label">Consent &amp; Culture</div>
       <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;color:var(--text-dark);margin:0.75rem 0 1rem">
         A Space of Trust, Depth &amp; Freedom
       </h2>
@@ -1073,6 +1601,88 @@
     <p style="text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--text-muted)">
       18+ Only &nbsp;·&nbsp; These agreements create the container for everything that's possible here.
     </p>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="about.html#culture" class="btn-outline" style="color:var(--text-dark);border-color:var(--border-p)">Learn more about our culture and agreements →</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══ WHO THIS IS FOR ══ -->
+<section id="who">
+  <div class="who-inner">
+    <div class="section-label">Who This Is For</div>
+    <h2>You Are <span class="gradient-text">Welcome Here.</span></h2>
+    <div class="rule rule-center"></div>
+    <p>
+      Radiant Hearts Fest is for open-minded, growth-oriented adults who value:
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:0.6rem;margin:1.25rem auto 2rem;max-width:700px">
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Authentic Connection</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Embodiment</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Attraction</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Vitality</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Emotional Depth</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Expanded Consciousness</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Meaningful Relationships</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Self-Expression</span>
+      <span style="padding:0.4rem 1rem;border-radius:999px;border:1px solid var(--border-p);font-size:0.82rem;color:var(--text-muted)">Conscious Community</span>
+    </div>
+
+    <p style="font-size:1rem;color:var(--text-muted);max-width:640px;margin:0 auto 2.5rem;line-height:1.8">
+      Whether you are single, partnered, shy, expressive, experienced, spiritually curious, or simply ready for something more real — <strong style="color:var(--text-dark)">you are welcome here.</strong>
+    </p>
+
+    <div class="who-grid">
+      <div class="who-card for-you" style="grid-column:span 1">
+        <h4 class="for">You'll thrive here if…</h4>
+        <ul class="who-list">
+          <li><span class="marker-yes">✦</span> You desire deeper intimacy, real connection, and more fulfilling relationships</li>
+          <li><span class="marker-yes">✦</span> You're single, partnered, shy, expressive, experienced, or simply ready for something more real</li>
+          <li><span class="marker-yes">✦</span> You're curious about tantra, embodiment, polarity, or conscious relating</li>
+          <li><span class="marker-yes">✦</span> You want to feel more alive, free, and fully expressed</li>
+          <li><span class="marker-yes">✦</span> You value a community that holds depth, safety, and joy at the same time</li>
+        </ul>
+      </div>
+      <div class="who-card">
+        <h4>This may not be aligned if…</h4>
+        <ul class="who-list">
+          <li><span class="marker-x">×</span> You're highly conservative or emotionally closed</li>
+          <li><span class="marker-x">×</span> You're uncomfortable with sensuality or authentic self-expression</li>
+          <li><span class="marker-x">×</span> You're seeking an explicitly sexual environment</li>
+        </ul>
+        <p style="margin-top:1.25rem;font-size:0.88rem;color:var(--text-muted);line-height:1.7;font-weight:600">
+          18+ Only
+        </p>
+        <p style="margin-top:0.5rem;font-size:0.88rem;color:var(--text-muted);line-height:1.7">
+          If you're unsure whether this is right for you — come with an open heart.
+          That's always been enough.
+        </p>
+      </div>
+    </div>
+
+    <!-- Photo mosaic using local images -->
+    <div style="max-width:860px;margin:3rem auto 0">
+      <div id="love-photo-mosaic" style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:190px 190px;gap:6px;border-radius:20px;overflow:hidden">
+        <img src="9pic.webp"
+             style="width:100%;height:100%;object-fit:cover;grid-row:span 2;display:block"
+             alt="Radiant Hearts community — circle gathering" loading="lazy" />
+        <img src="1pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Festival connection" loading="lazy" />
+        <img src="3pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Authentic connection — festival moment" loading="lazy" />
+        <img src="20pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Community dance circle" loading="lazy" />
+        <img src="21pic.webp"
+             style="width:100%;height:100%;object-fit:cover;display:block"
+             alt="Presence and connection" loading="lazy" />
+      </div>
+      <p style="text-align:center;font-size:0.74rem;color:var(--text-muted);margin-top:0.75rem;letter-spacing:0.06em">Real moments · Eyes open. Hearts open. Fully here.</p>
+    </div>
   </div>
 </section>
 
@@ -1148,9 +1758,9 @@
   </style>
 
   <div class="love-header container-narrow">
-    <div class="section-label" style="color:var(--pink-light)">What People Say</div>
-    <h2>Hear It From the People<br><em style="font-style:italic;color:var(--pink-light)">Who Came to the Edge.</em></h2>
-    <p>These aren't curated highlights. These are real humans, telling you what happened inside of them.</p>
+    <div class="section-label" style="color:var(--pink-light)">Real Stories</div>
+    <h2>They Were Nervous Too.<br><em style="font-style:italic;color:var(--pink-light)">Then This Happened.</em></h2>
+    <p>These aren't highlight reels. These are real people telling you what shifted — in their relationships, their bodies, and themselves.</p>
   </div>
 
   <!-- NOTE FOR MIRO: Quotes below are drawn from the existing testimonial library.
@@ -1285,147 +1895,35 @@
 </section>
 
 
-<!-- ══ WHO THIS IS FOR ══ -->
-<section id="who">
-  <div class="who-inner">
-    <div class="section-label">Who This Is For</div>
-    <h2>You Are <span class="gradient-text">Welcome Here.</span></h2>
-    <div class="rule rule-center"></div>
-    <p>
-      Radiant Hearts Fest is for open-minded, growth-oriented adults who value authentic connection,
-      embodiment, attraction, vitality, emotional depth, and meaningful relationships.
-    </p>
-
-    <div class="who-grid">
-      <div class="who-card for-you" style="grid-column:span 1">
-        <h4 class="for">You'll thrive here if…</h4>
-        <ul class="who-list">
-          <li><span class="marker-yes">✦</span> You desire deeper intimacy, real connection, and more fulfilling relationships</li>
-          <li><span class="marker-yes">✦</span> You're single, partnered, shy, expressive, experienced, or simply ready for something more real</li>
-          <li><span class="marker-yes">✦</span> You're curious about tantra, embodiment, polarity, or conscious relating</li>
-          <li><span class="marker-yes">✦</span> You want to feel more alive, free, and fully expressed</li>
-          <li><span class="marker-yes">✦</span> You value a community that holds depth, safety, and joy at the same time</li>
-        </ul>
-      </div>
-      <div class="who-card">
-        <h4>This may not be aligned if…</h4>
-        <ul class="who-list">
-          <li><span class="marker-x">×</span> You're highly conservative or strongly uncomfortable with sensuality or self-expression</li>
-          <li><span class="marker-x">×</span> You're seeking an explicitly sexual environment</li>
-          <li><span class="marker-x">×</span> You're under 18</li>
-        </ul>
-        <p style="margin-top:1.25rem;font-size:0.88rem;color:var(--text-muted);line-height:1.7">
-          If you're unsure whether this is right for you — come with an open heart.
-          That's always been enough.
-        </p>
-      </div>
-    </div>
-
-    <!-- Photo mosaic using local images -->
-    <div style="max-width:860px;margin:3rem auto 0">
-      <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:190px 190px;gap:6px;border-radius:20px;overflow:hidden">
-        <img src="9pic.webp"
-             style="width:100%;height:100%;object-fit:cover;grid-row:span 2;display:block"
-             alt="Radiant Hearts community — circle gathering" loading="lazy" />
-        <img src="1pic.webp"
-             style="width:100%;height:100%;object-fit:cover;display:block"
-             alt="Festival connection" loading="lazy" />
-        <img src="3pic.webp"
-             style="width:100%;height:100%;object-fit:cover;display:block"
-             alt="Authentic connection — festival moment" loading="lazy" />
-        <img src="20pic.webp"
-             style="width:100%;height:100%;object-fit:cover;display:block"
-             alt="Community dance circle" loading="lazy" />
-        <img src="21pic.webp"
-             style="width:100%;height:100%;object-fit:cover;display:block"
-             alt="Presence and connection" loading="lazy" />
-      </div>
-      <p style="text-align:center;font-size:0.74rem;color:var(--text-muted);margin-top:0.75rem;letter-spacing:0.06em">Real moments · Eyes open. Hearts open. Fully here.</p>
-    </div>
-  </div>
-</section>
 
 
-
-
-
-<!-- ══ EARLY ACCESS ══ -->
-<section id="name-poll" style="padding:6rem 2rem;background:var(--deep2);text-align:center;position:relative;overflow:hidden">
-  <div class="orb orb-purple" style="width:500px;height:500px;top:-80px;left:-100px;animation-duration:20s;opacity:0.25"></div>
-  <div class="orb orb-pink"   style="width:400px;height:400px;bottom:-60px;right:-80px;animation-duration:14s;opacity:0.2"></div>
-
-  <div style="position:relative;z-index:1;max-width:580px;margin:0 auto">
-    <div class="section-label" style="color:var(--pink-light)">Join the Movement</div>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:#fff;margin:0.75rem 0 1rem;line-height:1.15">
-      Be the First to Know<br><em style="font-style:italic;color:var(--pink-light)">When Tickets Drop.</em>
-    </h2>
-    <p style="color:rgba(255,255,255,0.7);margin-bottom:2rem;font-size:1rem;line-height:1.75">
-      Early access, founder pricing, and community updates —<br>straight to your inbox.
-    </p>
-
-    <form onsubmit="submitEarlyAccess(event)"
-          style="display:flex;flex-direction:column;gap:0.85rem;max-width:420px;margin:0 auto">
-      <input type="text" id="eaFirst" placeholder="First name"
-             style="padding:0.9rem 1.25rem;border-radius:12px;border:1.5px solid rgba(212,175,55,0.3);background:rgba(255,255,255,0.06);color:#fff;font-family:'Jost',sans-serif;font-size:0.95rem;outline:none"
-             required />
-      <input type="email" id="eaEmail" placeholder="Your email"
-             style="padding:0.9rem 1.25rem;border-radius:12px;border:1.5px solid rgba(212,175,55,0.3);background:rgba(255,255,255,0.06);color:#fff;font-family:'Jost',sans-serif;font-size:0.95rem;outline:none"
-             required />
-      <button type="submit" class="btn-primary" style="font-size:1rem;padding:1rem 2rem">
-        Get Early Access &#8594;
-      </button>
-    </form>
-
-    <p id="eaSuccess" style="display:none;margin-top:1.5rem;color:var(--pink-light);font-size:0.95rem;font-weight:600">
-      ✦ &nbsp; You're in. We'll be in touch soon.
-    </p>
-    <p style="margin-top:1.25rem;font-size:0.78rem;color:rgba(255,255,255,0.35)">No spam. Unsubscribe anytime. 18+ only.</p>
-  </div>
-</section>
-
-<script>
-function submitEarlyAccess(e) {
-  e.preventDefault();
-  var first = document.getElementById('eaFirst').value.trim();
-  var email = document.getElementById('eaEmail').value.trim();
-  if (!first || !email) return;
-  fetch('/netlify/functions/ecstatic-hearts', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ formType: 'earlyAccess', firstName: first, lastName: '', email: email, phone: '' })
-  }).catch(function(){});
-  document.querySelector('form[onsubmit="submitEarlyAccess(event)"]').style.display = 'none';
-  document.getElementById('eaSuccess').style.display = 'block';
-}
-</script>
 
 
 <!-- ══ INVESTMENT ══ -->
 <section id="invest">
   <div class="invest-inner">
-    <div class="section-label" style="color:var(--pink-light)">Your Investment</div>
-    <h2>What You're Deciding</h2>
+    <div class="section-label" style="color:var(--pink-light)">Secure Your Spot</div>
+    <h2>Ready to Say Yes<br><em style="font-style:italic;color:var(--pink-light)">to Yourself?</em></h2>
     <div class="rule rule-center"></div>
     <p>
-      Not whether this is worth it.<br>
-      You already know the answer to that.<br><br>
-      The real question is: is this the right moment?<br>
-      Your exploration call is the place to answer that.
+      Early bird pricing is available for the first 50 tickets only.<br>
+      Once they're gone, the price goes up — and spots are limited by design.<br><br>
+      <strong style="color:rgba(255,255,255,0.9)">This event sells out. Don't wait on the feeling that got you here.</strong>
     </p>
 
     <!-- PRE-LAUNCH — ACTIVE -->
     <div class="invest-card" style="margin-bottom:1.5rem;border-color:rgba(212,175,55,0.6);position:relative">
       <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gradient);color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.35rem 1.2rem;border-radius:999px;white-space:nowrap">
-        🔥 Pre-Launch Sale — Limited Time
+        🔥 Early Bird — First 50 Tickets
       </div>
       <div class="invest-event" style="margin-top:1.25rem">Austin, Texas · December 4–6, 2026</div>
       <div class="invest-name">Radiant Hearts<br>Fest Austin</div>
 
       <div style="display:flex;align-items:baseline;justify-content:center;gap:0.75rem;margin:0.5rem 0 0.15rem">
         <div style="font-size:2.8rem;font-weight:700;color:#fff;font-family:'Cormorant Garamond',serif">$299</div>
-        <div style="font-size:1.1rem;color:rgba(255,255,255,0.4);text-decoration:line-through;font-family:'Cormorant Garamond',serif">$449</div>
+        <div style="font-size:2rem;color:rgba(255,255,255,0.55);text-decoration:line-through;font-family:'Cormorant Garamond',serif">$449</div>
       </div>
-      <div class="invest-when" style="color:var(--pink-light)">Pre-launch sale price · Save $150</div>
+      <div class="invest-when" style="color:var(--pink-light)">Early bird price · Save $150 · First 50 tickets only</div>
 
       <div class="invest-includes">
         <div class="invest-includes-label">What's Included</div>
@@ -1437,11 +1935,11 @@ function submitEarlyAccess(e) {
         <span class="invest-item">✦ Integration support</span>
       </div>
 
-      <a href="mailto:tantra@ecstatichearts.com?subject=Radiant%20Hearts%20Fest%20Ticket%20%E2%80%94%20Pre-Launch%20%24299" class="btn-primary" style="display:block;text-align:center">
+      <a href="https://evokemedia.io/order-form-radiant-hearts-page" class="btn-primary" style="display:block;text-align:center">
         Get My Ticket at $299 &#8594;
       </a>
       <div class="invest-note">
-        Pre-launch price ends when the sale closes. Regular price: $449.<br>
+        Early bird price available for the first 50 tickets only. Regular price: $449.<br>
         Questions? Email tantra@ecstatichearts.com
       </div>
     </div>
@@ -1462,8 +1960,8 @@ function submitEarlyAccess(e) {
 <!-- ══ FAQ ══ -->
 <section id="faq">
   <div class="faq-inner">
-    <h2>Questions People Ask</h2>
-    <p>If something isn't here, your exploration call will answer it.</p>
+    <h2>Still Have Questions?</h2>
+    <p>You're not the only one. We've answered everything we could think of — honestly and without spin. <a href="faq.html" style="color:var(--purple);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(107,29,74,0.3)">Visit the full FAQ →</a></p>
     <div class="faq-grid">
       <div class="faq-item">
         <h4>Is this explicit or sexual?</h4>
@@ -1505,29 +2003,6 @@ function submitEarlyAccess(e) {
   </div>
 </section>
 
-
-<!-- ══ HEART CLOSE CTA ══ -->
-<section id="cta">
-  <div class="orb orb-purple" style="width:500px;height:500px;top:-120px;left:-100px;animation-duration:18s;opacity:0.3"></div>
-  <div class="orb orb-pink"   style="width:420px;height:420px;bottom:-100px;right:-80px;animation-duration:13s;animation-delay:6s;opacity:0.3"></div>
-
-  <div class="cta-inner">
-    <div class="section-label" style="color:var(--pink-light)">The Invitation</div>
-    <h2>Something in You<br><em>Already Knows.</em></h2>
-    <div class="rule rule-center"></div>
-    <p>
-      The practical questions will get answered on your call.<br>
-      What matters right now is simpler than that.<br><br>
-      <strong style="color:rgba(255,255,255,0.9)">Is your heart saying yes?</strong><br><br>
-      That's enough. That's always been enough.<br>
-      The rest is just logistics.
-    </p>
-    <a href="https://calendly.com/ecstatichearts" target="_blank" class="btn-primary" style="font-size:1rem;padding:1.1rem 2.75rem">
-      Begin Your Journey →
-    </a>
-    <p class="cta-sub">Free · Unhurried · No obligation</p>
-  </div>
-</section>
 
 
 
@@ -1627,96 +2102,6 @@ function submitEarlyAccess(e) {
 </section>
 
 
-<!-- ══ PARTNERS ══ -->
-<section id="partners" style="padding:5rem 0;background:linear-gradient(to bottom,var(--deep),rgba(8,1,19,0.95));overflow:hidden">
-  <div style="text-align:center;margin-bottom:2.5rem;padding:0 2rem">
-    <div class="section-label">Community</div>
-    <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--light);margin-top:0.5rem">
-      Built With Purpose, Backed By Leaders
-    </h2>
-  </div>
-
-  <style>
-    .eh-partners-track { display:flex; gap:3rem; align-items:center; width:max-content; animation:eh-scroll 40s linear infinite; }
-    .eh-partners-track2 { animation-direction:reverse; animation-duration:50s; margin-top:2rem; }
-    .eh-partners-wrap { overflow:hidden; mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent); }
-    @keyframes eh-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-    .eh-partner-logo { height:48px; width:auto; object-fit:contain; filter:grayscale(1) brightness(2) contrast(1.1); opacity:0.65; transition:opacity 0.3s,filter 0.3s; flex-shrink:0; }
-    .eh-partner-logo:hover { filter:none; opacity:1; }
-    .eh-partner-text { white-space:nowrap; font-size:0.9rem; font-weight:600; letter-spacing:0.08em; color:rgba(255,255,255,0.45); text-transform:uppercase; padding:0 1rem; }
-  </style>
-
-  <!-- Row 1 — ScottieO's community & partners -->
-  <div class="eh-partners-wrap">
-    <div class="eh-partners-track">
-      <span class="eh-partner-text">Austin Tantra Festival</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Ecstatic Hearts Community</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Body Electric School</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">ISTA</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Sacred Intimacy Arts</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Institute for Inner Peace</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Rock Your Gift</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <!-- duplicate for seamless loop -->
-      <span class="eh-partner-text">Austin Tantra Festival</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Ecstatic Hearts Community</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Body Electric School</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">ISTA</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Sacred Intimacy Arts</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Institute for Inner Peace</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Rock Your Gift</span>
-      <span style="color:var(--purple);font-size:1.2rem">◆</span>
-    </div>
-  </div>
-
-  <!-- Row 2 reverse -->
-  <div class="eh-partners-wrap" style="margin-top:2rem">
-    <div class="eh-partners-track eh-partners-track2">
-      <span class="eh-partner-text">Breathwork Austin</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Conscious Love Collective</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Wheel of Consent</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Embodied Awakening</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Ecstatic Dance Austin</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Sacred Sexuality Summit</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Somatic Arts Collective</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <!-- duplicate for seamless loop -->
-      <span class="eh-partner-text">Breathwork Austin</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Conscious Love Collective</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Wheel of Consent</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Embodied Awakening</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Ecstatic Dance Austin</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Sacred Sexuality Summit</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-      <span class="eh-partner-text">Somatic Arts Collective</span>
-      <span style="color:var(--pink);font-size:1.2rem">◆</span>
-    </div>
-  </div>
-  <!-- ⚠️ Replace with ScottieO's actual partner logos once sourced -->
-</section>
 
 
 <!-- ══ FINALE — Closing Bang ══ -->
@@ -1754,11 +2139,8 @@ function submitEarlyAccess(e) {
       font-size:clamp(2.6rem,7vw,5rem);
       font-weight:700;color:#fff;line-height:1.1;margin:1rem 0 1.25rem;
       text-shadow:0 4px 80px rgba(179,18,61,0.5),0 2px 20px rgba(0,0,0,0.8)">
-      "Feel it to heal it,<br>but know it's not true."
+      Where the Heart Leads,<br><em style="color:var(--pink-light)">the Body Follows.</em>
     </h2>
-
-    <p style="font-size:0.78rem;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
-      color:rgba(255,255,255,0.45);margin-bottom:2rem">— ScottieO McClure</p>
 
     <div class="rule rule-center" style="margin:0 auto 2rem"></div>
 
@@ -1779,7 +2161,7 @@ function submitEarlyAccess(e) {
 
     <p style="margin-top:3.5rem;font-size:0.72rem;font-weight:700;letter-spacing:0.22em;
       text-transform:uppercase;color:rgba(255,255,255,0.28)">
-      Radiant Hearts Fest &middot; August 2026 &middot; Austin, Texas
+      Radiant Hearts Fest &middot; December 4–6, 2026 &middot; Austin, Texas
     </p>
   </div>
 </section>
@@ -1788,20 +2170,18 @@ function submitEarlyAccess(e) {
 <!-- ══ FOOTER ══ -->
 <footer>
   <div class="footer-brand">
-    <a href="https://www.ecstatichearts.com" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none">
-      <img src="ecstatic-hearts-logo.png" alt="Ecstatic Hearts" style="height:36px;width:auto;mix-blend-mode:screen;filter:brightness(1.1)">
-      <span style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:#fff;letter-spacing:0.04em">Ecstatic <span class="gradient-text">Hearts</span></span>
+    <a href="festival.html">
+      <img src="rhf-logo-transparent.png" alt="Radiant Hearts Fest" style="height:clamp(52px,8vw,80px);width:auto;display:block;margin:0 auto">
     </a>
   </div>
   <p>ScottieO McClure · Austin, Texas</p>
   <div class="footer-links">
     <a href="https://www.ecstatichearts.com">Home</a>
-    <a href="retreat.html">Dominican Republic Retreat</a>
     <a href="https://www.ecstatichearts.com/live-events">All Events</a>
     <a href="https://www.ecstatichearts.com/about">About ScottieO</a>
     <a href="mailto:tantra@ecstatichearts.com">Contact</a>
   </div>
-  <p>© 2026 Ecstatic Hearts · ScottieO McClure · <a href="#" style="color:inherit">Privacy</a> · <a href="#" style="color:inherit">Terms</a></p>
+  <p>© 2026 Radiant Hearts Fest · ScottieO McClure · <a href="#" style="color:inherit">Privacy</a> · <a href="#" style="color:inherit">Terms</a></p>
 </footer>
 
 
@@ -2162,18 +2542,27 @@ function submitEarlyAccess(e) {
 })();
 </script>
 
-<!-- ══ SCROLL-IN ANIMATION FOR PRESENTER CARDS ══ -->
+<!-- ══ PRESENTER CARD FLIP + SCROLL-IN ══ -->
 <script>
+function flipCard(scene) {
+  var wasFlipped = scene.classList.contains('flipped');
+  document.querySelectorAll('.card-scene.flipped').forEach(function(s) { s.classList.remove('flipped'); });
+  if (!wasFlipped) scene.classList.add('flipped');
+}
+function closeCard(event, btn) {
+  event.stopPropagation();
+  btn.closest('.card-scene').classList.remove('flipped');
+}
 (function() {
   if (!window.IntersectionObserver) return;
-  const cards = document.querySelectorAll('.presenter-card');
-  cards.forEach(c => {
-    c.style.opacity = '0';
-    c.style.transform = 'translateY(24px)';
-    c.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  const scenes = document.querySelectorAll('#presenters .card-scene');
+  scenes.forEach(function(s) {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(24px)';
+    s.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
   });
-  const obs = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
+  const obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
       if (e.isIntersecting) {
         e.target.style.opacity = '1';
         e.target.style.transform = 'translateY(0)';
@@ -2181,8 +2570,8 @@ function submitEarlyAccess(e) {
       }
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-  cards.forEach((c, i) => {
-    setTimeout(() => obs.observe(c), i * 60);
+  scenes.forEach(function(s, i) {
+    setTimeout(function() { obs.observe(s); }, i * 60);
   });
 })();
 </script>
