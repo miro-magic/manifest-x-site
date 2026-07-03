@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MXM Membership Flywheel — Build Guide + Email Copy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg: #0d0d14;
+      --gold: #c9a84c;
+      --gold-light: #e4c97e;
+      --violet: #7c3aed;
+      --white: #f5f0ff;
+      --muted: #a89dbf;
+      --glass: rgba(255,255,255,0.04);
+      --glass-b: rgba(201,168,76,0.2);
+    }
+    body { background:var(--bg); color:var(--white); font-family:'Inter',sans-serif; font-weight:300; line-height:1.75; padding:48px 32px; max-width:900px; margin:0 auto; }
+
+    h1 { font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; background:linear-gradient(135deg,#c9a84c,#e4c97e); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px; }
+    .tagline { color:var(--muted); font-size:0.9rem; margin-bottom:48px; }
+
+    h2 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--white); margin:48px 0 16px; }
+    h3 { font-size:0.85rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin:28px 0 12px; }
+    p { color:var(--muted); margin-bottom:12px; font-size:0.9rem; }
+    strong { color:var(--white); font-weight:600; }
+    code { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.25); padding:2px 8px; border-radius:4px; font-size:0.82rem; color:var(--gold); font-family:monospace; }
+
+    .divider { height:1px; background:linear-gradient(90deg,transparent,rgba(201,168,76,0.3),transparent); margin:40px 0; }
+
+    /* Flywheel visual */
+    .flywheel {
+      display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:24px 0 40px;
+    }
+    .flywheel-step {
+      background:var(--glass); border:1px solid var(--glass-b); border-radius:16px; padding:24px;
+      display:flex; gap:16px; align-items:flex-start;
+    }
+    .flywheel-num {
+      width:36px; height:36px; border-radius:50%; background:rgba(201,168,76,0.12);
+      border:1px solid rgba(201,168,76,0.4); display:flex; align-items:center; justify-content:center;
+      font-weight:700; font-size:0.85rem; color:var(--gold); flex-shrink:0;
+    }
+    .flywheel-body h4 { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); margin-bottom:4px; }
+    .flywheel-body p { margin:0; font-size:0.82rem; }
+
+    /* Course structure */
+    .course-block {
+      background:var(--glass); border:1px solid var(--glass-b); border-radius:16px; padding:28px; margin-bottom:16px;
+    }
+    .course-header { display:flex; align-items:center; gap:16px; margin-bottom:16px; }
+    .course-icon { font-size:1.6rem; }
+    .course-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--white); }
+    .course-meta { font-size:0.72rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin-top:2px; }
+
+    .lesson-row { display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .lesson-row:last-child { border-bottom:none; }
+    .lesson-num { font-size:0.72rem; font-weight:700; color:var(--muted); width:20px; flex-shrink:0; padding-top:2px; }
+    .lesson-name { font-size:0.88rem; color:var(--white); font-weight:500; }
+    .lesson-type { font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin-top:3px; }
+
+    /* Email blocks */
+    .email-block {
+      background:rgba(13,13,20,0.8); border:1px solid rgba(201,168,76,0.2); border-radius:16px;
+      overflow:hidden; margin-bottom:24px;
+    }
+    .email-header {
+      background:rgba(201,168,76,0.08); border-bottom:1px solid rgba(201,168,76,0.2);
+      padding:16px 24px; display:flex; gap:16px; align-items:center;
+    }
+    .email-day {
+      background:var(--gold); color:#000; font-size:0.7rem; font-weight:700; letter-spacing:0.1em;
+      text-transform:uppercase; padding:4px 12px; border-radius:999px;
+    }
+    .email-trigger { font-size:0.78rem; color:var(--muted); }
+    .email-subject { font-size:0.88rem; font-weight:600; color:var(--white); }
+    .email-body { padding:24px; }
+    .email-copy { white-space:pre-line; font-size:0.88rem; color:var(--muted); line-height:1.9; font-family:'Inter',sans-serif; }
+    .email-copy strong { color:var(--white); }
+
+    /* GHL steps */
+    .steps { counter-reset:step; display:flex; flex-direction:column; gap:12px; margin:16px 0; }
+    .step {
+      display:flex; gap:16px; align-items:flex-start;
+      background:var(--glass); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:16px 20px;
+      counter-increment:step;
+    }
+    .step::before {
+      content:counter(step);
+      width:28px; height:28px; border-radius:50%;
+      background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.3);
+      display:flex; align-items:center; justify-content:center;
+      font-size:0.78rem; font-weight:700; color:var(--gold); flex-shrink:0;
+      line-height:28px; text-align:center;
+    }
+    .step-body { flex:1; }
+    .step-action { font-size:0.88rem; font-weight:600; color:var(--white); margin-bottom:4px; }
+    .step-path { font-size:0.78rem; color:var(--muted); }
+    .step-path code { font-size:0.76rem; }
+
+    .time-badge { display:inline-block; padding:3px 10px; border-radius:999px; background:rgba(124,58,237,0.15); border:1px solid rgba(124,58,237,0.3); font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#a78bfa; margin-left:8px; }
+
+    .callout {
+      background:rgba(201,168,76,0.06); border:1px solid rgba(201,168,76,0.25); border-left:3px solid var(--gold);
+      border-radius:0 12px 12px 0; padding:16px 20px; margin:20px 0;
+    }
+    .callout strong { color:var(--gold); display:block; margin-bottom:4px; font-size:0.82rem; letter-spacing:0.08em; text-transform:uppercase; }
+
+    .tag { display:inline-block; padding:3px 10px; border-radius:999px; background:rgba(201,168,76,0.08); border:1px solid rgba(201,168,76,0.25); font-size:0.7rem; color:var(--gold); font-weight:600; margin:2px; }
+  </style>
+</head>
+<body>
+
+<h1>The MXM Membership Flywheel</h1>
+<div class="tagline">80/20 build guide · course structure · email sequences · GHL step-by-step</div>
+
+<!-- ══ FLYWHEEL ══ -->
+<h2>The Engine: 4 Moments That Drive Everything</h2>
+<p>One member who gets a result becomes 3 referrals. Here's the loop.</p>
+
+<div class="flywheel">
+  <div class="flywheel-step">
+    <div class="flywheel-num">1</div>
+    <div class="flywheel-body">
+      <h4>HOOK — First 5 Minutes</h4>
+      <p>Branded welcome video → "Start Here" module → they feel they made the right call immediately.</p>
+    </div>
+  </div>
+  <div class="flywheel-step">
+    <div class="flywheel-num">2</div>
+    <div class="flywheel-body">
+      <h4>WIN — First 24–48 Hours</h4>
+      <p>Complete one Workbook exercise → get a real insight → post it in the community channel.</p>
+    </div>
+  </div>
+  <div class="flywheel-step">
+    <div class="flywheel-num">3</div>
+    <div class="flywheel-body">
+      <h4>SHARE — Day 7–14</h4>
+      <p>Automated ask: "What shifted for you?" → capture testimonial → amplify in community + IG.</p>
+    </div>
+  </div>
+  <div class="flywheel-step">
+    <div class="flywheel-num">4</div>
+    <div class="flywheel-body">
+      <h4>REFER — Day 30</h4>
+      <p>On fire. Automated invite: "Who needs this?" → affiliate link → new member → loop restarts.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ COURSE STRUCTURE ══ -->
+<h2>Course Structure — Build This in GHL</h2>
+<p>Three products. Each gets its own thumbnail. Total build time: ~25 minutes in GHL UI.</p>
+
+<!-- MASTERCLASS -->
+<div class="course-block">
+  <div class="course-header">
+    <div class="course-icon">🎓</div>
+    <div>
+      <div class="course-title">Manifest X Masterclass</div>
+      <div class="course-meta">Product · 5 Lessons · YouTube Embeds · Free for members</div>
+    </div>
+  </div>
+  <p style="margin-bottom:16px;font-size:0.82rem"><strong>GHL Description (paste this):</strong> "Five sessions. One transformation. Miro takes you through the complete framework for 10× income, impact, and intuition — from inner belief work to empire architecture. Watch in order."</p>
+
+  <div class="lesson-row">
+    <div class="lesson-num">1</div>
+    <div>
+      <div class="lesson-name">The Inner Breakthrough</div>
+      <div class="lesson-type">YouTube embed · Paste video URL from playlist video 1</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">2</div>
+    <div>
+      <div class="lesson-name">Generational Worth Blueprint</div>
+      <div class="lesson-type">YouTube embed · Paste video URL from playlist video 2</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">3</div>
+    <div>
+      <div class="lesson-name">10× High-Ticket Sales Mastery</div>
+      <div class="lesson-type">YouTube embed · Paste video URL from playlist video 3</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">4</div>
+    <div>
+      <div class="lesson-name">Scale Your Conscious Impact</div>
+      <div class="lesson-type">YouTube embed · Paste video URL from playlist video 4</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">5</div>
+    <div>
+      <div class="lesson-name">Empire Architecture</div>
+      <div class="lesson-type">YouTube embed · Paste video URL from playlist video 5</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:16px">
+    <strong>📋 Note</strong>
+    Open your YouTube playlist in a new tab → right-click each video → Copy video URL → paste into each lesson's Video URL field in GHL. Update lesson titles to match the real video titles from the playlist.
+  </div>
+</div>
+
+<!-- GWW WORKBOOK -->
+<div class="course-block">
+  <div class="course-header">
+    <div class="course-icon">📖</div>
+    <div>
+      <div class="course-title">Generational Worth Workbook</div>
+      <div class="course-meta">Product · 1 PDF Download + Intro Video · Free for members</div>
+    </div>
+  </div>
+  <p style="margin-bottom:16px;font-size:0.82rem"><strong>GHL Description (paste this):</strong> "This workbook is your mirror and your map. Fill it out slowly, honestly, over 7 days. The exercises inside have helped clients break through $6K/month ceilings to $30K+. The work is inner. The results are real."</p>
+
+  <div class="lesson-row">
+    <div class="lesson-num">1</div>
+    <div>
+      <div class="lesson-name">How to Use This Workbook (Intro)</div>
+      <div class="lesson-type">Short video from Miro — 2–3 min — record on phone, upload directly</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">2</div>
+    <div>
+      <div class="lesson-name">Download Your Workbook PDF</div>
+      <div class="lesson-type">File upload · Upload the GWW PDF · set as downloadable resource</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">3</div>
+    <div>
+      <div class="lesson-name">Share Your First Win (Community Prompt)</div>
+      <div class="lesson-type">Text lesson · Contains the prompt to post in #wins-and-celebrations</div>
+    </div>
+  </div>
+
+  <div class="callout" style="margin-top:16px">
+    <strong>💡 The Win Prompt (paste as lesson 3 content)</strong>
+    After completing Section 1 of the workbook, post your biggest insight in the <strong>#wins-and-celebrations</strong> channel. Start with: <em>"Before this exercise I believed ____. After this exercise I realized ____."</em> This is where the magic happens — and where your testimonial begins.
+  </div>
+</div>
+
+<!-- ARC -->
+<div class="course-block">
+  <div class="course-header">
+    <div class="course-icon">📚</div>
+    <div>
+      <div class="course-title">ARC — Advanced Readers Club</div>
+      <div class="course-meta">Product · Monthly · Members-Only · Premium tier or included</div>
+    </div>
+  </div>
+  <p style="margin-bottom:16px;font-size:0.82rem"><strong>GHL Description (paste this):</strong> "The books the top 1% are reading — curated by Miro. One book per month, one live session to extract the highest-leverage insights. Because the fastest shortcut to someone's level is reading what they read."</p>
+
+  <div class="lesson-row">
+    <div class="lesson-num">1</div>
+    <div>
+      <div class="lesson-name">ARC Welcome + Reading Philosophy</div>
+      <div class="lesson-type">Video — Miro explains the curation method and why this accelerates income</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">2</div>
+    <div>
+      <div class="lesson-name">Month 1: [Current Book Title]</div>
+      <div class="lesson-type">PDF summary + discussion questions + replay of live session</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">3</div>
+    <div>
+      <div class="lesson-name">ARC Book Library (Archive)</div>
+      <div class="lesson-type">Running list of all past reads — add each month</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ COMMUNITY STRUCTURE ══ -->
+<h2>Community Channels — Set Up in GHL Communities</h2>
+<p>Four channels. Each has a specific job in the flywheel.</p>
+<div class="course-block" style="padding:20px 28px">
+  <div class="lesson-row">
+    <div class="lesson-num">📌</div>
+    <div>
+      <div class="lesson-name">#start-here</div>
+      <div class="lesson-type">Pinned welcome post · links to first course · explains the community</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">🔥</div>
+    <div>
+      <div class="lesson-name">#wins-and-celebrations</div>
+      <div class="lesson-type">Primary flywheel engine — where results get posted → harvested for testimonials</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">🧠</div>
+    <div>
+      <div class="lesson-name">#ask-miro</div>
+      <div class="lesson-type">Hot seat style Q&A · Miro answers 2–3 per week · generates content naturally</div>
+    </div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">📅</div>
+    <div>
+      <div class="lesson-name">#weekly-theme</div>
+      <div class="lesson-type">Miro posts the week's focus every Monday · drives engagement + retention</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ EMAIL SEQUENCES ══ -->
+<h2>The 4-Email Flywheel Sequence</h2>
+<p>Set these up in GHL → Automations → New Workflow → Trigger: <strong>Membership Access Granted</strong>.</p>
+
+<!-- EMAIL 1 -->
+<div class="email-block">
+  <div class="email-header">
+    <div class="email-day">Day 0</div>
+    <div>
+      <div class="email-subject">Subject: You're in. Here's your first move. 🔑</div>
+      <div class="email-trigger">Trigger: immediately on membership access granted</div>
+    </div>
+  </div>
+  <div class="email-body">
+    <div class="email-copy">
+Hey {{contact.first_name}},
+
+Welcome to Manifest X Mastermind.
+
+Not "welcome to the platform." Welcome to the <strong>room</strong>.
+
+The room where conscious entrepreneurs stop playing small. Where inner work becomes outer wealth. Where the next version of you isn't a fantasy — it's a strategy.
+
+You made the right call.
+
+Here's your first move — do this in the next 60 minutes:
+
+<strong>→ Step 1: Watch Part 1 of the Manifest X Masterclass</strong>
+[members.manifestxmastermind.com/home → Masterclass]
+
+<strong>→ Step 2: Download the Generational Worth Workbook</strong>
+[members.manifestxmastermind.com/home → Workbook]
+
+<strong>→ Step 3: Introduce yourself in the community</strong>
+Go to #start-here → drop your name, what you do, and what you're here to manifest.
+
+One sentence. That's all it takes to be seen.
+
+This community is built on proximity. The more you show up, the faster you grow.
+
+I'll be in there. Come find me.
+
+To your highest level,
+Miro Heyink
+Manifest X Mastermind
+
+P.S. — The fastest ROI you'll ever get is the belief work in the workbook. Don't skip it. The strategy only lands when the inner game is set.
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL 2 -->
+<div class="email-block">
+  <div class="email-header">
+    <div class="email-day">Day 3</div>
+    <div>
+      <div class="email-subject">Subject: What happened when you did the exercise?</div>
+      <div class="email-trigger">Trigger: 3 days after Day 0 email</div>
+    </div>
+  </div>
+  <div class="email-body">
+    <div class="email-copy">
+Hey {{contact.first_name}},
+
+Quick check-in.
+
+Section 1 of the workbook has one exercise that stops people cold. Not because it's hard — because it's honest.
+
+The question: <em>What is the belief you've been protecting that's costing you the most money?</em>
+
+If you haven't done it yet — do it now. Set a timer for 10 minutes. Write without editing.
+
+If you have done it — I want to know what came up.
+
+Hit reply and tell me. No pitch, no agenda. I genuinely read these.
+
+The members who grow the fastest here are the ones who do the work AND share it. Sharing it locks it in. It also helps someone else see themselves in your story.
+
+Post it in <strong>#wins-and-celebrations</strong> when you're ready. You don't need a "big win" to post. An insight <em>is</em> a win.
+
+See you in there.
+
+Miro
+
+P.S. — You've got 5 sessions of the Masterclass waiting. If you haven't started, Part 1 alone is worth the price of admission. 15 minutes. Watch it tonight.
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL 3 -->
+<div class="email-block">
+  <div class="email-header">
+    <div class="email-day">Day 14</div>
+    <div>
+      <div class="email-subject">Subject: Can I share your story?</div>
+      <div class="email-trigger">Trigger: 14 days after Day 0 email</div>
+    </div>
+  </div>
+  <div class="email-body">
+    <div class="email-copy">
+Hey {{contact.first_name}},
+
+Two weeks in.
+
+I want to ask you something directly: <strong>what's shifted for you since you joined?</strong>
+
+It doesn't have to be a $10K month (though if that happened — congratulations). It could be:
+— A belief you let go of
+— A conversation you finally had
+— A price you raised
+— A decision you stopped second-guessing
+
+Small shifts become seismic. I've seen it happen dozens of times.
+
+If something moved for you — I'd love to hear it, and with your permission, share it. Your story isn't just yours. It's the proof that someone else needs to finally say yes.
+
+Hit reply with one or two sentences about what's different. I'll follow up and ask if I can amplify it.
+
+No pressure. But know this: every testimonial in this community started with someone saying "it's probably too small to mention."
+
+It's never too small.
+
+Talk soon,
+Miro
+
+P.S. — If you haven't made it through all 5 sessions of the Masterclass yet, no judgment — but clear an hour this week. Session 3 (High-Ticket Sales Mastery) tends to be the one that hits hardest.
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL 4 -->
+<div class="email-block">
+  <div class="email-header">
+    <div class="email-day">Day 30</div>
+    <div>
+      <div class="email-subject">Subject: You've been here a month. Who needs this next?</div>
+      <div class="email-trigger">Trigger: 30 days after Day 0 email</div>
+    </div>
+  </div>
+  <div class="email-body">
+    <div class="email-copy">
+Hey {{contact.first_name}},
+
+One month. Look at you.
+
+I have one question and one ask.
+
+<strong>The question:</strong> What's the clearest result you've gotten since joining? Doesn't matter how "small." I want to know.
+
+<strong>The ask:</strong> Is there someone in your world — a coach, a healer, a speaker, a consultant — who is doing powerful work but undercharging, overdelivering, and burning out?
+
+Someone who knows their work is worth more, but can't figure out how to make the leap?
+
+That person needs to be in this room.
+
+Here's your affiliate link: <strong>[AFFILIATE LINK — generate in GHL → Affiliate Manager]</strong>
+
+Every member you refer who joins earns you [commission details]. But honestly? The real reason to share it is because you know what this community is worth — and you want them to have it too.
+
+Send them here: manifestxmastermind.com/apply
+
+Or just forward them this email and tell them what shifted for you.
+
+That's the most powerful referral in the world: your own story.
+
+To your empire,
+Miro
+
+P.S. — If there's anything in the program not serving you the way you expected — hit reply and tell me. I read everything. This community grows by listening.
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ GHL BUILD STEPS ══ -->
+<h2>GHL Build Steps — Do This in Order</h2>
+<p>~25 minutes total. Open GHL in one tab, the YouTube playlist and this guide in others.</p>
+
+<h3>Phase 1: Thumbnails <span class="time-badge">5 min</span></h3>
+<div class="steps">
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Open membership-thumbnails.html in Chrome</div>
+      <div class="step-path">File → manifestxmastermind.com/membership-thumbnails.html (or open locally)</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Screenshot each card at 640×360px</div>
+      <div class="step-path">F12 → Device Toolbar → Custom: 640×360 → Ctrl+Shift+P → "Capture screenshot" → repeat for all 9 cards</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Save screenshots as: thumb-welcome.png, thumb-part1.png … thumb-arc.png</div>
+      <div class="step-path">Name them clearly — you'll upload each to its matching course</div>
+    </div>
+  </div>
+</div>
+
+<h3>Phase 2: Create the 3 Courses <span class="time-badge">15 min</span></h3>
+<div class="steps">
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">GHL → Memberships → Courses → + New Product</div>
+      <div class="step-path">Create 3 products: "Manifest X Masterclass" · "Generational Worth Workbook" · "ARC — Advanced Readers Club"</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">For Masterclass: Add 5 lessons, each with a YouTube video URL</div>
+      <div class="step-path">+ Add Sub-Product → choose Video → paste YouTube URL → title → save · repeat ×5</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">For Workbook: Add 3 lessons (Intro video · PDF download · Win prompt)</div>
+      <div class="step-path">Lesson 1: Video upload. Lesson 2: File → upload GWW PDF. Lesson 3: Text → paste the win prompt</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Upload thumbnail to each course</div>
+      <div class="step-path">Each product → Settings → Thumbnail → upload matching PNG from Phase 1</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Set access: Free for all members with active membership</div>
+      <div class="step-path">Each product → Offers → link to your Manifest X Mastermind offer → toggle Free or Included</div>
+    </div>
+  </div>
+</div>
+
+<h3>Phase 3: Community Channels <span class="time-badge">3 min</span></h3>
+<div class="steps">
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">GHL → Communities → Your Group → Channels → + Add Channel</div>
+      <div class="step-path">Create: #start-here · #wins-and-celebrations · #ask-miro · #weekly-theme</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Pin a welcome post in #start-here</div>
+      <div class="step-path">Post → write welcome message → click ··· → Pin post</div>
+    </div>
+  </div>
+</div>
+
+<h3>Phase 4: Automation Workflow <span class="time-badge">7 min</span></h3>
+<div class="steps">
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">GHL → Automations → + New Workflow → Name: "MXM Member Flywheel"</div>
+      <div class="step-path">Trigger: Membership Access Granted → select your Manifest X Mastermind offer</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Add 4 "Send Email" actions with wait timers</div>
+      <div class="step-path">Email 1 (immediate) → Wait 3 days → Email 2 → Wait 11 days → Email 3 → Wait 16 days → Email 4</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Paste each email from this guide into the corresponding action</div>
+      <div class="step-path">Sender: Miro Heyink · From: miro@mhdigital.org · customize the affiliate link in Email 4</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-body">
+      <div class="step-action">Publish workflow</div>
+      <div class="step-path">Toggle → Active → Save. Every new member now enters the flywheel automatically.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ BRAND CSS INJECTION ══ -->
+<h2>Optional: Brand Color Injection</h2>
+<p>GHL Communities allows limited CSS in some plans. If available:</p>
+<div class="course-block">
+  <p style="margin-bottom:8px;font-size:0.82rem;color:var(--gold)"><strong>GHL → Communities → Settings → Custom CSS (if available)</strong></p>
+  <pre style="background:#08080f;border:1px solid rgba(201,168,76,0.2);border-radius:8px;padding:16px;font-size:0.75rem;color:#c9a84c;overflow-x:auto;line-height:1.8">/* MXM Brand Override */
+:root {
+  --primary-color: #c9a84c !important;
+  --primary-hover: #e4c97e !important;
+}
+.hl-community-header,
+.hl-sidebar { background: #0d0d14 !important; }
+.hl-btn-primary {
+  background: linear-gradient(135deg, #c9a84c, #e4c97e) !important;
+  color: #000 !important;
+  border-radius: 999px !important;
+}</pre>
+  <p style="margin-top:12px;font-size:0.78rem;color:var(--muted)">If CSS injection isn't available on your GHL plan, the thumbnail upgrades alone create 80% of the brand impact.</p>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ RED TEAM ══ -->
+<h2>Red Team Checklist (Do After Build)</h2>
+<p>Login as a test member → verify the experience holds from the outside.</p>
+<div class="course-block" style="padding:20px 28px">
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">Welcome email arrives within 2 min of membership activation</div></div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">All 3 courses appear on the member dashboard</div></div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">Each course thumbnail loads correctly (not broken/pixelated)</div></div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">Masterclass videos play in all 5 lessons</div></div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">GWW PDF downloads correctly on mobile + desktop</div></div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">Community channels are visible and #start-here pin is live</div></div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">Workflow test: trigger manually → confirm Day 0 email sends</div></div>
+  </div>
+  <div class="lesson-row">
+    <div class="lesson-num">☐</div>
+    <div><div class="lesson-name">Affiliate link generates correctly (GHL → Affiliate Manager → your offer)</div></div>
+  </div>
+</div>
+
+<div class="callout" style="margin-top:32px">
+  <strong>🎯 The 4% That Drives 64%</strong>
+  If you only do four things: (1) thumbnails, (2) Masterclass videos live, (3) Day 0 email active, (4) #wins-and-celebrations channel pinned — you have a functional flywheel. Everything else is optimization. Ship the core. Iterate from member feedback.
+</div>
+
+</body>
+</html>

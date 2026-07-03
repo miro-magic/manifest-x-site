@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're Booked — Manifest X Mastermind</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0d0d14;
+      --gold:      #c9a84c;
+      --gold-light:#e4c97e;
+      --gold-dark: #9a7a2e;
+      --violet:    #7c3aed;
+      --white:     #f5f0ff;
+      --muted:     #a89dbf;
+      --glass:     rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg); color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 16px;
+      line-height: 1.7; min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 2rem;
+      background: rgba(13,13,20,0.95);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo img { height: 36px; display: block; }
+    @media(max-width:640px) { nav { padding: 1rem 1.25rem; } }
+
+    /* PAGE */
+    .page-wrap {
+      flex: 1;
+      padding: 4rem 1.5rem 5rem;
+      display: flex; flex-direction: column; align-items: center;
+      background:
+        radial-gradient(ellipse 60% 40% at 50% 10%, rgba(201,168,76,0.09) 0%, transparent 60%),
+        var(--bg);
+    }
+    .inner { width: 100%; max-width: 560px; text-align: center; }
+
+    /* CONFIRMATION */
+    .checkmark {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; margin: 0 auto 1.75rem;
+      box-shadow: 0 0 40px rgba(201,168,76,0.3);
+    }
+    .label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 999px; padding: 0.35rem 1rem;
+      display: inline-block; margin-bottom: 1.25rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--white); margin-bottom: 1rem;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .sub {
+      color: var(--muted); font-size: 1rem;
+      line-height: 1.85; margin-bottom: 2.5rem; max-width: 460px; margin-left: auto; margin-right: auto;
+    }
+
+    /* WHAT'S NEXT */
+    .whats-next {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px; padding: 2rem;
+      text-align: left; margin-bottom: 2.5rem;
+    }
+    .whats-next h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+    .next-item {
+      display: flex; align-items: flex-start; gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .next-item:last-child { margin-bottom: 0; }
+    .next-dot {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+    .next-item p { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+    .next-item strong { color: var(--white); }
+
+    /* DIVIDER */
+    .divider {
+      display: flex; align-items: center; gap: 1rem;
+      margin: 0.5rem 0 2rem;
+    }
+    .divider-line { flex: 1; height: 1px; background: var(--glass-border); }
+    .divider-text { font-size: 0.75rem; color: var(--muted); white-space: nowrap; letter-spacing: 0.06em; }
+
+    /* OPT-IN CARD */
+    .optin-card {
+      background: linear-gradient(135deg, rgba(201,168,76,0.07), rgba(124,58,237,0.05));
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 20px; padding: 2.25rem;
+      text-align: left;
+    }
+    .optin-card .optin-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+    }
+    .optin-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.6rem; line-height: 1.3;
+    }
+    .optin-card p {
+      color: var(--muted); font-size: 0.9rem; line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    /* FORM */
+    .optin-form { display: flex; flex-direction: column; gap: 0.75rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    @media(max-width:480px) { .form-row { grid-template-columns: 1fr; } }
+    .optin-form input {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 0.8rem 1rem;
+      color: var(--white); font-family: 'Inter', sans-serif;
+      font-size: 0.9rem; width: 100%;
+      transition: border-color 0.2s;
+    }
+    .optin-form input:focus { outline: none; border-color: var(--gold); }
+    .optin-form input::placeholder { color: var(--muted); }
+    .btn-submit {
+      width: 100%; padding: 0.95rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000; font-weight: 700; font-size: 0.95rem;
+      border: none; border-radius: 999px; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.35); }
+    .optin-note {
+      text-align: center; font-size: 0.75rem; color: var(--muted);
+      opacity: 0.7; margin-top: 0.25rem;
+    }
+
+    /* SUCCESS */
+    .success-msg {
+      display: none; text-align: center; padding: 2rem;
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px;
+    }
+    .success-msg h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--white); margin-bottom: 0.5rem;
+    }
+    .success-msg p { color: var(--muted); font-size: 0.9rem; }
+
+    /* FOOTER */
+    footer {
+      background: #08080f; border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 2.5rem 2rem; text-align: center;
+    }
+    footer img { height: 28px; margin-bottom: 1rem; opacity: 0.6; }
+    footer p { font-size: 0.78rem; color: var(--muted); line-height: 1.8; }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <a href="/">
+      <img src="manifest-logo.png" alt="Manifest X Mastermind" />
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page-wrap">
+  <div class="inner">
+
+    <div class="checkmark">✓</div>
+    <div class="label">Confirmed</div>
+    <h1>Your Call is <em>Booked.</em></h1>
+    <p class="sub">
+      Check your inbox — a confirmation is on its way.<br>
+      Miro is already looking forward to this conversation.
+    </p>
+
+    <!-- WHAT'S NEXT -->
+    <div class="whats-next">
+      <h3>Here's what happens next:</h3>
+      <div class="next-item">
+        <div class="next-dot">📧</div>
+        <p><strong>Confirmation email</strong> — headed to your inbox right now with your Zoom link.</p>
+      </div>
+      <div class="next-item">
+        <div class="next-dot">⏰</div>
+        <p><strong>24-hour reminder</strong> — so life doesn't get in the way of this conversation.</p>
+      </div>
+      <div class="next-item">
+        <div class="next-dot">🔔</div>
+        <p><strong>1-hour reminder</strong> — with your Zoom link, ready to go. No scrambling.</p>
+      </div>
+      <div class="next-item">
+        <div class="next-dot">✨</div>
+        <p><strong>Show up as you are.</strong> No prep deck. No polished pitch. Just you, honest. That's all Miro needs.</p>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER OPT-IN -->
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-text">While you're here</div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="optin-card">
+      <div class="optin-label">Stay in the Loop</div>
+      <h2>The ManifestX World Keeps Moving.</h2>
+      <p>
+        Events. Retreats. Masterclasses. Masterminds. Coaching openings.<br>
+        When something real is happening — you'll hear about it first.
+      </p>
+
+      <div id="optin-form-wrap">
+        <form class="optin-form" id="optin-form">
+          <div class="form-row">
+            <input type="text" name="firstName" placeholder="First name" required />
+            <input type="email" name="email" placeholder="Email address" required />
+          </div>
+          <button type="submit" class="btn-submit">Keep Me in the Loop →</button>
+          <p class="optin-note">No spam. Ever. Unsubscribe anytime.</p>
+        </form>
+      </div>
+
+      <div class="success-msg" id="optin-success">
+        <h3>You're in. 🎉</h3>
+        <p>Watch your inbox for the next thing happening in the ManifestX world.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img src="manifest-logo.png" alt="Manifest X Mastermind" />
+  <p>
+    <a href="/">manifestxmastermind.com</a> &nbsp;·&nbsp;
+    <a href="mailto:miro@mhdigital.org">miro@mhdigital.org</a>
+  </p>
+  <p style="margin-top:0.5rem;opacity:0.5">© 2026 Manifest X Mastermind · <em>Where Soul Meets Strategy</em></p>
+</footer>
+
+<script>
+document.getElementById('optin-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('button');
+  btn.textContent = 'Sending…';
+  btn.disabled = true;
+
+  const data = {
+    formType: 'newsletter',
+    firstName: this.firstName.value.trim(),
+    email: this.email.value.trim(),
+    tags: ['mxm-newsletter', 'booking-thank-you', 'events-updates']
+  };
+
+  try {
+    const res = await fetch('/.netlify/functions/onboarding-submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (res.ok) {
+      document.getElementById('optin-form-wrap').style.display = 'none';
+      document.getElementById('optin-success').style.display = 'block';
+    } else {
+      throw new Error();
+    }
+  } catch {
+    btn.textContent = 'Keep Me in the Loop →';
+    btn.disabled = false;
+    alert('Something went wrong — please try again.');
+  }
+});
+</script>
+
+<script>
+// Redirect to the Wall of Love after 12s — cancelled if the visitor starts using the opt-in form
+(function() {
+  let cancelled = false;
+  const timer = setTimeout(function() {
+    if (!cancelled) window.location.href = '/#testimonials';
+  }, 12000);
+  document.querySelectorAll('#optin-form input, #optin-form button').forEach(function(el) {
+    el.addEventListener('focus', function() { cancelled = true; clearTimeout(timer); }, { once: true });
+  });
+})();
+</script>
+
+</body>
+</html>

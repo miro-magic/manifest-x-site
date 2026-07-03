@@ -1,0 +1,8 @@
+/workshop-cards/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET
+
+# Sales Samurai PWA — always revalidate so updates land immediately
+# (prevents cached clients from breaking against new function contracts)
+/salessamurai.html
+  Cache-Control: public, max-age=0, must-revalidate

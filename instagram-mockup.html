@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instagram Section Mockups — Manifest X</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #0d0d14;
+      --obsidian-mid: #13131f;
+      --obsidian-light: #1a1a2e;
+      --gold: #c9a84c;
+      --gold-light: #e2c97e;
+      --violet: #7c3aed;
+      --violet-light: #9d5cf6;
+      --white: #f5f3ef;
+      --muted: rgba(245,243,239,0.5);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0a0a10; font-family: 'Inter', sans-serif; color: var(--white); }
+
+    .page-label {
+      text-align: center;
+      padding: 3rem 2rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    h1.section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .section-sep { width: 60px; height: 2px; background: var(--gold); margin: 0 auto 4rem; }
+
+    /* ─────────────────────────────────────────
+       OPTION A — FULL-BLEED FEED STRIP
+    ───────────────────────────────────────── */
+    .option-label {
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--violet-light);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .option-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+    .option-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* OPTION A */
+    .option-a {
+      background: var(--obsidian);
+      padding: 4rem 0;
+    }
+    .ig-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .ig-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .ig-handle { color: var(--gold); font-size: 0.95rem; font-weight: 500; }
+    .feed-strip {
+      display: flex;
+      overflow-x: auto;
+      gap: 3px;
+      scrollbar-width: none;
+    }
+    .feed-strip::-webkit-scrollbar { display: none; }
+    .feed-item {
+      flex: 0 0 280px;
+      aspect-ratio: 1;
+      background: var(--obsidian-light);
+      position: relative;
+      overflow: hidden;
+    }
+    .feed-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .feed-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,13,20,0.9) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex; align-items: flex-end; padding: 1.2rem;
+    }
+    .feed-item:hover .feed-overlay { opacity: 1; }
+    .feed-caption {
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--white);
+    }
+    .feed-caption .likes {
+      color: var(--gold);
+      font-size: 0.7rem;
+      margin-bottom: 0.3rem;
+    }
+    /* Placeholder post colors */
+    .post-1 { background: linear-gradient(135deg, #1a0a2e, #2d1854); }
+    .post-2 { background: linear-gradient(135deg, #0d1a0d, #1a3318); }
+    .post-3 { background: linear-gradient(135deg, #1a0f00, #3d2800); }
+    .post-4 { background: linear-gradient(135deg, #0d0d1a, #1a1a3d); }
+    .post-5 { background: linear-gradient(135deg, #1a000d, #3d0020); }
+    .post-6 { background: linear-gradient(135deg, #0a1a1a, #002d2d); }
+    .post-inner {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.5rem; padding: 1.5rem;
+    }
+    .post-emoji { font-size: 2.5rem; }
+    .post-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      text-align: center;
+      line-height: 1.5;
+      color: var(--white);
+    }
+    .post-gold { color: var(--gold); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .ig-follow-btn {
+      display: block; width: fit-content;
+      margin: 2rem auto 0;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.3s;
+      cursor: pointer;
+      background: transparent;
+    }
+    .ig-follow-btn:hover { background: var(--gold); color: var(--obsidian); }
+
+    /* OPTION B — FEATURED POSTS GRID */
+    .option-b {
+      background: var(--obsidian-mid);
+      padding: 5rem 2rem;
+    }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 12px;
+      max-width: 1000px;
+      margin: 0 auto 2.5rem;
+    }
+    .featured-post {
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .featured-post .post-inner { border-radius: 4px; }
+    .featured-post:nth-child(1) {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+    }
+    .featured-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,13,20,0.95) 0%, rgba(13,13,20,0.2) 60%);
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .featured-post:hover .featured-overlay { opacity: 1; }
+    .feat-caption { font-size: 0.82rem; line-height: 1.6; color: var(--white); }
+    .feat-likes { color: var(--gold); font-size: 0.7rem; margin-bottom: 0.4rem; }
+    .feat-tag {
+      display: inline-block;
+      background: var(--violet);
+      color: white;
+      font-size: 0.6rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .pinned-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--obsidian);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 20px;
+    }
+    .ig-cta-row {
+      display: flex; align-items: center; justify-content: center;
+      gap: 1.5rem; flex-wrap: wrap;
+    }
+    .ig-stat { text-align: center; }
+    .ig-stat-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold); }
+    .ig-stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+    .ig-divider { width: 1px; height: 40px; background: rgba(201,168,76,0.3); }
+
+    /* OPTION C — HIGHLIGHTED REEL + SIDEBAR */
+    .option-c {
+      background: var(--obsidian);
+      padding: 5rem 2rem;
+    }
+    .reel-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      max-width: 1000px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .reel-main {
+      aspect-ratio: 9/16;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      max-height: 520px;
+    }
+    .reel-main .post-inner { border-radius: 12px; }
+    .reel-ui {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 1.2rem;
+    }
+    .reel-top {
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .reel-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--violet));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; color: white;
+    }
+    .reel-username { font-size: 0.78rem; font-weight: 600; }
+    .reel-follow { font-size: 0.7rem; color: var(--gold); margin-left: auto; border: 1px solid var(--gold); padding: 0.2rem 0.6rem; border-radius: 20px; cursor: pointer; }
+    .reel-bottom {}
+    .reel-actions {
+      position: absolute; right: 1rem; bottom: 5rem;
+      display: flex; flex-direction: column; gap: 1.2rem; align-items: center;
+    }
+    .reel-action { text-align: center; }
+    .reel-action-icon { font-size: 1.4rem; }
+    .reel-action-count { font-size: 0.65rem; color: var(--muted); }
+    .reel-caption {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+    }
+    .reel-caption strong { color: var(--gold); }
+    .reel-sidebar { display: flex; flex-direction: column; gap: 1.5rem; padding-top: 1rem; }
+    .sidebar-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .sidebar-post {
+      display: flex; gap: 1rem; align-items: center;
+      padding: 1rem;
+      background: var(--obsidian-light);
+      border-radius: 8px;
+      border-left: 3px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+    .sidebar-post:hover { border-left-color: var(--gold); }
+    .sidebar-thumb {
+      width: 64px; height: 64px;
+      border-radius: 6px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+    }
+    .sidebar-info { flex: 1; }
+    .sidebar-caption { font-size: 0.78rem; color: var(--white); line-height: 1.4; margin-bottom: 0.3rem; }
+    .sidebar-meta { font-size: 0.65rem; color: var(--muted); }
+    .sidebar-meta span { color: var(--gold); }
+
+    /* NAV BETWEEN OPTIONS */
+    .options-nav {
+      display: flex; justify-content: center; gap: 1rem;
+      padding: 2rem;
+      flex-wrap: wrap;
+    }
+    .opt-btn {
+      padding: 0.6rem 1.5rem;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .opt-btn:hover, .opt-btn.active { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+
+    .divider-section {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-label">Manifest X · Instagram Section Mockups</div>
+  <h1 class="section-title">3 Design Options</h1>
+  <div class="section-sep"></div>
+
+  <div class="options-nav">
+    <button class="opt-btn active">Option A — Feed Strip</button>
+    <button class="opt-btn">Option B — Featured Grid</button>
+    <button class="opt-btn">Option C — Reel + Sidebar</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       OPTION A — SCROLLABLE FEED STRIP
+  ════════════════════════════════════════ -->
+  <section class="option-a">
+    <div class="option-label">Option A</div>
+    <div class="option-title">Follow the Movement</div>
+    <div class="option-sub">Full-width scrollable Instagram feed strip — minimal, immersive</div>
+    <div class="ig-header">
+      <div class="ig-icon">📸</div>
+      <span class="ig-handle">@manifestxmastermind</span>
+    </div>
+    <div class="feed-strip">
+      <div class="feed-item post-1">
+        <div class="post-inner">
+          <div class="post-emoji">🧠</div>
+          <div class="post-quote">"Your net worth will never exceed your self-worth."</div>
+          <div class="post-gold">— Miro Heyink</div>
+        </div>
+        <div class="feed-overlay">
+          <div class="feed-caption">
+            <div class="likes">❤️ 847 · 💬 42</div>
+            Your net worth will never exceed your self-worth. The Trifecta starts here.
+          </div>
+        </div>
+      </div>
+      <div class="feed-item post-2">
+        <div class="post-inner">
+          <div class="post-emoji">🌿</div>
+          <div class="post-quote">Theta Thursday<br/>Group Healing Live</div>
+          <div class="post-gold">Every Thursday · Join Free</div>
+        </div>
+        <div class="feed-overlay">
+          <div class="feed-caption">
+            <div class="likes">❤️ 612 · 💬 28</div>
+            Theta Thursday is happening — jump in for group healing and manifestation.
+          </div>
+        </div>
+      </div>
+      <div class="feed-item post-3">
+        <div class="post-inner">
+          <div class="post-emoji">🏆</div>
+          <div class="post-quote">"Tommy went from stuck to sovereign in 90 days."</div>
+          <div class="post-gold">Client Win</div>
+        </div>
+        <div class="feed-overlay">
+          <div class="feed-caption">
+            <div class="likes">❤️ 1.2K · 💬 91</div>
+            This is what happens when you stop waiting to be ready. Tommy's story.
+          </div>
+        </div>
+      </div>
+      <div class="feed-item post-4">
+        <div class="post-inner">
+          <div class="post-emoji">✈️</div>
+          <div class="post-quote">Thailand Retreat<br/>October 31, 2026</div>
+          <div class="post-gold">8 Seats Remaining</div>
+        </div>
+        <div class="feed-overlay">
+          <div class="feed-caption">
+            <div class="likes">❤️ 934 · 💬 67</div>
+            The Thailand Sovereign Retreat is filling fast. Oct 31, 2026.
+          </div>
+        </div>
+      </div>
+      <div class="feed-item post-5">
+        <div class="post-inner">
+          <div class="post-emoji">💎</div>
+          <div class="post-quote">The F*ck YES Life is not an accident.<br/>It's a decision.</div>
+          <div class="post-gold">Manifest X</div>
+        </div>
+        <div class="feed-overlay">
+          <div class="feed-caption">
+            <div class="likes">❤️ 2.1K · 💬 143</div>
+            Stop waiting for permission. The F*ck YES life is a decision you make today.
+          </div>
+        </div>
+      </div>
+      <div class="feed-item post-6">
+        <div class="post-inner">
+          <div class="post-emoji">🎙️</div>
+          <div class="post-quote">Groundbreakers<br/>Event Recap</div>
+          <div class="post-gold">March 22, 2026</div>
+        </div>
+        <div class="feed-overlay">
+          <div class="feed-caption">
+            <div class="likes">❤️ 756 · 💬 53</div>
+            What a room. Groundbreakers delivered. Watch the full replay.
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="ig-follow-btn">Follow @manifestxmastermind</button>
+  </section>
+
+  <div class="divider-section"></div>
+
+  <!-- ═══════════════════════════════════════
+       OPTION B — FEATURED POSTS GRID
+  ════════════════════════════════════════ -->
+  <section class="option-b">
+    <div class="option-label">Option B</div>
+    <div class="option-title">As Seen on Instagram</div>
+    <div class="option-sub">Curated featured posts — editorial grid with pinned highlight</div>
+
+    <div class="featured-grid">
+      <!-- Large feature post -->
+      <div class="featured-post post-5">
+        <div class="post-inner">
+          <div class="post-emoji" style="font-size:3.5rem">💎</div>
+          <div class="post-quote" style="font-size:1.1rem">"The F*ck YES Life is not an accident.<br/>It's a decision."</div>
+          <div class="post-gold" style="margin-top:0.5rem">2.1K likes · Most Loved</div>
+        </div>
+        <div class="pinned-badge">✦ Top Post</div>
+        <div class="featured-overlay">
+          <span class="feat-tag">Most Loved</span>
+          <div class="feat-likes">❤️ 2,147 · 💬 143 comments</div>
+          <div class="feat-caption">Stop waiting for permission. The F*ck YES life is a decision you make today. Tag someone who needs to see this.</div>
+        </div>
+      </div>
+
+      <!-- Small post 1 -->
+      <div class="featured-post post-1">
+        <div class="post-inner">
+          <div class="post-emoji">🧠</div>
+          <div class="post-quote" style="font-size:0.8rem">"Your net worth will never exceed your self-worth."</div>
+        </div>
+        <div class="featured-overlay">
+          <span class="feat-tag">Quote</span>
+          <div class="feat-likes">❤️ 847 · 💬 42</div>
+          <div class="feat-caption">The Trifecta starts with Self-Worth. Always.</div>
+        </div>
+      </div>
+
+      <!-- Small post 2 -->
+      <div class="featured-post post-4">
+        <div class="post-inner">
+          <div class="post-emoji">✈️</div>
+          <div class="post-quote" style="font-size:0.8rem">Thailand Retreat<br/>Oct 31, 2026</div>
+        </div>
+        <div class="featured-overlay">
+          <span class="feat-tag">Event</span>
+          <div class="feat-likes">❤️ 934 · 💬 67</div>
+          <div class="feat-caption">8 seats left. Thailand is calling.</div>
+        </div>
+      </div>
+
+      <!-- Small post 3 -->
+      <div class="featured-post post-3">
+        <div class="post-inner">
+          <div class="post-emoji">🏆</div>
+          <div class="post-quote" style="font-size:0.8rem">Client Win:<br/>Tommy's Story</div>
+        </div>
+        <div class="featured-overlay">
+          <span class="feat-tag">Results</span>
+          <div class="feat-likes">❤️ 1.2K · 💬 91</div>
+          <div class="feat-caption">Sovereign in 90 days. Read Tommy's full story.</div>
+        </div>
+      </div>
+
+      <!-- Small post 4 -->
+      <div class="featured-post post-2">
+        <div class="post-inner">
+          <div class="post-emoji">🌿</div>
+          <div class="post-quote" style="font-size:0.8rem">Theta Thursday<br/>Live Every Week</div>
+        </div>
+        <div class="featured-overlay">
+          <span class="feat-tag">Community</span>
+          <div class="feat-likes">❤️ 612 · 💬 28</div>
+          <div class="feat-caption">Join us every Thursday for group healing.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ig-cta-row">
+      <div class="ig-stat">
+        <div class="ig-stat-num">12.4K</div>
+        <div class="ig-stat-label">Followers</div>
+      </div>
+      <div class="ig-divider"></div>
+      <div class="ig-stat">
+        <div class="ig-stat-num">847</div>
+        <div class="ig-stat-label">Posts</div>
+      </div>
+      <div class="ig-divider"></div>
+      <button class="ig-follow-btn" style="margin:0">Follow on Instagram</button>
+    </div>
+  </section>
+
+  <div class="divider-section"></div>
+
+  <!-- ═══════════════════════════════════════
+       OPTION C — FEATURED REEL + SIDEBAR
+  ════════════════════════════════════════ -->
+  <section class="option-c">
+    <div class="option-label">Option C</div>
+    <div class="option-title">Latest from Miro</div>
+    <div class="option-sub">Featured reel with curated sidebar — great for video content</div>
+
+    <div class="reel-layout">
+      <!-- Main Reel -->
+      <div class="reel-main post-5">
+        <div class="post-inner" style="justify-content:center">
+          <div class="post-emoji" style="font-size:4rem">🔥</div>
+          <div class="post-quote" style="font-size:1.15rem;max-width:260px">"Feel 10x Better to Earn 10x More."</div>
+          <div class="post-gold" style="margin-top:1rem">Most Recent Reel · 42K views</div>
+        </div>
+        <div class="reel-ui">
+          <div class="reel-top">
+            <div class="reel-avatar">MH</div>
+            <span class="reel-username">@manifestxmastermind</span>
+            <span class="reel-follow">+ Follow</span>
+          </div>
+          <div>
+            <div class="reel-caption">
+              <strong>#TheSovereignEmpire</strong> — Feel 10x better to earn 10x more. Your energy is your strategy. 🔥 #ManifestX #FckYESLife #ConsciousEntrepreneur
+            </div>
+          </div>
+        </div>
+        <div class="reel-actions">
+          <div class="reel-action"><div class="reel-action-icon">❤️</div><div class="reel-action-count">2.1K</div></div>
+          <div class="reel-action"><div class="reel-action-icon">💬</div><div class="reel-action-count">143</div></div>
+          <div class="reel-action"><div class="reel-action-icon">↗️</div><div class="reel-action-count">Share</div></div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="reel-sidebar">
+        <div class="sidebar-label">✦ More from the feed</div>
+
+        <div class="sidebar-post">
+          <div class="sidebar-thumb post-1"><span>🧠</span></div>
+          <div class="sidebar-info">
+            <div class="sidebar-caption">"Your net worth will never exceed your self-worth." — The Trifecta.</div>
+            <div class="sidebar-meta"><span>❤️ 847</span> · Quote · 2 days ago</div>
+          </div>
+        </div>
+
+        <div class="sidebar-post">
+          <div class="sidebar-thumb post-3"><span>🏆</span></div>
+          <div class="sidebar-info">
+            <div class="sidebar-caption">Tommy went from stuck to sovereign in 90 days. Here's how.</div>
+            <div class="sidebar-meta"><span>❤️ 1.2K</span> · Client Win · 4 days ago</div>
+          </div>
+        </div>
+
+        <div class="sidebar-post">
+          <div class="sidebar-thumb post-4"><span>✈️</span></div>
+          <div class="sidebar-info">
+            <div class="sidebar-caption">Thailand Retreat — Oct 31, 2026. 8 seats left. Are you one of them?</div>
+            <div class="sidebar-meta"><span>❤️ 934</span> · Event · 5 days ago</div>
+          </div>
+        </div>
+
+        <div class="sidebar-post">
+          <div class="sidebar-thumb post-2"><span>🌿</span></div>
+          <div class="sidebar-info">
+            <div class="sidebar-caption">Theta Thursday is LIVE — group healing and manifestation. Jump in.</div>
+            <div class="sidebar-meta"><span>❤️ 612</span> · Community · 1 week ago</div>
+          </div>
+        </div>
+
+        <div class="sidebar-post">
+          <div class="sidebar-thumb post-6"><span>🎙️</span></div>
+          <div class="sidebar-info">
+            <div class="sidebar-caption">Groundbreakers event recap — what happened in that room was real.</div>
+            <div class="sidebar-meta"><span>❤️ 756</span> · Event Recap · 1 week ago</div>
+          </div>
+        </div>
+
+        <button class="ig-follow-btn" style="width:100%;text-align:center">View on Instagram →</button>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

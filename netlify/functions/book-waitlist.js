@@ -38,7 +38,7 @@ export async function handler(event) {
       // Step 2a: Contact exists — update tags via PATCH
       contactId = existing.id;
       const existingTags = existing.tags || [];
-      const newTags = [...new Set([...existingTags, 'book-waitlist', 'generational-worth'])];
+      const newTags = [...new Set([...existingTags, 'book-waitlist', 'generational-worth', 'workbook-access'])];
 
       await fetch(`${GHL_BASE}/contacts/${contactId}`, {
         method: 'PUT',
@@ -55,7 +55,7 @@ export async function handler(event) {
           lastName:  lastName  || '',
           email,
           locationId: GHL_LOCATION_ID,
-          tags: ['book-waitlist', 'generational-worth'],
+          tags: ['book-waitlist', 'generational-worth', 'workbook-access'],
           source: 'Manifest X Website — Book Waitlist',
         }),
       });

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sandra Santana — Manifest X Mastermind Member</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg:#0d0d14; --bg2:#11111f; --gold:#c9a84c; --gold-light:#e4c97e;
+      --violet:#7c3aed; --white:#f5f0ff; --muted:#a89dbf;
+      --glass:rgba(255,255,255,0.04); --glass-b:rgba(201,168,76,0.2);
+    }
+    html { scroll-behavior:smooth; }
+    body { background:var(--bg); color:var(--white); font-family:'Inter',sans-serif; font-weight:300; line-height:1.75; min-height:100vh; overflow-x:hidden; }
+
+    /* NAV */
+    nav { position:fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:1rem 2rem; background:rgba(13,13,20,0.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--glass-b); }
+    .nav-logo { font-family:'Playfair Display',serif; font-weight:900; font-size:0.95rem; background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; text-decoration:none; }
+    .nav-back { font-size:0.8rem; color:var(--muted); text-decoration:none; display:flex; align-items:center; gap:6px; transition:color 0.2s; }
+    .nav-back:hover { color:var(--gold); }
+
+    /* HERO PROFILE */
+    .profile-hero { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:120px 24px 80px; position:relative; overflow:hidden; text-align:center; }
+    .profile-hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(201,168,76,0.1) 0%, transparent 65%), radial-gradient(ellipse 50% 50% at 80% 80%, rgba(124,58,237,0.1) 0%, transparent 60%); }
+
+    .profile-inner { position:relative; z-index:1; max-width:680px; }
+
+    /* MEMBER BADGE */
+    .member-badge { display:inline-flex; align-items:center; gap:8px; padding:5px 16px; border-radius:999px; border:1px solid rgba(201,168,76,0.35); background:rgba(201,168,76,0.07); font-size:0.68rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:2rem; }
+
+    /* AVATAR */
+    .avatar-wrap { position:relative; width:140px; height:140px; margin:0 auto 1.75rem; }
+    .avatar { width:140px; height:140px; border-radius:50%; object-fit:cover; object-position:center top; border:2px solid rgba(201,168,76,0.4); box-shadow:0 0 0 6px rgba(201,168,76,0.08), 0 0 40px rgba(201,168,76,0.15); }
+    .avatar-ring { position:absolute; inset:-6px; border-radius:50%; border:1px solid rgba(201,168,76,0.2); animation:pulse-ring 3s ease-in-out infinite; }
+    @keyframes pulse-ring { 0%,100%{opacity:0.3;transform:scale(1)} 50%{opacity:0.8;transform:scale(1.04)} }
+    .level-dot { position:absolute; bottom:6px; right:6px; width:24px; height:24px; border-radius:50%; background:linear-gradient(135deg,var(--gold),var(--gold-light)); border:2px solid var(--bg); display:flex; align-items:center; justify-content:center; font-size:0.65rem; font-weight:700; color:#000; }
+
+    /* NAME */
+    .member-name { font-family:'Playfair Display',serif; font-weight:900; font-size:clamp(2rem,5vw,3rem); line-height:1.1; margin-bottom:0.35rem; }
+    .member-title { font-size:0.88rem; color:var(--gold); font-weight:500; letter-spacing:0.06em; margin-bottom:0.25rem; }
+    .member-location { font-size:0.78rem; color:var(--muted); margin-bottom:2rem; }
+
+    /* BIO CARD */
+    .bio-card { background:var(--glass); border:1px solid var(--glass-b); border-radius:20px; padding:2rem 2.5rem; margin:0 auto 2.5rem; text-align:left; max-width:600px; }
+    .bio-label { font-size:0.65rem; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem; }
+    .bio-text { font-size:0.95rem; color:var(--muted); line-height:1.85; }
+    .bio-text strong { color:var(--white); }
+
+    /* STATS ROW */
+    .stats-row { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-bottom:2.5rem; }
+    .stat-pill { display:flex; flex-direction:column; align-items:center; background:var(--glass); border:1px solid rgba(255,255,255,0.07); border-radius:14px; padding:0.85rem 1.5rem; min-width:110px; }
+    .stat-val { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--white); line-height:1; margin-bottom:4px; }
+    .stat-key { font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--muted); }
+
+    /* SECTIONS */
+    .section { max-width:720px; margin:0 auto; padding:0 24px 80px; }
+    h2 { font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; color:var(--white); margin:3rem 0 1rem; }
+    .gold-line { width:40px; height:2px; background:linear-gradient(90deg,var(--gold),transparent); margin-bottom:1.5rem; }
+
+    /* VISION CARD */
+    .vision-card { background:linear-gradient(135deg,rgba(201,168,76,0.07),rgba(124,58,237,0.05)); border:1px solid rgba(201,168,76,0.25); border-radius:20px; padding:2rem 2.5rem; margin-bottom:1.5rem; }
+    .vision-icon { font-size:1.75rem; margin-bottom:0.75rem; }
+    .vision-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--white); margin-bottom:0.75rem; }
+    .vision-text { font-size:0.9rem; color:var(--muted); line-height:1.8; }
+
+    /* QUOTE PULL */
+    .pull-quote { border-left:3px solid var(--gold); padding:1.25rem 1.75rem; background:rgba(201,168,76,0.05); border-radius:0 12px 12px 0; margin:2rem 0; }
+    .pull-quote p { font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; color:var(--white); line-height:1.65; }
+
+    /* TIER CARD */
+    .tier-card { background:var(--glass); border:1px solid var(--glass-b); border-radius:20px; padding:1.75rem 2rem; margin-bottom:1rem; display:flex; gap:1.25rem; align-items:flex-start; }
+    .tier-icon { font-size:1.5rem; flex-shrink:0; }
+    .tier-title { font-weight:700; font-size:0.92rem; color:var(--white); margin-bottom:0.25rem; }
+    .tier-desc { font-size:0.82rem; color:var(--muted); line-height:1.7; }
+    .tier-status { display:inline-flex; align-items:center; gap:5px; font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-top:0.5rem; padding:3px 10px; border-radius:999px; }
+    .tier-active { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); color:var(--gold); }
+    .tier-locked { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.1); color:var(--muted); }
+
+    /* CTA */
+    .cta-block { background:linear-gradient(135deg,rgba(201,168,76,0.1),rgba(124,58,237,0.06)); border:1px solid rgba(201,168,76,0.3); border-radius:20px; padding:2.5rem; text-align:center; margin:2rem 0 0; }
+    .cta-block h3 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--white); margin-bottom:0.75rem; }
+    .cta-block p { font-size:0.88rem; color:var(--muted); max-width:400px; margin:0 auto 1.75rem; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:0.9rem 2rem; border-radius:999px; font-size:0.85rem; font-weight:700; text-decoration:none; transition:all 0.25s; }
+    .btn-gold { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#000; }
+    .btn-gold:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(201,168,76,0.3); }
+    .btn-outline { border:1px solid rgba(201,168,76,0.4); color:var(--gold); background:transparent; margin-left:0.75rem; }
+    .btn-outline:hover { background:rgba(201,168,76,0.08); }
+
+    /* FOOTER */
+    footer { border-top:1px solid rgba(255,255,255,0.06); padding:2rem; text-align:center; font-size:0.78rem; color:var(--muted); }
+    footer a { color:var(--gold); text-decoration:none; }
+
+    @media(max-width:600px) {
+      .bio-card { padding:1.5rem; }
+      .stats-row { gap:0.75rem; }
+      .vision-card { padding:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Manifest X Mastermind</a>
+  <a href="https://members.manifestxmastermind.com" class="nav-back">← Member Dashboard</a>
+</nav>
+
+<!-- HERO PROFILE -->
+<section class="profile-hero">
+  <div class="profile-inner">
+
+    <div class="member-badge">🌱 Connect Member · Level 1</div>
+
+    <div class="avatar-wrap">
+      <img class="avatar"
+        src="https://res.cloudinary.com/dsjvgr95r/image/upload/v1780322476/mxm-onboarding/connectHeadshot/lrehdaarqxlnah82nmgu.jpg"
+        alt="Sandra Santana"
+        onerror="this.src='https://ui-avatars.com/api/?name=Sandra+Santana&background=0d0d14&color=c9a84c&size=140&font-size=0.4&bold=true'" />
+      <div class="avatar-ring"></div>
+      <div class="level-dot">1</div>
+    </div>
+
+    <div class="member-name">Sandra Santana</div>
+    <div class="member-title">Intuitive Healer · Empath · Visionary Entrepreneur</div>
+    <div class="member-location">📍 Arlington, Texas</div>
+
+    <div class="bio-card">
+      <div class="bio-label">Member Bio</div>
+      <div class="bio-text">
+        Sandra Santana is an <strong>intuitive healer and empath</strong> from Arlington, Texas, who has spent years quietly transforming the lives of those around her through gifts she was born carrying. She has been a healing presence for friends and family — and now she is answering the call to bring that medicine to the world at scale.<br><br>
+        Sandra's vision extends far beyond a solo practice. She is building toward a <strong>healing center where people can become who they are truly meant to be</strong> — and a youth center that gives young people access to food sovereignty, STEM education, and the mentorship that changes the trajectory of a life. She believes in scholarships. She believes in community. She believes healing and opportunity should be available to everyone who needs it.<br><br>
+        At Manifest X Mastermind, Sandra is in the most sacred chapter of the entrepreneurial journey — <strong>turning her gifts into a movement.</strong>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-pill">
+        <div class="stat-val">🌱</div>
+        <div class="stat-key">Seedling</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-val">June</div>
+        <div class="stat-key">Joined</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-val">L1</div>
+        <div class="stat-key">Connect</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="section">
+
+  <div class="pull-quote">
+    <p>"It's time for me to share my healing on a larger scale — to reach the people who really need it and want it."</p>
+  </div>
+
+  <h2>Her Vision</h2>
+  <div class="gold-line"></div>
+
+  <div class="vision-card">
+    <div class="vision-icon">🏥</div>
+    <div class="vision-title">The Healing Center</div>
+    <div class="vision-text">A space where people come to become who they are truly meant to be — a sanctuary of transformation, healing, and remembering. Where skilled practitioners and community volunteers create an environment of deep support and genuine growth.</div>
+  </div>
+
+  <div class="vision-card">
+    <div class="vision-icon">🌱</div>
+    <div class="vision-title">The Youth Center</div>
+    <div class="vision-text">A community hub where young people learn to grow their own food, develop real STEM skills, earn access to scholarships, and receive the mentorship that puts college and meaningful careers within reach — not as a dream, but as a plan.</div>
+  </div>
+
+  <div class="vision-card">
+    <div class="vision-icon">🌍</div>
+    <div class="vision-title">Financial Freedom &amp; Global Impact</div>
+    <div class="vision-text">Sandra is building toward a life where she can show up fully — traveling the world, creating from abundance, and multiplying her impact through the institutions she builds rather than the hours she trades.</div>
+  </div>
+
+  <h2>Her 90-Day Mission</h2>
+  <div class="gold-line"></div>
+  <div class="bio-card" style="background:rgba(124,58,237,0.05);border-color:rgba(124,58,237,0.25)">
+    <div class="bio-label" style="color:#a78bfa">Current Focus</div>
+    <div class="bio-text">
+      Sandra's immediate goal is to <strong style="color:var(--white)">learn every aspect of building a business</strong> — from naming and positioning her brand to creating the infrastructure that lets her healing gifts operate at scale. She's building the foundation so the vision has something solid to stand on.
+    </div>
+  </div>
+
+  <h2>Journey &amp; Access</h2>
+  <div class="gold-line"></div>
+
+  <div class="tier-card">
+    <div class="tier-icon">🔑</div>
+    <div>
+      <div class="tier-title">Connect Membership · Level 1</div>
+      <div class="tier-desc">Access to the Manifest X Mastermind community, monthly masterminds, the Generational Worth Workbook, and the 5-Part Masterclass series.</div>
+      <div class="tier-status tier-active">✓ Active</div>
+    </div>
+  </div>
+
+  <div class="tier-card" style="opacity:0.55">
+    <div class="tier-icon">🌿</div>
+    <div>
+      <div class="tier-title">Root — Workbook Complete</div>
+      <div class="tier-desc">Complete the Generational Worth Workbook and share your first win in #wins-and-celebrations to unlock ARC (Advanced Readers Club).</div>
+      <div class="tier-status tier-locked">🔒 Up Next</div>
+    </div>
+  </div>
+
+  <div class="tier-card" style="opacity:0.35">
+    <div class="tier-icon">🌳</div>
+    <div>
+      <div class="tier-title">Branch — Affiliate Activated</div>
+      <div class="tier-desc">Complete your 90-day check-in and share a documented win. Affiliate link goes live. Earn while you learn.</div>
+      <div class="tier-status tier-locked">🔒 Locked</div>
+    </div>
+  </div>
+
+  <div class="cta-block">
+    <h3>Your next move, Sandra.</h3>
+    <p>Start with the Generational Worth Workbook. Your first win is already inside you — we're just here to help you see it.</p>
+    <div>
+      <a href="/workbook/welcome" class="btn btn-gold">Start the Workbook →</a>
+      <a href="https://members.manifestxmastermind.com" class="btn btn-outline">Community →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Manifest X Mastermind · <a href="/">manifestxmastermind.com</a> · Member since June 2026</p>
+</footer>
+
+</body>
+</html>

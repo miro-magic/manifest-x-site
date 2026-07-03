@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groundbreakers Reunion — April 1, 2026 · MultiUnit Queen</title>
+  <meta name="description" content="You already have the crown. Now go build your empire. Join Sonia Ramirez for the Groundbreakers Reunion — April 1, 2026." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #060608;
+      --bg2:      #0d0a10;
+      --bg3:      #160d1c;
+      --bg4:      #1c1020;
+      --magenta:  #c8287c;
+      --mag-glow: #e83d95;
+      --mag-deep: #7a1249;
+      --champ:    #f0deb4;
+      --champ2:   #d4a853;
+      --champ3:   #8c6a2a;
+      --white:    #faf5ff;
+      --muted:    #9a88a0;
+      --glass:    rgba(255,255,255,0.035);
+      --gborder:  rgba(200,40,124,0.22);
+      --gborder2: rgba(240,222,180,0.18);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── CROWN GLOW AMBIENT ─── */
+    .ambient {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: 1000px; height: 600px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(200,40,124,0.14) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 5rem 1.5rem 4rem;
+      position: relative; text-align: center; z-index: 1;
+    }
+
+    .crown-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--glass);
+      border: 1px solid var(--gborder);
+      border-radius: 100px;
+      padding: 0.5rem 1.25rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem; font-weight: 400;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--mag-glow);
+      margin-bottom: 2rem;
+    }
+    .crown-badge span { font-size: 1rem; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; line-height: 1.0;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    h1 .accent {
+      background: linear-gradient(135deg, var(--champ), var(--champ2), var(--magenta));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .tagline {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(0.95rem, 2vw, 1.2rem);
+      font-weight: 300; letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--champ);
+      margin: 1.25rem 0 0.5rem;
+      opacity: 0.9;
+    }
+
+    .tagline-em {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+      color: var(--mag-glow);
+      margin-bottom: 2.5rem;
+      display: block;
+    }
+
+    .subtitle {
+      font-size: 1rem; color: var(--muted);
+      max-width: 520px; line-height: 1.8;
+      margin: 0 auto 3rem;
+    }
+
+    /* ─── EVENT CARD ─── */
+    .event-card {
+      background: var(--glass);
+      border: 1px solid var(--gborder2);
+      border-radius: 20px; padding: 2rem 2.5rem;
+      max-width: 460px; width: 100%;
+      margin: 0 auto 2.5rem;
+      backdrop-filter: blur(16px);
+    }
+    .event-detail {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba(200,40,124,0.1);
+    }
+    .event-detail:last-child { border-bottom: none; }
+    .event-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 0.1rem; }
+    .event-label { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--magenta); margin-bottom: 0.2rem; }
+    .event-value { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+    .event-sub { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+
+    .btn-join {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--mag-glow), var(--magenta), var(--mag-deep));
+      color: #fff; font-family: 'Oswald', sans-serif; font-weight: 600;
+      font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 1.1rem 3rem; border-radius: 50px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 0 30px rgba(200,40,124,0.3);
+    }
+    .btn-join:hover { transform: translateY(-2px); box-shadow: 0 12px 50px rgba(200,40,124,0.45); }
+
+    .passcode { font-size: 0.78rem; color: var(--muted); margin-bottom: 3.5rem; }
+    .passcode strong { color: var(--champ); }
+
+    /* ─── REGISTER FORM ─── */
+    .register-section { max-width: 440px; width: 100%; margin: 0 auto; text-align: left; }
+    .register-label { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 1.1rem; }
+    .form-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .field { flex: 1; min-width: 180px; margin-bottom: 0.75rem; }
+    .field input {
+      width: 100%; padding: 0.85rem 1.1rem;
+      background: var(--bg2); border: 1px solid var(--gborder);
+      border-radius: 10px; color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.88rem;
+      outline: none; transition: border-color 0.2s;
+    }
+    .field input::placeholder { color: var(--muted); }
+    .field input:focus { border-color: var(--magenta); }
+    .btn-register {
+      width: 100%; padding: 0.95rem;
+      background: var(--bg3); border: 1px solid var(--gborder);
+      border-radius: 10px; color: var(--mag-glow);
+      font-family: 'Oswald', sans-serif; font-size: 0.85rem;
+      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.2s; margin-top: 0.25rem;
+    }
+    .btn-register:hover { background: rgba(200,40,124,0.1); border-color: var(--magenta); }
+    .register-note { font-size: 0.7rem; color: var(--muted); text-align: center; margin-top: 0.75rem; line-height: 1.6; }
+    #successMsg { display: none; text-align: center; color: var(--champ); font-size: 0.9rem; margin-top: 0.75rem; line-height: 1.6; }
+
+    /* ─── DIVIDER ─── */
+    .divider { border: none; border-top: 1px solid rgba(200,40,124,0.15); max-width: 600px; margin: 4rem auto; }
+
+    /* ─── SECTION BASE ─── */
+    .section { max-width: 680px; margin: 0 auto; padding: 0 1.5rem; }
+    .section-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.6rem; font-weight: 400;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--magenta); margin-bottom: 0.75rem; text-align: center;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700;
+      text-align: center; margin-bottom: 1.25rem; line-height: 1.15;
+    }
+    .section p { color: var(--muted); line-height: 1.85; margin-bottom: 1rem; text-align: center; }
+
+    /* ─── THREE P'S PATHWAY ─── */
+    .three-p-wrap {
+      max-width: 800px; margin: 3rem auto 0;
+      padding: 0 1.5rem;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .p-card {
+      background: var(--glass);
+      border: 1px solid var(--gborder);
+      border-radius: 18px; padding: 2rem 1.5rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .p-card:hover { border-color: var(--magenta); box-shadow: 0 0 30px rgba(200,40,124,0.12); }
+    .p-card::before {
+      content: attr(data-p);
+      position: absolute; top: -0.5rem; right: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(180deg, rgba(200,40,124,0.12) 0%, transparent 80%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      pointer-events: none;
+    }
+    .p-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem; font-weight: 400; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--magenta); margin-bottom: 0.5rem;
+    }
+    .p-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+    .p-who {
+      font-family: 'Oswald', sans-serif; font-size: 0.72rem;
+      font-weight: 300; letter-spacing: 0.08em;
+      color: var(--champ2); text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .p-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+    .pathway-arrow {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.5rem; margin: 2rem auto 0; max-width: 800px; padding: 0 1.5rem;
+      flex-wrap: wrap;
+    }
+    .pathway-step {
+      font-family: 'Oswald', sans-serif; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--champ); padding: 0.45rem 0.9rem;
+      background: var(--glass); border: 1px solid var(--gborder2);
+      border-radius: 50px;
+    }
+    .pathway-chevron { color: var(--magenta); font-size: 0.8rem; }
+
+    /* ─── ABOUT THE BOOK ─── */
+    .book-callout {
+      max-width: 620px; margin: 4rem auto; padding: 0 1.5rem;
+      background: var(--bg3);
+      border: 1px solid var(--gborder2);
+      border-radius: 18px; padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .book-callout::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--magenta), var(--champ2), transparent);
+    }
+    .book-callout .book-tag {
+      font-family: 'Oswald', sans-serif; font-size: 0.58rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--magenta);
+      margin-bottom: 0.75rem;
+    }
+    .book-callout h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic; font-size: 1.4rem; color: var(--champ);
+      margin-bottom: 0.75rem;
+    }
+    .book-callout p { font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+    /* ─── MEMBERSHIP TIERS ─── */
+    .tiers-section { max-width: 900px; margin: 0 auto; padding: 0 1.5rem 2rem; }
+    .tiers-header { text-align: center; margin-bottom: 2.5rem; }
+    .tiers-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; margin-bottom: 0.75rem;
+    }
+    .tiers-header p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 560px; margin: 0 auto; }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .tier-card {
+      background: var(--glass);
+      border: 1px solid var(--gborder);
+      border-radius: 20px; padding: 2rem 1.75rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .tier-card:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(200,40,124,0.15); }
+
+    .tier-card.featured {
+      border-color: var(--magenta);
+      background: linear-gradient(160deg, rgba(200,40,124,0.08) 0%, var(--glass) 60%);
+      box-shadow: 0 0 40px rgba(200,40,124,0.12);
+    }
+    .tier-card.featured::before {
+      content: 'Most Popular';
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--magenta); color: #fff;
+      font-family: 'Oswald', sans-serif; font-size: 0.58rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.25rem 0.65rem; border-radius: 50px;
+    }
+
+    .tier-card.madrinas {
+      border-color: var(--champ3);
+      background: linear-gradient(160deg, rgba(212,168,83,0.08) 0%, var(--glass) 60%);
+    }
+    .tier-card.madrinas::before {
+      content: 'Deal Flow Access';
+      position: absolute; top: 1rem; right: 1rem;
+      background: linear-gradient(135deg, var(--champ2), var(--champ3));
+      color: #060608;
+      font-family: 'Oswald', sans-serif; font-size: 0.58rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 0.25rem 0.65rem; border-radius: 50px;
+    }
+
+    .tier-name {
+      font-family: 'Oswald', sans-serif; font-size: 0.62rem;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--magenta);
+      margin-bottom: 0.5rem;
+    }
+    .tier-card.madrinas .tier-name { color: var(--champ2); }
+
+    .tier-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.35rem;
+    }
+    .tier-price {
+      font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 700;
+      color: var(--mag-glow); margin-bottom: 0.2rem; line-height: 1;
+    }
+    .tier-card.madrinas .tier-price { color: var(--champ2); }
+
+    .tier-duration {
+      font-size: 0.75rem; color: var(--muted);
+      font-family: 'Oswald', sans-serif; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+
+    .tier-divider { border: none; border-top: 1px solid rgba(200,40,124,0.15); margin: 0 0 1.25rem; }
+    .tier-card.madrinas .tier-divider { border-color: rgba(212,168,83,0.2); }
+
+    .tier-features { list-style: none; margin-bottom: 1.75rem; }
+    .tier-features li {
+      font-size: 0.85rem; color: var(--muted);
+      padding: 0.4rem 0; display: flex; align-items: flex-start; gap: 0.65rem;
+      line-height: 1.5;
+    }
+    .tier-features li::before {
+      content: '◆';
+      color: var(--magenta); font-size: 0.5rem; flex-shrink: 0; margin-top: 0.3rem;
+    }
+    .tier-card.madrinas .tier-features li::before { color: var(--champ2); }
+
+    .tier-cta {
+      display: block; width: 100%; padding: 0.9rem;
+      background: var(--bg3); border: 1px solid var(--gborder);
+      border-radius: 10px; color: var(--mag-glow);
+      font-family: 'Oswald', sans-serif; font-size: 0.82rem;
+      font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; text-align: center; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .tier-cta:hover { background: rgba(200,40,124,0.1); border-color: var(--magenta); }
+    .tier-card.madrinas .tier-cta { color: var(--champ2); border-color: rgba(212,168,83,0.3); }
+    .tier-card.madrinas .tier-cta:hover { background: rgba(212,168,83,0.08); border-color: var(--champ2); }
+
+    /* ─── DEAL FLOW CALLOUT ─── */
+    .deal-flow {
+      max-width: 660px; margin: 3rem auto;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, var(--bg3) 0%, var(--bg4) 100%);
+      border: 1px solid var(--gborder2);
+      border-radius: 20px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .deal-flow::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--champ2), var(--magenta), transparent);
+    }
+    .deal-flow .eyebrow-tag {
+      font-family: 'Oswald', sans-serif; font-size: 0.58rem;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--champ2); margin-bottom: 0.75rem;
+    }
+    .deal-flow h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--white);
+      margin-bottom: 0.75rem; line-height: 1.2;
+    }
+    .deal-flow p { font-size: 0.88rem; color: var(--muted); line-height: 1.8; max-width: 480px; margin: 0 auto; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center; padding: 2.5rem 1.5rem;
+      font-size: 0.73rem; color: var(--muted);
+      border-top: 1px solid rgba(200,40,124,0.12);
+      margin-top: 5rem; z-index: 1; position: relative;
+    }
+    footer a { color: var(--magenta); text-decoration: none; }
+    .footer-crown {
+      font-size: 1.5rem; margin-bottom: 0.75rem; display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient"></div>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero">
+    <div class="crown-badge"><span>👑</span> MultiUnit Queen · Groundbreakers</div>
+
+    <h1>The Reunion.<br><span class="accent">April 1st.</span></h1>
+
+    <p class="tagline">You already have the crown.</p>
+    <span class="tagline-em">Now go build your empire.</span>
+
+    <p class="subtitle">
+      March 22 opened a door. April 1 is where we walk through it — together.
+      The Groundbreakers community officially opens. Deal flow gets real.
+      Your next move starts here.
+    </p>
+
+    <div class="event-card">
+      <div class="event-detail">
+        <div class="event-icon">📅</div>
+        <div>
+          <div class="event-label">Date</div>
+          <div class="event-value">Wednesday, April 1, 2026</div>
+        </div>
+      </div>
+      <div class="event-detail">
+        <div class="event-icon">🕐</div>
+        <div>
+          <div class="event-label">Time</div>
+          <div class="event-value">1:00 PM PDT &nbsp;·&nbsp; 4:00 PM EDT</div>
+          <div class="event-sub">75 minutes · Zoom</div>
+        </div>
+      </div>
+      <div class="event-detail">
+        <div class="event-icon">👑</div>
+        <div>
+          <div class="event-label">Hosted by</div>
+          <div class="event-value">Sonia Ramirez</div>
+          <div class="event-sub">MultiUnit Queen · Groundbreakers Collaboration</div>
+        </div>
+      </div>
+      <div class="event-detail">
+        <div class="event-icon">💎</div>
+        <div>
+          <div class="event-label">Investment</div>
+          <div class="event-value">Free — open to all</div>
+        </div>
+      </div>
+    </div>
+
+    <a class="btn-join" href="https://us06web.zoom.us/j/9990861653" target="_blank" rel="noopener">
+      👑 Join the Zoom Call →
+    </a>
+    <div class="passcode">Zoom Passcode: <strong>Imatter</strong></div>
+
+    <div class="register-section">
+      <div class="register-label">Get the replay + stay connected to the community</div>
+      <form id="regForm" onsubmit="registerNow(event)">
+        <div class="form-row">
+          <div class="field"><input type="text" id="regFirst" placeholder="First Name" required /></div>
+          <div class="field"><input type="text" id="regLast" placeholder="Last Name" /></div>
+        </div>
+        <div class="field"><input type="email" id="regEmail" placeholder="Email Address" required /></div>
+        <button type="submit" class="btn-register">◆ Secure My Spot</button>
+      </form>
+      <div id="successMsg">👑 You're in. See you April 1st — bring your vision and your journal.</div>
+      <p class="register-note">Your information is never shared. Replay delivered after the event.</p>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ─── THE THREE P'S ─── -->
+  <section class="section" style="padding-bottom:0;">
+    <div class="section-eyebrow">The Framework · March 22 Live Event</div>
+    <h2>The Three P's.<br>Your Pathway to Deal Flow.</h2>
+    <p>
+      On March 22, three women stepped to the front of the room and changed how a room full of Latina builders
+      saw themselves. Not as service providers. As the architects of generational wealth.
+      The Three P's is the complete pathway — from mindset to market to money.
+    </p>
+  </section>
+
+  <div class="three-p-wrap">
+    <div class="p-card" data-p="P">
+      <div class="p-num">P1 · Perspective</div>
+      <div class="p-title">Perspective</div>
+      <div class="p-who">Manifestation &amp; Mindset</div>
+      <div class="p-desc">
+        You can't build an empire from a scarcity lens. Before the projects, before the partnerships —
+        you have to see yourself as the queen who was always meant to be here.
+        This piece rewires the story you walk into every room with.
+      </div>
+    </div>
+    <div class="p-card" data-p="P">
+      <div class="p-num">P2 · Projects</div>
+      <div class="p-title">Projects</div>
+      <div class="p-who">Wins, Pitfalls &amp; the Real Work</div>
+      <div class="p-desc">
+        <em>Latinas in Construction</em> — the book Sonia co-authored with Tina — lives here.
+        Real projects. Real numbers. Real pitfalls that took years to learn.
+        This is where theory becomes blueprint and blueprint becomes wealth.
+      </div>
+    </div>
+    <div class="p-card" data-p="P">
+      <div class="p-num">P3 · Partnerships</div>
+      <div class="p-title">Partnerships</div>
+      <div class="p-who">Highest &amp; Best Use · Deal Flow</div>
+      <div class="p-desc">
+        Sonia's signature talk. The case study of this very collaboration — live, in real time.
+        Highest and best use of who you are, who you know, and what you build together.
+        This is where builders access deal flow.
+      </div>
+    </div>
+  </div>
+
+  <div class="pathway-arrow">
+    <span class="pathway-step">Perspective</span>
+    <span class="pathway-chevron">→</span>
+    <span class="pathway-step">Projects</span>
+    <span class="pathway-chevron">→</span>
+    <span class="pathway-step">Partnerships</span>
+    <span class="pathway-chevron">→</span>
+    <span class="pathway-step">Groundbreaker</span>
+    <span class="pathway-chevron">→</span>
+    <span class="pathway-step">Builder</span>
+    <span class="pathway-chevron">→</span>
+    <span class="pathway-step" style="color:var(--champ2);border-color:var(--gborder2);">Deal Flow</span>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ─── BOOK CALLOUT ─── -->
+  <div class="book-callout" style="margin:0 auto 0; max-width:640px; padding:0 1.5rem;">
+    <div style="background:var(--bg3);border:1px solid var(--gborder2);border-radius:18px;padding:2.5rem 2rem;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--magenta),var(--champ2),transparent);"></div>
+      <div class="book-tag" style="font-family:'Oswald',sans-serif;font-size:0.58rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--magenta);margin-bottom:0.75rem;">The Book · Co-Authored by Sonia Ramirez &amp; Tina</div>
+      <h3 style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.4rem;color:var(--champ);margin-bottom:0.75rem;">Latinas in Construction</h3>
+      <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;text-align:center;">
+        Two women who did the work, took the losses, and came back with the receipts.
+        <em>Latinas in Construction</em> is the P2 foundation — projects, pitfalls, and the path forward
+        for Latina matriarchs building real estate empires from the ground up.
+      </p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ─── MEMBERSHIP TIERS ─── -->
+  <section class="tiers-section">
+    <div class="tiers-header">
+      <div class="section-eyebrow">The Groundbreakers Community · Choose Your Level</div>
+      <h2>Your Crown Comes with Options.</h2>
+      <p>
+        From your first breakthrough to curated deal flow with the Madrinas —
+        there's a level for where you are and where you're going.
+        April 1 is where you decide which door you walk through.
+      </p>
+    </div>
+
+    <div class="tiers-grid">
+
+      <!-- Tier 1 -->
+      <div class="tier-card">
+        <div class="tier-name">Tier 1 · 60 Days</div>
+        <div class="tier-title">GrantBreakers</div>
+        <div class="tier-price">$2,222</div>
+        <div class="tier-duration">60-Day Access</div>
+        <hr class="tier-divider" />
+        <ul class="tier-features">
+          <li>60 days inside the Groundbreakers framework</li>
+          <li>Access to the Three P's curriculum</li>
+          <li>Community support + accountability</li>
+          <li>Live call access while enrolled</li>
+          <li>Built for the woman ready to break her first ground</li>
+        </ul>
+        <a href="https://us06web.zoom.us/j/9990861653" target="_blank" class="tier-cta">Join April 1 · Learn More</a>
+      </div>
+
+      <!-- Tier 2 (featured) -->
+      <div class="tier-card featured">
+        <div class="tier-name">Tier 2 · 90 Days</div>
+        <div class="tier-title">Groundbreakers</div>
+        <div class="tier-price">$3,333</div>
+        <div class="tier-duration">90-Day Immersion</div>
+        <hr class="tier-divider" />
+        <ul class="tier-features">
+          <li>Full 90-day Groundbreakers experience</li>
+          <li>Complete Three P's pathway implementation</li>
+          <li>Deeper partnership &amp; deal flow exposure</li>
+          <li>Access to <em>Latinas in Construction</em> frameworks</li>
+          <li>Community of builders doing the real work</li>
+          <li>Live calls + replay library</li>
+        </ul>
+        <a href="https://us06web.zoom.us/j/9990861653" target="_blank" class="tier-cta">Join April 1 · Learn More</a>
+      </div>
+
+      <!-- Tier 3 (Madrinas) -->
+      <div class="tier-card madrinas">
+        <div class="tier-name">Tier 3 · Annual</div>
+        <div class="tier-title">Madrinas</div>
+        <div class="tier-price">$22,200</div>
+        <div class="tier-duration">Annual Membership</div>
+        <hr class="tier-divider" />
+        <ul class="tier-features">
+          <li>12 months inside the Madrinas inner circle</li>
+          <li>Curated deal flow — private and vetted</li>
+          <li>Community of financial friends (matriarchs building real wealth)</li>
+          <li>Direct access to Sonia's network and projects</li>
+          <li>Highest &amp; best use partnerships — P3 at scale</li>
+          <li>Private calls, deal reviews, and co-invest opportunities</li>
+        </ul>
+        <a href="https://us06web.zoom.us/j/9990861653" target="_blank" class="tier-cta">Apply on April 1 →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- ─── DEAL FLOW CALLOUT ─── -->
+  <div class="deal-flow" style="margin:0 1.5rem 0; max-width:660px; margin-left:auto;margin-right:auto;">
+    <div class="eyebrow-tag">The Madrinas · End Goal</div>
+    <h3>Deal flow is not a reward.<br>It's the whole point.</h3>
+    <p>
+      The matriarchs who get into Sonia's curated deal flow aren't waiting to be discovered.
+      They built the Perspective. They survived the Projects. They earned the Partnerships.
+      The Madrinas community exists for one reason: to turn Latina builders into Latina investors —
+      with access to the deals that actually build generational wealth.
+    </p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <span class="footer-crown">👑</span>
+    <p>
+      <a href="https://multiunitqueen.com" target="_blank">MultiUnit Queen</a> &nbsp;·&nbsp;
+      Groundbreakers Collaboration &nbsp;·&nbsp; Hosted with
+      <a href="https://manifestxmastermind.com" target="_blank">Manifest X Mastermind</a>
+    </p>
+    <p style="margin-top:0.6rem">Questions? Reach Sonia at <a href="mailto:ollinconsultingfirm@gmail.com">ollinconsultingfirm@gmail.com</a></p>
+    <p style="margin-top:0.4rem;font-size:0.65rem;opacity:0.5;">
+      You already have the crown. Now go build your empire. &trade;
+    </p>
+  </footer>
+
+  <script>
+    async function registerNow(e) {
+      e.preventDefault();
+      const payload = {
+        firstName: document.getElementById('regFirst').value,
+        lastName:  document.getElementById('regLast').value,
+        email:     document.getElementById('regEmail').value,
+        source:    'groundbreakers-reunion-april1',
+        tags:      ['groundbreakers-reunion', 'sonia-collab', 'madrinas-interest'],
+        level:     'connect',
+        goals:     'Registered for Groundbreakers Reunion April 1 — Madrinas Community Launch',
+        bio:       'Registered via groundbreakers-reunion page — MultiUnit Queen collaboration',
+      };
+      try {
+        await fetch('/.netlify/functions/onboarding-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } catch(err) { console.error(err); }
+      document.getElementById('regForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>

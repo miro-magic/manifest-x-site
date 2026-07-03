@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <!-- Shimmer gradient for text sweep -->
+    <linearGradient id="shimmerGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="0">
+      <stop offset="0%"   stop-color="#c9a84c" stop-opacity="0"/>
+      <stop offset="45%"  stop-color="#fff8e0" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Clip shimmer to MX letterforms -->
+    <clipPath id="mxClip">
+      <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
+        font-family="Georgia, serif" font-weight="900" font-size="29" letter-spacing="-1">MX</text>
+    </clipPath>
+
+    <!-- Radial glow behind letters -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#c9a84c">
+        <animate attributeName="stop-opacity" values="0.06;0.25;0.06" dur="3s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="55%" stop-color="#7c3aed">
+        <animate attributeName="stop-opacity" values="0.02;0.11;0.02" dur="3s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#0d0d14" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gold star glow behind text -->
+    <radialGradient id="starBurst" cx="50%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#e4c97e">
+        <animate attributeName="stop-opacity" values="0;0.35;0" dur="3s" begin="1s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#c9a84c" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Blur for glows -->
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+    <filter id="hardGlow">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="orbitGlow">
+      <feGaussianBlur stdDeviation="1.2"/>
+    </filter>
+  </defs>
+
+  <!-- ── BASE ── -->
+  <rect width="64" height="64" rx="12" fill="#0d0d14"/>
+
+  <!-- Radial glow pulse -->
+  <rect width="64" height="64" rx="12" fill="url(#bgGlow)"/>
+
+  <!-- Star burst center (peaks mid-cycle) -->
+  <rect width="64" height="64" rx="12" fill="url(#starBurst)"/>
+
+  <!-- ── BORDER RING ── -->
+  <!-- Soft glow ring (blurred layer behind border) -->
+  <rect x="2" y="2" width="60" height="60" rx="10" fill="none"
+        stroke="#c9a84c" stroke-width="5" filter="url(#softBlur)">
+    <animate attributeName="stroke-opacity" values="0;0.22;0" dur="3s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- Crisp breathing border -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="10.5" fill="none" stroke="#c9a84c">
+    <animate attributeName="stroke-width"   values="0.6;2;0.6"    dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0.25;1;0.25"  dur="3s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- ── VIOLET EXPANSION RING ── -->
+  <rect x="4" y="4" width="56" height="56" rx="8" fill="none" stroke="#7c3aed">
+    <animate attributeName="stroke-width"   values="0;3;0"     dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="stroke-opacity" values="0;0.4;0"   dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="x"             values="4;0;4"      dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="y"             values="4;0;4"      dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="width"         values="56;64;56"   dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="height"        values="56;64;56"   dur="3s" begin="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="rx"            values="8;12;8"     dur="3s" begin="1.5s" repeatCount="indefinite"/>
+  </rect>
+
+  <!-- ── CORNER DOTS (staggered) ── -->
+  <circle cx="8"  cy="8"  r="1.6" fill="#c9a84c"><animate attributeName="opacity" values="0.15;1;0.15" dur="3s" begin="0s"    repeatCount="indefinite"/></circle>
+  <circle cx="56" cy="8"  r="1.6" fill="#c9a84c"><animate attributeName="opacity" values="0.15;1;0.15" dur="3s" begin="0.75s" repeatCount="indefinite"/></circle>
+  <circle cx="56" cy="56" r="1.6" fill="#c9a84c"><animate attributeName="opacity" values="0.15;1;0.15" dur="3s" begin="1.5s"  repeatCount="indefinite"/></circle>
+  <circle cx="8"  cy="56" r="1.6" fill="#c9a84c"><animate attributeName="opacity" values="0.15;1;0.15" dur="3s" begin="2.25s" repeatCount="indefinite"/></circle>
+
+  <!-- ── ORBITING PARTICLE ── -->
+  <!-- Glow shadow of orbit dot -->
+  <circle r="3" fill="#e4c97e" filter="url(#orbitGlow)" opacity="0.6">
+    <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear">
+      <mpath href="#orbitPath"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0.3;0.7;0.3" dur="4s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Crisp orbit dot -->
+  <circle r="1.8" fill="#e4c97e">
+    <animateMotion dur="4s" repeatCount="indefinite" calcMode="linear">
+      <mpath href="#orbitPath"/>
+    </animateMotion>
+    <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Orbit path (rounded square following the border) -->
+  <path id="orbitPath" d="M32,5 L59,5 Q63,5 63,9 L63,55 Q63,59 59,59 L5,59 Q1,59 1,55 L1,9 Q1,5 5,5 Z" fill="none"/>
+
+  <!-- ── MX TEXT ── -->
+  <!-- Glow layer behind letters -->
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
+        font-family="Georgia, serif" font-weight="900" font-size="29" letter-spacing="-1"
+        fill="#c9a84c" filter="url(#hardGlow)">
+    <animate attributeName="opacity" values="0;0.5;0" dur="3s" repeatCount="indefinite"/>
+    MX
+  </text>
+
+  <!-- Main MX letters -->
+  <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
+        font-family="Georgia, serif" font-weight="900" font-size="29" letter-spacing="-1">
+    <animate attributeName="fill" values="#c9a84c;#f0d878;#c9a84c" dur="3s" repeatCount="indefinite"/>
+    MX
+  </text>
+
+  <!-- ── SHIMMER SWEEPS ── -->
+  <!-- Primary sweep -->
+  <rect y="0" width="24" height="64" fill="url(#shimmerGrad)" clip-path="url(#mxClip)">
+    <animate attributeName="x" values="-24;88" dur="3.5s" repeatCount="indefinite"
+      calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.6 1"/>
+  </rect>
+  <!-- Secondary sweep (offset) -->
+  <rect y="0" width="24" height="64" fill="url(#shimmerGrad)" clip-path="url(#mxClip)">
+    <animate attributeName="x" values="-24;88" dur="3.5s" begin="1.75s" repeatCount="indefinite"
+      calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.6 1"/>
+  </rect>
+</svg>

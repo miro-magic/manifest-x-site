@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Time With Miro — Manifest X Mastermind</title>
+  <meta name="description" content="Book a 30-minute Connection Call or Soul Aligned Strategy Session with Miro Heyink." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:          #0d0d14;
+      --bg2:         #10101a;
+      --gold:        #c9a84c;
+      --gold-light:  #e4c97e;
+      --gold-dark:   #9a7a2e;
+      --violet:      #7c3aed;
+      --white:       #f5f0ff;
+      --muted:       #a89dbf;
+      --glass:       rgba(255,255,255,0.04);
+      --glass-b:     rgba(255,255,255,0.08);
+      --gold-glass:  rgba(201,168,76,0.08);
+      --gold-border: rgba(201,168,76,0.3);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(13,13,20,0.92); backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo img { height: 36px; display: block; }
+    .nav-back { color: var(--muted); text-decoration: none; font-size: 0.82rem; font-weight: 500; transition: color 0.2s; display: flex; align-items: center; gap: 0.4rem; }
+    .nav-back:hover { color: var(--white); }
+    @media(max-width:480px){ nav { padding: 0.9rem 1.25rem; } .nav-back span { display: none; } }
+
+    /* ── LAYOUT ── */
+    .page {
+      flex: 1; padding: 6.5rem 1.5rem 5rem;
+      display: flex; flex-direction: column; align-items: center;
+      background:
+        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(201,168,76,0.07) 0%, transparent 55%),
+        var(--bg);
+    }
+    .container { width: 100%; max-width: 700px; }
+
+    /* ── HERO ── */
+    .hero { text-align: center; margin-bottom: 3rem; }
+    .eyebrow {
+      display: inline-block; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold); background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2); border-radius: 999px;
+      padding: 0.3rem 0.9rem; margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 900; line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); -webkit-text-fill-color: transparent;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; background-clip: text; }
+    .hero p { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 480px; margin: 0 auto; }
+
+    /* ── PROGRESS DOTS ── */
+    .progress { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 2.5rem; }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); transition: all 0.3s ease;
+    }
+    .dot.active { background: var(--gold); box-shadow: 0 0 8px rgba(201,168,76,0.6); width: 24px; border-radius: 4px; }
+    .dot.done { background: rgba(201,168,76,0.4); }
+
+    /* ── STEPS ── */
+    .step { display: none; animation: fadeSlide 0.35s ease; }
+    .step.visible { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .step-label::after { content: ''; flex: 1; height: 1px; background: var(--glass-b); }
+
+    /* ── CALL TYPE CARDS ── */
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:540px){ .type-grid { grid-template-columns: 1fr; } }
+
+    .type-card {
+      background: var(--glass); border: 1.5px solid var(--glass-b);
+      border-radius: 20px; padding: 1.75rem 1.5rem;
+      cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden;
+      text-align: left;
+    }
+    .type-card:hover { border-color: var(--gold-border); transform: translateY(-3px); background: rgba(201,168,76,0.04); }
+    .type-card.selected { border-color: var(--gold); background: var(--gold-glass); }
+    .type-card.selected::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    }
+    .type-icon { font-size: 1.6rem; margin-bottom: 0.9rem; display: block; }
+    .type-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.15rem; color: var(--white); margin-bottom: 0.4rem; }
+    .type-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; flex-wrap: wrap; }
+    .tag {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.2rem 0.65rem; border-radius: 999px;
+    }
+    .tag-free  { color: #6ee7b7; background: rgba(110,231,183,0.1); border: 1px solid rgba(110,231,183,0.2); }
+    .tag-paid  { color: var(--gold); background: var(--gold-glass); border: 1px solid var(--gold-border); }
+    .tag-dur   { color: var(--muted); background: var(--glass); border: 1px solid var(--glass-b); }
+    .type-desc { color: var(--muted); font-size: 0.875rem; line-height: 1.65; }
+    .check-ring {
+      position: absolute; top: 1.1rem; right: 1.1rem;
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid var(--glass-b); display: flex; align-items: center; justify-content: center;
+      transition: all 0.25s;
+    }
+    .type-card.selected .check-ring { background: var(--gold); border-color: var(--gold); }
+    .check-ring::after { content: '✓'; font-size: 0.7rem; color: transparent; font-weight: 700; transition: color 0.2s; }
+    .type-card.selected .check-ring::after { color: #0d0d14; }
+
+    /* ── DATE / SLOT PICKER ── */
+    .slot-section { }
+    .recap-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--gold-glass); border: 1px solid var(--gold-border);
+      border-radius: 999px; padding: 0.35rem 0.9rem;
+      font-size: 0.78rem; color: var(--gold); font-weight: 600;
+      margin-bottom: 1.75rem; cursor: pointer; transition: background 0.2s;
+    }
+    .recap-pill:hover { background: rgba(201,168,76,0.14); }
+    .recap-pill .arrow { font-size: 0.7rem; opacity: 0.7; }
+
+    .date-scroll { display: flex; gap: 0.6rem; overflow-x: auto; padding-bottom: 0.5rem; margin-bottom: 1.5rem; scrollbar-width: none; }
+    .date-scroll::-webkit-scrollbar { display: none; }
+
+    .date-tab {
+      flex-shrink: 0; min-width: 64px; padding: 0.65rem 0.5rem;
+      background: var(--glass); border: 1.5px solid var(--glass-b);
+      border-radius: 14px; cursor: pointer; text-align: center; transition: all 0.22s;
+    }
+    .date-tab:hover { border-color: var(--gold-border); background: rgba(201,168,76,0.04); }
+    .date-tab.active { border-color: var(--gold); background: var(--gold-glass); }
+    .date-tab.disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+    .date-dow { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+    .date-tab.active .date-dow { color: var(--gold); }
+    .date-num { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 900; color: var(--white); line-height: 1; }
+    .date-tab.active .date-num { color: var(--gold); }
+
+    .slots-wrap { min-height: 80px; display: flex; flex-direction: column; gap: 0.6rem; }
+    .slots-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    .slot-pill {
+      padding: 0.6rem 1.5rem; border-radius: 999px;
+      background: var(--glass); border: 1.5px solid var(--glass-b);
+      color: var(--white); font-size: 0.9rem; font-weight: 500;
+      cursor: pointer; transition: all 0.22s; position: relative; overflow: hidden;
+    }
+    .slot-pill:hover { border-color: var(--gold-border); background: rgba(201,168,76,0.06); transform: scale(1.02); }
+    .slot-pill.active {
+      border-color: var(--gold); background: var(--gold-glass);
+      color: var(--gold); font-weight: 600;
+      box-shadow: 0 0 16px rgba(201,168,76,0.2);
+    }
+    .slot-pill.active::before {
+      content: ''; position: absolute; inset: 0; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), transparent);
+    }
+    .no-slots { color: var(--muted); font-size: 0.875rem; padding: 0.5rem 0; }
+    .slots-loading { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+    .spinner {
+      width: 18px; height: 18px; border: 2px solid rgba(201,168,76,0.2);
+      border-top-color: var(--gold); border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── FORM ── */
+    .booking-recap {
+      background: var(--gold-glass); border: 1px solid var(--gold-border);
+      border-radius: 14px; padding: 1rem 1.25rem;
+      margin-bottom: 1.75rem; display: flex; align-items: center; gap: 0.75rem;
+    }
+    .booking-recap-icon { font-size: 1.25rem; }
+    .booking-recap-text { flex: 1; }
+    .booking-recap-title { font-size: 0.875rem; font-weight: 600; color: var(--white); margin-bottom: 0.15rem; }
+    .booking-recap-sub { font-size: 0.78rem; color: var(--gold); }
+    .edit-btn { font-size: 0.7rem; color: var(--muted); cursor: pointer; text-decoration: underline; white-space: nowrap; transition: color 0.2s; }
+    .edit-btn:hover { color: var(--white); }
+
+    .form-grid { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem; }
+    .field { position: relative; }
+    .field label {
+      display: block; font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.45rem;
+    }
+    .field input, .field textarea {
+      width: 100%; background: var(--glass); border: 1.5px solid var(--glass-b);
+      border-radius: 12px; padding: 0.85rem 1rem;
+      color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s; outline: none; resize: vertical;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: rgba(168,157,191,0.5); }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .field .opt { color: rgba(168,157,191,0.5); font-weight: 400; text-transform: none; letter-spacing: 0; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:480px){ .two-col { grid-template-columns: 1fr; } }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      width: 100%; padding: 1rem 2rem; border-radius: 999px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #0d0d14; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.02em; transition: all 0.25s; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    }
+    .btn-primary:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.35); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary.loading { pointer-events: none; }
+    .btn-spinner { width: 18px; height: 18px; border: 2px solid rgba(13,13,20,0.3); border-top-color: #0d0d14; border-radius: 50%; animation: spin 0.8s linear infinite; }
+
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: none; border: none; cursor: pointer; padding: 0;
+      color: var(--muted); font-size: 0.82rem; font-weight: 500;
+      transition: color 0.2s; margin-bottom: 1.75rem;
+    }
+    .btn-back:hover { color: var(--white); }
+
+    .btn-next {
+      width: 100%; margin-top: 1.75rem; padding: 0.9rem 2rem; border-radius: 999px;
+      border: 1.5px solid var(--gold-border); cursor: pointer;
+      background: var(--gold-glass); color: var(--gold);
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; font-weight: 600;
+      transition: all 0.25s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    }
+    .btn-next:hover:not(:disabled) { background: rgba(201,168,76,0.14); border-color: var(--gold); transform: translateY(-1px); }
+    .btn-next:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* ── SUCCESS ── */
+    .success-wrap { text-align: center; padding: 3rem 0; }
+    .success-icon {
+      width: 72px; height: 72px; margin: 0 auto 1.5rem;
+      background: rgba(110,231,183,0.1); border: 2px solid rgba(110,231,183,0.3);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .success-wrap h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.75rem; }
+    .success-wrap p { color: var(--muted); font-size: 0.95rem; line-height: 1.7; }
+    .success-redirect { margin-top: 1rem; font-size: 0.8rem; color: rgba(168,157,191,0.5); }
+
+    /* ── ERROR ── */
+    .error-box {
+      background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.25);
+      border-radius: 12px; padding: 0.85rem 1rem;
+      color: #fca5a5; font-size: 0.875rem; margin-top: 1rem; display: none;
+    }
+    .error-box.visible { display: block; }
+
+    /* ── DIVIDER ── */
+    .rule { height: 1px; background: var(--glass-b); margin: 2rem 0; }
+
+    /* ── FOOTER NOTE ── */
+    .foot-note { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 2rem; line-height: 1.7; }
+    .foot-note a { color: var(--gold); text-decoration: none; }
+    .foot-note a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/"><img src="/mxm-logo.svg" alt="Manifest X Mastermind" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"/><span style="display:none;font-family:'Playfair Display',serif;font-weight:900;font-size:1.1rem;background:linear-gradient(135deg,#c9a84c,#e4c97e);-webkit-background-clip:text;-webkit-text-fill-color:transparent">MX</span></a>
+  <a class="nav-back" href="/"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg><span>Back to site</span></a>
+</nav>
+
+<!-- PAGE -->
+<div class="page">
+  <div class="container">
+
+    <!-- HERO -->
+    <div class="hero">
+      <span class="eyebrow">Book a Conversation</span>
+      <h1>Book Time<br>With <em>Miro.</em></h1>
+      <p>Choose the conversation that fits where you are right now. Every call is a real conversation — no pitch decks, no fluff.</p>
+    </div>
+
+    <!-- PROGRESS -->
+    <div class="progress" id="progress">
+      <div class="dot active" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div>
+    </div>
+
+    <!-- ═══ STEP 1: CHOOSE CALL TYPE ═══ -->
+    <div class="step visible" id="step-1">
+      <div class="step-label">Step 1 — Choose your conversation</div>
+
+      <div class="type-grid">
+        <!-- Connection Call -->
+        <div class="type-card" id="card-connection" onclick="selectType('connection')">
+          <div class="check-ring"></div>
+          <span class="type-icon">🔑</span>
+          <div class="type-name">Connection Call</div>
+          <div class="type-meta">
+            <span class="tag tag-free">Free</span>
+            <span class="tag tag-dur">30 min</span>
+          </div>
+          <div class="type-desc">A real conversation about where you are and whether Manifest X Mastermind is the right next move. No pressure. No pitch.</div>
+        </div>
+
+        <!-- Strategy Session -->
+        <div class="type-card" id="card-strategy" onclick="selectType('strategy')">
+          <div class="check-ring"></div>
+          <span class="type-icon">🧭</span>
+          <div class="type-name">Soul Aligned<br>Strategy Session</div>
+          <div class="type-meta">
+            <span class="tag tag-paid">Investment</span>
+            <span class="tag tag-dur">50 min</span>
+          </div>
+          <div class="type-desc">A deep dive into your vision, your blocks, and your next aligned move. For founders ready to go all in.</div>
+        </div>
+      </div>
+
+      <button class="btn-next" id="btn-step1-next" disabled onclick="goToStep(2)">
+        Continue — Choose Your Time <span>→</span>
+      </button>
+    </div>
+
+    <!-- ═══ STEP 2: PICK DATE & TIME ═══ -->
+    <div class="step" id="step-2">
+      <button class="btn-back" onclick="goToStep(1)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back
+      </button>
+
+      <div class="step-label">Step 2 — Pick your time</div>
+
+      <div class="recap-pill" onclick="goToStep(1)">
+        <span id="recap-type-icon">🔑</span>
+        <span id="recap-type-name">Connection Call · 30 min · Free</span>
+        <span class="arrow">›</span>
+      </div>
+
+      <!-- DATE TABS -->
+      <div class="date-scroll" id="date-tabs"></div>
+
+      <!-- TIME SLOTS -->
+      <div style="font-size:0.7rem;color:var(--muted);margin-bottom:0.75rem;letter-spacing:0.04em">All times shown in <strong style="color:var(--gold)" id="tz-label">your local time</strong></div>
+      <div class="slots-wrap" id="slots-wrap">
+        <div class="slots-loading" id="slots-loading">
+          <div class="spinner"></div> Loading available times…
+        </div>
+      </div>
+
+      <button class="btn-next" id="btn-step2-next" disabled onclick="goToStep(3)" style="margin-top:1.75rem">
+        Continue — Your Details <span>→</span>
+      </button>
+    </div>
+
+    <!-- ═══ STEP 3: YOUR DETAILS ═══ -->
+    <div class="step" id="step-3">
+      <button class="btn-back" onclick="goToStep(2)">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back
+      </button>
+
+      <div class="step-label">Step 3 — Your details</div>
+
+      <!-- Booking recap -->
+      <div class="booking-recap">
+        <div class="booking-recap-icon" id="form-recap-icon">🔑</div>
+        <div class="booking-recap-text">
+          <div class="booking-recap-title" id="form-recap-title">Connection Call</div>
+          <div class="booking-recap-sub" id="form-recap-sub">Loading…</div>
+        </div>
+        <span class="edit-btn" onclick="goToStep(2)">Edit</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="two-col">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" id="f-first" placeholder="Miro" autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" id="f-last" placeholder="Heyink" autocomplete="family-name" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="f-email" placeholder="you@example.com" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label>Phone <span class="opt">(optional)</span></label>
+          <input type="tel" id="f-phone" placeholder="+1 (555) 000-0000" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label>What would you like to explore? <span class="opt">(optional)</span></label>
+          <textarea id="f-notes" rows="3" placeholder="Share anything that will help Miro prepare for your conversation…"></textarea>
+        </div>
+      </div>
+
+      <div class="error-box" id="error-box"></div>
+
+      <button class="btn-primary" id="btn-submit" onclick="submitBooking()">
+        <span id="btn-text">Confirm My Booking →</span>
+      </button>
+
+      <div class="foot-note">
+        By booking you agree to our <a href="/privacy">privacy policy</a>. You'll receive a confirmation email with your Zoom link.
+      </div>
+    </div>
+
+    <!-- ═══ STEP 4: SUCCESS ═══ -->
+    <div class="step" id="step-success">
+      <div class="success-wrap">
+        <div class="success-icon">✓</div>
+        <h2>You're Confirmed.</h2>
+        <p>Check your inbox for your calendar invite and Zoom link.<br>Miro is looking forward to the conversation.</p>
+        <div class="success-redirect" id="redirect-msg">Redirecting you now…</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ─── CONFIG ───────────────────────────────────────────────────────────────
+  const CALENDARS = {
+    connection: {
+      id:    'XpkvPoWCFcqFg8yrelTd',
+      name:  'Connection Call',
+      dur:   '30 min',
+      price: 'Free',
+      icon:  '🔑',
+      tag:   'Free · 30 min'
+    },
+    strategy: {
+      id:    'J7oUqNhBDznauOzKpTlo',
+      name:  'Soul Aligned Strategy Session',
+      dur:   '50 min',
+      price: 'Investment',
+      icon:  '🧭',
+      tag:   'Investment · 50 min'
+    }
+  };
+
+  const TZ = 'America/Los_Angeles';
+  const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  // ─── STATE ────────────────────────────────────────────────────────────────
+  let state = {
+    type:         null,   // 'connection' | 'strategy'
+    selectedDate: null,   // 'YYYY-MM-DD'
+    selectedSlot: null,   // ISO string
+    slots:        {},     // { 'YYYY-MM-DD': ['ISO', ...] }
+    currentStep:  1
+  };
+
+  // ─── STEP NAVIGATION ──────────────────────────────────────────────────────
+  function goToStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('visible'));
+    document.getElementById(`step-${n === 4 ? 'success' : n}`).classList.add('visible');
+    state.currentStep = n;
+    updateProgress(n);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (n === 2 && Object.keys(state.slots).length === 0) fetchSlots();
+    if (n === 3) updateFormRecap();
+  }
+
+  function updateProgress(n) {
+    [1, 2, 3].forEach(i => {
+      const dot = document.getElementById(`dot-${i}`);
+      dot.className = 'dot';
+      if (i < n)  dot.classList.add('done');
+      if (i === n) dot.classList.add('active');
+    });
+  }
+
+  // ─── STEP 1: TYPE SELECTION ────────────────────────────────────────────────
+  function selectType(type) {
+    state.type = type;
+    state.slots = {};
+    state.selectedDate = null;
+    state.selectedSlot = null;
+
+    document.getElementById('card-connection').classList.toggle('selected', type === 'connection');
+    document.getElementById('card-strategy').classList.toggle('selected', type === 'strategy');
+    document.getElementById('btn-step1-next').disabled = false;
+
+    const cal = CALENDARS[type];
+    document.getElementById('recap-type-icon').textContent = cal.icon;
+    document.getElementById('recap-type-name').textContent = `${cal.name} · ${cal.tag}`;
+  }
+
+  // ─── STEP 2: FETCH SLOTS ──────────────────────────────────────────────────
+  async function fetchSlots() {
+    const cal = CALENDARS[state.type];
+    const now = Date.now();
+    const twoWeeks = now + 14 * 24 * 60 * 60 * 1000;
+
+    showSlotsLoading(true);
+
+    try {
+      const res = await fetch(
+        `/.netlify/functions/get-slots?calendarId=${cal.id}&startDate=${now}&endDate=${twoWeeks}&timezone=${TZ}`
+      );
+      const data = await res.json();
+
+      state.slots = {};
+      for (const [key, val] of Object.entries(data)) {
+        if (key === 'traceId') continue;
+        const slots = val.slots || val; // handle both { slots: [...] } and [...]
+        if (Array.isArray(slots) && slots.length > 0) state.slots[key] = slots;
+      }
+    } catch (e) {
+      console.error('Slot fetch error:', e);
+    }
+
+    showSlotsLoading(false);
+    renderDateTabs();
+  }
+
+  function showSlotsLoading(show) {
+    const el = document.getElementById('slots-loading');
+    if (el) el.style.display = show ? 'flex' : 'none';
+  }
+
+  // ─── RENDER DATE TABS ─────────────────────────────────────────────────────
+  function renderDateTabs() {
+    const tabsEl = document.getElementById('date-tabs');
+    tabsEl.innerHTML = '';
+
+    const dates = Object.keys(state.slots).sort();
+    if (dates.length === 0) {
+      tabsEl.innerHTML = '<p style="color:var(--muted);font-size:.875rem">No available times found. <a href="mailto:miro@mhdigital.org" style="color:var(--gold)">Email Miro directly.</a></p>';
+      return;
+    }
+
+    dates.forEach(dateStr => {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const date = new Date(y, m - 1, d);
+      const dow = DAYS[date.getDay()];
+
+      const tab = document.createElement('div');
+      tab.className = 'date-tab';
+      tab.dataset.date = dateStr;
+      tab.innerHTML = `<div class="date-dow">${dow}</div><div class="date-num">${d}</div>`;
+      tab.onclick = () => selectDate(dateStr);
+      tabsEl.appendChild(tab);
+    });
+
+    // Auto-select first available date
+    selectDate(dates[0]);
+  }
+
+  // ─── SELECT DATE ──────────────────────────────────────────────────────────
+  function selectDate(dateStr) {
+    state.selectedDate = dateStr;
+    state.selectedSlot = null;
+    document.getElementById('btn-step2-next').disabled = true;
+
+    document.querySelectorAll('.date-tab').forEach(t => {
+      t.classList.toggle('active', t.dataset.date === dateStr);
+    });
+
+    renderSlots(dateStr);
+  }
+
+  // ─── RENDER TIME SLOTS ────────────────────────────────────────────────────
+  function renderSlots(dateStr) {
+    const wrap = document.getElementById('slots-wrap');
+    const loading = document.getElementById('slots-loading');
+    // Remove old pills (keep loading spinner)
+    wrap.querySelectorAll('.slot-pill, .no-slots, .slots-row').forEach(e => e.remove());
+
+    const slots = state.slots[dateStr] || [];
+    if (slots.length === 0) {
+      const msg = document.createElement('div');
+      msg.className = 'no-slots';
+      msg.textContent = 'No times available for this date.';
+      wrap.appendChild(msg);
+      return;
+    }
+
+    const row = document.createElement('div');
+    row.className = 'slots-row';
+
+    slots.forEach(iso => {
+      const pill = document.createElement('div');
+      pill.className = 'slot-pill';
+      pill.textContent = formatTime(iso);
+      pill.dataset.iso = iso;
+      pill.onclick = () => selectSlot(iso, pill);
+      row.appendChild(pill);
+    });
+
+    wrap.appendChild(row);
+  }
+
+  // ─── SELECT SLOT ──────────────────────────────────────────────────────────
+  function selectSlot(iso, el) {
+    state.selectedSlot = iso;
+    document.querySelectorAll('.slot-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('btn-step2-next').disabled = false;
+  }
+
+  // ─── STEP 3: RECAP ────────────────────────────────────────────────────────
+  function updateFormRecap() {
+    if (!state.type || !state.selectedSlot) return;
+    const cal = CALENDARS[state.type];
+    document.getElementById('form-recap-icon').textContent = cal.icon;
+    document.getElementById('form-recap-title').textContent = cal.name;
+    document.getElementById('form-recap-sub').textContent = formatSlotFull(state.selectedSlot) + ' PT';
+  }
+
+  // ─── SUBMIT BOOKING ───────────────────────────────────────────────────────
+  async function submitBooking() {
+    const first  = document.getElementById('f-first').value.trim();
+    const last   = document.getElementById('f-last').value.trim();
+    const email  = document.getElementById('f-email').value.trim();
+    const phone  = document.getElementById('f-phone').value.trim();
+    const notes  = document.getElementById('f-notes').value.trim();
+    const errBox = document.getElementById('error-box');
+    errBox.classList.remove('visible');
+
+    if (!first || !last) return showError('Please enter your full name.');
+    if (!email || !email.includes('@')) return showError('Please enter a valid email address.');
+    if (!state.selectedSlot) return showError('Please go back and select a time.');
+
+    const btn = document.getElementById('btn-submit');
+    const btnText = document.getElementById('btn-text');
+    btn.disabled = true;
+    btn.classList.add('loading');
+    btnText.innerHTML = '<div class="btn-spinner"></div> Confirming your booking…';
+
+    try {
+      const res = await fetch('/.netlify/functions/create-booking', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          calendarId: CALENDARS[state.type].id,
+          startTime:  state.selectedSlot,
+          name:       `${first} ${last}`,
+          email,
+          phone:      phone || undefined,
+          notes:      notes || undefined
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Booking failed. Please try again.');
+      }
+
+      // Success
+      goToStep(4);
+      setTimeout(() => {
+        window.location.href = '/book-confirm';
+      }, 2200);
+
+    } catch (err) {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+      btnText.textContent = 'Confirm My Booking →';
+      showError(err.message || 'Something went wrong. Please try again or email miro@mhdigital.org');
+    }
+  }
+
+  function showError(msg) {
+    const box = document.getElementById('error-box');
+    box.textContent = msg;
+    box.classList.add('visible');
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // ─── HELPERS ──────────────────────────────────────────────────────────────
+  function formatTime(iso) {
+    const d = new Date(iso);
+    const h = d.getHours();
+    const m = d.getMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    const hour = h % 12 || 12;
+    return `${hour}:${m.toString().padStart(2,'0')} ${ampm}`;
+  }
+
+  function formatSlotFull(iso) {
+    const d = new Date(iso);
+    const dow  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()];
+    const mon  = MONTHS[d.getMonth()];
+    const day  = d.getDate();
+    return `${dow}, ${mon} ${day} · ${formatTime(iso)}`;
+  }
+</script>
+</body>
+</html>

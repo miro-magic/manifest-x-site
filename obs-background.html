@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, height=1080">
+<title>Manifest X — OBS Background</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px; height: 1080px;
+    overflow: hidden; background: #0d0d14;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+  canvas { position: fixed; inset: 0; }
+
+  /* Brand overlay */
+  .overlay {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Top left badge */
+  .badge {
+    margin: 52px 0 0 64px;
+    display: flex; align-items: center; gap: 18px;
+  }
+  .badge-x {
+    width: 52px; height: 52px;
+    position: relative; opacity: 0.92;
+  }
+  .badge-x::before,
+  .badge-x::after {
+    content: '';
+    position: absolute; inset: 0;
+    border: 2px solid #c9a84c;
+    transform: rotate(45deg);
+  }
+  .badge-x::after { transform: rotate(0deg); }
+  .badge-inner-x {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; font-weight: 900;
+    color: #c9a84c; letter-spacing: -1px;
+    font-family: Georgia, serif;
+  }
+  .badge-text {
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .badge-name {
+    font-size: 15px; font-weight: 700; letter-spacing: 0.25em;
+    color: #e4c97e; text-transform: uppercase;
+    font-family: 'Inter', Arial, sans-serif;
+  }
+  .badge-tagline {
+    font-size: 11px; font-weight: 400; letter-spacing: 0.18em;
+    color: rgba(200, 168, 76, 0.6); text-transform: uppercase;
+    font-family: 'Inter', Arial, sans-serif;
+  }
+
+  /* Center wordmark — subtle, only visible at darker moments */
+  .center-mark {
+    position: fixed;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    opacity: 0.06;
+    animation: breathe 8s ease-in-out infinite;
+    z-index: 5;
+  }
+  .center-mark h1 {
+    font-size: 120px; font-weight: 900; letter-spacing: 0.12em;
+    color: #c9a84c; line-height: 1;
+    text-transform: uppercase;
+  }
+  .center-mark p {
+    font-size: 22px; letter-spacing: 0.5em; color: #c9a84c;
+    text-transform: uppercase; margin-top: 16px;
+    font-family: 'Inter', Arial, sans-serif; font-weight: 300;
+  }
+
+  /* Bottom bar */
+  .bottom-bar {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding: 0 64px 44px;
+  }
+  .bottom-left {
+    font-size: 13px; letter-spacing: 0.22em;
+    color: rgba(201, 168, 76, 0.45); text-transform: uppercase;
+    font-family: 'Inter', Arial, sans-serif; font-weight: 500;
+  }
+  .gold-line {
+    width: 1px; height: 32px;
+    background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.5));
+    margin-bottom: 2px;
+  }
+  .bottom-url {
+    font-size: 12px; letter-spacing: 0.2em;
+    color: rgba(201, 168, 76, 0.4); text-transform: lowercase;
+    font-family: 'Inter', Arial, sans-serif;
+  }
+
+  /* Decorative corners */
+  .corner {
+    position: fixed; width: 40px; height: 40px; z-index: 10;
+    opacity: 0.55;
+  }
+  .corner::before, .corner::after {
+    content: ''; position: absolute; background: #c9a84c;
+  }
+  .corner.tl { top: 28px; left: 28px; }
+  .corner.tl::before { top: 0; left: 0; width: 100%; height: 2px; }
+  .corner.tl::after  { top: 0; left: 0; width: 2px; height: 100%; }
+
+  .corner.tr { top: 28px; right: 28px; }
+  .corner.tr::before { top: 0; right: 0; width: 100%; height: 2px; }
+  .corner.tr::after  { top: 0; right: 0; width: 2px; height: 100%; }
+
+  .corner.bl { bottom: 28px; left: 28px; }
+  .corner.bl::before { bottom: 0; left: 0; width: 100%; height: 2px; }
+  .corner.bl::after  { bottom: 0; left: 0; width: 2px; height: 100%; }
+
+  .corner.br { bottom: 28px; right: 28px; }
+  .corner.br::before { bottom: 0; right: 0; width: 100%; height: 2px; }
+  .corner.br::after  { bottom: 0; right: 0; width: 2px; height: 100%; }
+
+  /* Horizontal rule accent */
+  .h-rule {
+    position: fixed; bottom: 98px; left: 64px; right: 64px;
+    height: 1px; z-index: 10;
+    background: linear-gradient(to right,
+      transparent,
+      rgba(201,168,76,0.25) 20%,
+      rgba(201,168,76,0.18) 80%,
+      transparent
+    );
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.05; transform: translate(-50%,-50%) scale(1); }
+    50%       { opacity: 0.09; transform: translate(-50%,-50%) scale(1.015); }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Canvas layers -->
+<canvas id="bg"></canvas>
+<canvas id="particles"></canvas>
+
+<!-- Watermark wordmark -->
+<div class="center-mark">
+  <h1>Manifest X</h1>
+  <p>Where Soul Meets Strategy</p>
+</div>
+
+<!-- Corner brackets -->
+<div class="corner tl"></div>
+<div class="corner tr"></div>
+<div class="corner bl"></div>
+<div class="corner br"></div>
+
+<!-- Brand overlay -->
+<div class="overlay">
+  <div class="badge">
+    <div class="badge-x">
+      <div class="badge-inner-x">✕</div>
+    </div>
+    <div class="badge-text">
+      <span class="badge-name">Manifest X Mastermind</span>
+      <span class="badge-tagline">Where Soul Meets Strategy</span>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bottom-left">Live</div>
+    <div class="bottom-url">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<div class="h-rule"></div>
+
+<script>
+// ─── Canvas setup ───────────────────────────────────────────────────────────
+const W = 1920, H = 1080;
+
+function setupCanvas(id) {
+  const c = document.getElementById(id);
+  c.width = W; c.height = H;
+  c.style.width = W + 'px'; c.style.height = H + 'px';
+  return c.getContext('2d');
+}
+
+const bgCtx  = setupCanvas('bg');
+const pCtx   = setupCanvas('particles');
+
+// ─── Color palette ──────────────────────────────────────────────────────────
+const GOLD        = '#c9a84c';
+const GOLD_LIGHT  = '#e4c97e';
+const GOLD_DARK   = '#9a7a2e';
+const VIOLET      = '#7c3aed';
+const OBSIDIAN    = '#0d0d14';
+
+// ─── Background: layered radial glows that drift slowly ─────────────────────
+const glows = [
+  { x: 0.5,  y: 0.5,  r: 0.55, colorA: 'rgba(201,168,76,0.07)',  colorB: 'transparent', speed: 0.00012 },
+  { x: 0.22, y: 0.35, r: 0.38, colorA: 'rgba(124,58,237,0.09)',  colorB: 'transparent', speed: 0.00019 },
+  { x: 0.78, y: 0.65, r: 0.40, colorA: 'rgba(124,58,237,0.07)',  colorB: 'transparent', speed: 0.00015 },
+  { x: 0.5,  y: 0.88, r: 0.45, colorA: 'rgba(201,168,76,0.05)',  colorB: 'transparent', speed: 0.00009 },
+  { x: 0.15, y: 0.75, r: 0.28, colorA: 'rgba(228,201,126,0.06)', colorB: 'transparent', speed: 0.00021 },
+  { x: 0.85, y: 0.2,  r: 0.30, colorA: 'rgba(201,168,76,0.05)',  colorB: 'transparent', speed: 0.00017 },
+];
+
+// Give each glow a phase offset
+glows.forEach((g, i) => {
+  g.phase = i * 1.1;
+  g.ox = g.x; g.oy = g.y;
+  g.driftR = 0.06 + Math.random() * 0.04;
+});
+
+function drawBackground(t) {
+  bgCtx.fillStyle = OBSIDIAN;
+  bgCtx.fillRect(0, 0, W, H);
+
+  glows.forEach(g => {
+    const px = g.ox + Math.cos(t * g.speed * Math.PI * 2 + g.phase) * g.driftR;
+    const py = g.oy + Math.sin(t * g.speed * Math.PI * 2 + g.phase * 0.7) * g.driftR * 0.6;
+    const rad = Math.max(W, H) * g.r;
+    const cx = px * W, cy = py * H;
+    const gr = bgCtx.createRadialGradient(cx, cy, 0, cx, cy, rad);
+    gr.addColorStop(0, g.colorA);
+    gr.addColorStop(1, g.colorB);
+    bgCtx.fillStyle = gr;
+    bgCtx.fillRect(0, 0, W, H);
+  });
+
+  // Vignette
+  const vg = bgCtx.createRadialGradient(W/2, H/2, H*0.3, W/2, H/2, H*0.85);
+  vg.addColorStop(0, 'transparent');
+  vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  bgCtx.fillStyle = vg;
+  bgCtx.fillRect(0, 0, W, H);
+}
+
+// ─── Sacred geometry: slowly rotating hexagon grid ──────────────────────────
+function drawGeometry(t) {
+  bgCtx.save();
+  bgCtx.translate(W/2, H/2);
+  bgCtx.rotate(t * 0.000025);
+  bgCtx.globalAlpha = 0.045;
+  bgCtx.strokeStyle = GOLD;
+  bgCtx.lineWidth = 0.8;
+
+  // Outer ring of hexagons
+  const R = 320;
+  for (let i = 0; i < 6; i++) {
+    const angle = (i / 6) * Math.PI * 2 - Math.PI / 6;
+    const hx = Math.cos(angle) * R;
+    const hy = Math.sin(angle) * R;
+    drawHex(bgCtx, hx, hy, 130);
+  }
+  // Center hex
+  drawHex(bgCtx, 0, 0, 130);
+  // Inner details
+  bgCtx.globalAlpha = 0.025;
+  bgCtx.lineWidth = 0.5;
+  drawHex(bgCtx, 0, 0, 260);
+  drawHex(bgCtx, 0, 0, 390);
+  // Star of David lines
+  bgCtx.globalAlpha = 0.03;
+  bgCtx.lineWidth = 0.6;
+  for (let i = 0; i < 6; i++) {
+    const a1 = (i / 6) * Math.PI * 2;
+    const a2 = ((i + 3) / 6) * Math.PI * 2;
+    bgCtx.beginPath();
+    bgCtx.moveTo(Math.cos(a1) * R, Math.sin(a1) * R);
+    bgCtx.lineTo(Math.cos(a2) * R, Math.sin(a2) * R);
+    bgCtx.stroke();
+  }
+  bgCtx.restore();
+}
+
+function drawHex(ctx, cx, cy, r) {
+  ctx.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2 - Math.PI / 6;
+    const x = cx + Math.cos(a) * r;
+    const y = cy + Math.sin(a) * r;
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.stroke();
+}
+
+// ─── Particle system: gold embers rising ────────────────────────────────────
+const NUM_PARTICLES = 200;
+const particles = [];
+
+class Particle {
+  constructor() { this.reset(true); }
+  reset(init = false) {
+    this.x  = Math.random() * W;
+    this.y  = init ? Math.random() * H : H + 10;
+    this.vy = -(0.25 + Math.random() * 0.9);
+    this.vx = (Math.random() - 0.5) * 0.3;
+    this.size    = 0.8 + Math.random() * 2.2;
+    this.alpha   = 0.05 + Math.random() * 0.45;
+    this.fadeIn  = 0;
+    this.life    = 0;
+    this.maxLife = 400 + Math.random() * 600;
+    this.wobble  = Math.random() * Math.PI * 2;
+    this.wobbleSpeed = 0.008 + Math.random() * 0.012;
+    // gold or violet variant
+    this.isViolet = Math.random() < 0.12;
+  }
+  update() {
+    this.life++;
+    this.wobble += this.wobbleSpeed;
+    this.x += this.vx + Math.sin(this.wobble) * 0.18;
+    this.y += this.vy;
+    this.fadeIn = Math.min(1, this.life / 60);
+    if (this.life > this.maxLife || this.y < -20) this.reset();
+  }
+  draw(ctx) {
+    const fadeOut = this.life > this.maxLife - 80
+      ? (this.maxLife - this.life) / 80
+      : 1;
+    const a = this.alpha * this.fadeIn * fadeOut;
+    ctx.globalAlpha = a;
+    const color = this.isViolet
+      ? `rgba(124,58,237,1)` : `rgba(201,168,76,1)`;
+    ctx.fillStyle = color;
+
+    // Glow
+    if (this.size > 1.5) {
+      const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 4);
+      g.addColorStop(0, this.isViolet ? 'rgba(124,58,237,0.6)' : 'rgba(228,201,126,0.6)');
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Core dot
+    ctx.globalAlpha = a * 0.95;
+    ctx.fillStyle = this.isViolet ? '#9b6ef3' : GOLD_LIGHT;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size * 0.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < NUM_PARTICLES; i++) particles.push(new Particle());
+
+// ─── Constellation lines between nearby particles ───────────────────────────
+function drawLines(ctx) {
+  const DIST = 90;
+  for (let i = 0; i < particles.length; i++) {
+    const a = particles[i];
+    for (let j = i + 1; j < particles.length; j++) {
+      const b = particles[j];
+      const dx = a.x - b.x, dy = a.y - b.y;
+      const d = Math.sqrt(dx*dx + dy*dy);
+      if (d < DIST) {
+        const str = (1 - d / DIST) * 0.08;
+        ctx.globalAlpha = str;
+        ctx.strokeStyle = GOLD;
+        ctx.lineWidth = 0.4;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+    }
+  }
+}
+
+// ─── Horizontal scan line (subtle CRT/broadcast feel) ───────────────────────
+let scanY = 0;
+function drawScanLine(ctx, t) {
+  scanY = ((t * 0.03) % H);
+  ctx.globalAlpha = 0.025;
+  ctx.fillStyle = GOLD_LIGHT;
+  ctx.fillRect(0, scanY, W, 1.5);
+  ctx.globalAlpha = 0.01;
+  ctx.fillRect(0, scanY - 2, W, 1);
+}
+
+// ─── LIVE indicator pulse ────────────────────────────────────────────────────
+// (drawn on particles canvas so it's on top)
+function drawLiveDot(ctx, t) {
+  const pulse = 0.5 + 0.5 * Math.sin(t * 0.004);
+  const x = 64 + 8, y = 1080 - 44 - 4;  // bottom left, next to "Live" text
+  ctx.globalAlpha = 0.85 + pulse * 0.15;
+  // glow
+  const g = ctx.createRadialGradient(x, y, 0, x, y, 12);
+  g.addColorStop(0, 'rgba(255,80,80,0.9)');
+  g.addColorStop(1, 'transparent');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, 12, 0, Math.PI * 2);
+  ctx.fill();
+  // core
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#ff4444';
+  ctx.beginPath();
+  ctx.arc(x - 40, y, 5, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+// ─── Main loop ───────────────────────────────────────────────────────────────
+let t = 0;
+function loop() {
+  t++;
+
+  // BG layer
+  drawBackground(t);
+  drawGeometry(t);
+
+  // Particle layer
+  pCtx.clearRect(0, 0, W, H);
+  drawLines(pCtx);
+  particles.forEach(p => { p.update(); p.draw(pCtx); });
+  drawScanLine(pCtx, t);
+  drawLiveDot(pCtx, t);
+
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>

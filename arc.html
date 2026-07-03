@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Advanced Readers Club — Manifest X Mastermind</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --obsidian:   #0d0d14;
+      --gold:       #c9a84c;
+      --gold-light: #e4c97e;
+      --gold-dark:  #9a7a2e;
+      --violet:     #7c3aed;
+      --white:      #f5f0ff;
+      --muted:      #a89dbf;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--obsidian);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 40px;
+      background: rgba(13,13,20,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .nav-brand { display: flex; flex-direction: column; gap: 2px; text-decoration: none; }
+    .nav-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; font-size: 1.1rem; letter-spacing: 0.05em;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-brand-sub {
+      font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .nav-cta {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--gold);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav-cta:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 140px 24px 80px;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 30%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(124,58,237,0.07) 0%, transparent 70%);
+    }
+    .hero-badge {
+      display: inline-block; margin-bottom: 24px;
+      padding: 6px 20px; border-radius: 999px;
+      border: 1px solid rgba(201,168,76,0.4);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      background: rgba(201,168,76,0.06);
+      position: relative; z-index: 1;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.05; margin-bottom: 12px;
+      position: relative; z-index: 1;
+    }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--muted);
+      max-width: 580px; margin: 0 auto 16px; position: relative; z-index: 1;
+    }
+    .hero-author {
+      font-size: 0.85rem; color: var(--gold); font-weight: 500;
+      letter-spacing: 0.04em; margin-bottom: 44px;
+      position: relative; z-index: 1;
+    }
+
+    .hero-stats {
+      display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 48px; position: relative; z-index: 1;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900; color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; z-index: 1; }
+    .btn-primary {
+      padding: 16px 40px; border-radius: 999px; font-weight: 600;
+      font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: var(--obsidian); border: none; cursor: pointer;
+      text-decoration: none; display: inline-block;
+      box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(201,168,76,0.45); }
+    .btn-secondary {
+      padding: 15px 36px; border-radius: 999px; font-weight: 600;
+      font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase;
+      border: 1px solid rgba(201,168,76,0.4); color: var(--gold);
+      background: transparent; cursor: pointer; text-decoration: none;
+      display: inline-block; transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold-light); transform: translateY(-3px); }
+
+    .scroll-hint {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: var(--muted); font-size: 0.7rem; letter-spacing: 0.1em;
+      text-transform: uppercase; z-index: 1;
+      animation: float 2.5s ease-in-out infinite;
+    }
+    .scroll-hint svg { opacity: 0.5; }
+    @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ── WHAT IS ARC ── */
+    .section { padding: 100px 24px; max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 16px;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; line-height: 1.1;
+      margin-bottom: 20px;
+    }
+    .section h2 em { font-style: normal; color: var(--gold); }
+    .section p { color: var(--muted); max-width: 640px; margin-bottom: 16px; }
+
+    /* ── WHAT YOU GET ── */
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; margin-top: 48px;
+    }
+    .benefit-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      border-top: 2px solid var(--gold);
+      border-radius: 12px; padding: 28px 24px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(201,168,76,0.4);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.08);
+    }
+    .benefit-icon { font-size: 1.8rem; margin-bottom: 12px; }
+    .benefit-card h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 8px; color: var(--white);
+    }
+    .benefit-card p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    /* ── NOTEBOOK LM ── */
+    .notebook-section {
+      background: rgba(124,58,237,0.06);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 16px; padding: 48px 40px;
+      display: flex; align-items: center; gap: 40px; flex-wrap: wrap;
+      margin: 60px 0;
+    }
+    .notebook-text { flex: 1; min-width: 260px; }
+    .notebook-text h3 {
+      font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .notebook-text h3 em { font-style: normal; color: #a78bfa; }
+    .notebook-text p { color: var(--muted); font-size: 0.92rem; margin-bottom: 20px; }
+    .btn-violet {
+      padding: 14px 32px; border-radius: 999px; font-weight: 600;
+      font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase;
+      background: linear-gradient(135deg, var(--violet), #9333ea);
+      color: #fff; border: none; cursor: pointer; text-decoration: none;
+      display: inline-block; transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+    }
+    .btn-violet:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(124,58,237,0.5); }
+    .notebook-visual {
+      flex: 0 0 auto;
+      width: 120px; height: 120px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(124,58,237,0.05));
+      border: 1px solid rgba(124,58,237,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+    }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.2; margin: 20px 0;
+    }
+
+    /* ── FORM SECTION ── */
+    .form-section {
+      background: linear-gradient(180deg, rgba(201,168,76,0.04) 0%, transparent 100%);
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 100px 24px;
+    }
+    .form-section .inner { max-width: 800px; margin: 0 auto; }
+    .form-section .section-label { text-align: center; }
+    .form-section h2 { text-align: center; margin-bottom: 12px; }
+    .form-section .sub { text-align: center; color: var(--muted); max-width: 520px; margin: 0 auto 48px; }
+
+    .form-container {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.18);
+      border-top: 2px solid var(--gold);
+      border-radius: 16px; overflow: hidden;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.4);
+    }
+    .form-container iframe {
+      width: 100%; border: none; display: block;
+      min-height: 900px; background: transparent;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { padding: 80px 24px; max-width: 1080px; margin: 0 auto; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px; margin-top: 40px; }
+    .testimonial {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.12);
+      border-radius: 12px; padding: 28px 24px;
+    }
+    .testimonial-text { font-size: 0.92rem; color: var(--muted); line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+    .testimonial-author { font-size: 0.8rem; font-weight: 600; color: var(--gold); letter-spacing: 0.04em; }
+    .testimonial-result { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.1);
+      padding: 40px 24px; text-align: center;
+    }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { color: var(--gold-light); }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .notebook-section { padding: 32px 24px; }
+      .notebook-visual { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="/">
+    <span class="nav-brand-name">MANIFEST X</span>
+    <span class="nav-brand-sub">Where Soul Meets Strategy</span>
+  </a>
+  <a class="nav-cta" href="#apply">Apply Now →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">Advanced Readers Club · Limited Access</div>
+  <h1>Be First to Read<br/><em>Generational Worth</em></h1>
+  <p class="hero-sub">The book that rewires how conscious entrepreneurs think about money, mastery, and the legacy they leave behind.</p>
+  <p class="hero-author">By Miro Heyink — Theta Healing Trainer · Business Strategist · Keynote Speaker</p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">102</div>
+      <div class="stat-label">Pages Complete</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Core Frameworks</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Free</div>
+      <div class="stat-label">For ARC Members</div>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a class="btn-primary" href="#apply">Apply for Free Access</a>
+    <a class="btn-secondary" href="#what-you-get">What's Inside</a>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 3v10M8 13l-4-4M8 13l4-4" stroke="#a89dbf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- WHAT IS ARC -->
+<section class="section">
+  <p class="section-label">About the Advanced Readers Club</p>
+  <h2>Read it before<br/><em>the world does.</em></h2>
+  <p>The Advanced Readers Club is an exclusive group of conscious entrepreneurs who get early access to <em style="color:var(--gold);font-style:normal">Generational Worth</em> — Miro's flagship book — before it goes to publishers.</p>
+  <p>In exchange for your early access, you share honest feedback that shapes the final manuscript. Your voice helps make it better. Your name may appear in the acknowledgments.</p>
+  <p>This is not a waitlist. This is a room.</p>
+
+  <div id="what-you-get" class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">📖</div>
+      <h3>Full Manuscript Access</h3>
+      <p>All 102 pages — complete frameworks, client stories, belief clearing tools, and the Generational Worth model.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🤖</div>
+      <h3>AI Book Companion</h3>
+      <p>Exclusive access to the NotebookLM AI trained on the book. Ask questions. Go deeper. Integrate the frameworks at your own pace.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🔮</div>
+      <h3>Live Author Q&A</h3>
+      <p>ARC members get a private Zoom session with Miro to discuss the content, ask questions, and share feedback directly.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⭐</div>
+      <h3>Founding Reader Status</h3>
+      <p>Your name in the acknowledgments. First access to the published edition. Priority access to Theta Thursday and Manifest X events.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌐</div>
+      <h3>Circle Community Access</h3>
+      <p>Join the Manifest X Mastermind private community — where ARC members gather, share, and grow together.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🎯</div>
+      <h3>One Breakthrough Insight</h3>
+      <p>We ask you to share one key takeaway after reading. Your feedback shapes the world this book reaches.</p>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1080px;margin:0 auto;padding:0 24px;"><div class="gold-divider"></div></div>
+
+<!-- NOTEBOOKLM -->
+<section class="section" style="padding-top:60px;padding-bottom:60px;">
+  <div class="notebook-section">
+    <div class="notebook-text">
+      <h3>Your AI Guide to<br/><em>Generational Worth</em></h3>
+      <p>We've built a custom NotebookLM AI trained on the complete manuscript. Ask it anything — from the Trifecta framework to how to clear generational money blocks. It's like having Miro in your pocket.</p>
+      <a class="btn-violet"
+         href="https://notebooklm.google.com/notebook/8e41c3db-1748-4059-aa3e-11d40c895c04"
+         target="_blank" rel="noopener">
+        Open the AI Companion →
+      </a>
+    </div>
+    <div class="notebook-visual">🧠</div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <p class="section-label">What Clients Say</p>
+  <h2 class="section-title" style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;line-height:1.1;margin-bottom:8px;">
+    Results that speak<br/>for <em style="color:var(--gold);font-style:normal;">themselves.</em>
+  </h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <p class="testimonial-text">"I closed a $33K deal within 30 days of working with Miro. The inner work and strategy combination is unlike anything else out there."</p>
+      <p class="testimonial-author">ARC Member · Manifest X Client</p>
+      <p class="testimonial-result">$33K closed in 30 days</p>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-text">"I launched a sold-out retreat within 60 days. Miro's frameworks gave me the pricing confidence and the enrollment system to actually fill it."</p>
+      <p class="testimonial-author">Retreat Facilitator · Manifest X Community</p>
+      <p class="testimonial-result">Sold-out retreat in 60 days</p>
+    </div>
+    <div class="testimonial">
+      <p class="testimonial-text">"I went from $6K/month to over $30K in under 90 days. The shift wasn't just strategy — it was identity. This book captures that transformation perfectly."</p>
+      <p class="testimonial-author">Conscious Entrepreneur · 10K Accelerator Graduate</p>
+      <p class="testimonial-result">$6K → $30K/month</p>
+    </div>
+  </div>
+</section>
+
+<!-- SUBTITLE VOTE -->
+<section id="subtitle-vote" style="padding:80px 24px;background:var(--obsidian);">
+  <div style="max-width:680px;margin:0 auto;">
+
+    <!-- Social-graphic card -->
+    <div id="vote-graphic" style="background:#000;border:1px solid #c9a84c33;border-radius:20px;padding:2.5rem 2rem 2rem;margin-bottom:2rem;position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c9a84c,#e4c97e,#c9a84c);"></div>
+      <p style="font-family:'Inter',sans-serif;font-size:0.58rem;letter-spacing:0.25em;text-transform:uppercase;color:#c9a84c;margin-bottom:1.25rem;">Help Shape the Book · Vote Now</p>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;line-height:1.05;color:#fff;margin-bottom:0.35rem;">
+        <span style="color:#c9a84c;">Generational</span> Worth
+      </h2>
+      <p style="font-family:'Inter',sans-serif;font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:#9a7a2e;margin-bottom:1.75rem;">Which subtitle hits hardest?</p>
+
+      <div style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div style="border:1px solid #c9a84c22;border-radius:10px;padding:0.9rem 1.1rem;font-family:'Inter',sans-serif;font-size:0.82rem;color:#d4c8a8;line-height:1.45;"><span style="color:#c9a84c;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:0.2rem;">Option 1</span>The Conscious Entrepreneur's Guide to Breaking Chains and Creating Wealth</div>
+        <div style="border:1px solid #c9a84c22;border-radius:10px;padding:0.9rem 1.1rem;font-family:'Inter',sans-serif;font-size:0.82rem;color:#d4c8a8;line-height:1.45;"><span style="color:#c9a84c;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:0.2rem;">Option 2</span>The Soul-Aligned Strategy: From Anxious and Alone to Abundant and Aligned</div>
+        <div style="border:1px solid #c9a84c22;border-radius:10px;padding:0.9rem 1.1rem;font-family:'Inter',sans-serif;font-size:0.82rem;color:#d4c8a8;line-height:1.45;"><span style="color:#c9a84c;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:0.2rem;">Option 3</span>The Soul &amp; Strategy: How Top Conscious Entrepreneurs Break Cycles and Build Legacies</div>
+        <div style="border:1px solid #c9a84c22;border-radius:10px;padding:0.9rem 1.1rem;font-family:'Inter',sans-serif;font-size:0.82rem;color:#d4c8a8;line-height:1.45;"><span style="color:#c9a84c;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:0.2rem;">Option 4</span>How Conscious Entrepreneurs Heal the Past, Own the Present, and Build Lasting Legacies</div>
+        <div style="border:1px solid #c9a84c22;border-radius:10px;padding:0.9rem 1.1rem;font-family:'Inter',sans-serif;font-size:0.82rem;color:#d4c8a8;line-height:1.45;"><span style="color:#c9a84c;font-family:'Inter',sans-serif;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;display:block;margin-bottom:0.2rem;">Option 5</span>A Soul-Aligned Blueprint: From Vision to Wealth for the Conscious Entrepreneur</div>
+      </div>
+      <p style="font-family:'Inter',sans-serif;font-size:0.65rem;color:#9a7a2e;margin-top:1.25rem;letter-spacing:0.05em;">manifestxmastermind.com/arc · Generational Worth by Miro Heyink</p>
+    </div>
+
+    <!-- Simple vote form -->
+    <div id="voteFormWrap">
+      <p style="font-family:'Inter',sans-serif;font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;color:#9a7a2e;margin-bottom:1.25rem;text-align:center;">Cast your vote below · Your input shapes the final title</p>
+
+      <div style="display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.25rem;" id="voteOptions">
+        <label class="gw-opt" data-v="1"><input type="radio" name="gwvote" value="1"> <span>Option 1 — Breaking Chains and Creating Wealth</span></label>
+        <label class="gw-opt" data-v="2"><input type="radio" name="gwvote" value="2"> <span>Option 2 — From Anxious and Alone to Abundant and Aligned</span></label>
+        <label class="gw-opt" data-v="3"><input type="radio" name="gwvote" value="3"> <span>Option 3 — Soul &amp; Strategy · Break Cycles and Build Legacies</span></label>
+        <label class="gw-opt" data-v="4"><input type="radio" name="gwvote" value="4"> <span>Option 4 — Heal the Past, Own the Present, Build Legacies</span></label>
+        <label class="gw-opt" data-v="5"><input type="radio" name="gwvote" value="5"> <span>Option 5 — From Vision to Wealth · Soul-Aligned Blueprint</span></label>
+        <label class="gw-opt" data-v="other"><input type="radio" name="gwvote" value="other"> <span>Other — I have a better idea</span></label>
+      </div>
+
+      <textarea id="gwOther" placeholder="Your subtitle idea, thoughts, or feedback..." style="width:100%;padding:0.85rem 1rem;background:#0d0d14;border:1px solid #c9a84c33;border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.85rem;line-height:1.6;resize:vertical;min-height:80px;outline:none;display:none;margin-bottom:0.75rem;"></textarea>
+
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:0.75rem;">
+        <input type="text" id="gwName" placeholder="First Name *" required style="flex:1;min-width:140px;padding:0.75rem 1rem;background:#0d0d14;border:1px solid #c9a84c33;border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;" />
+        <input type="email" id="gwEmail" placeholder="Email *" required style="flex:1;min-width:160px;padding:0.75rem 1rem;background:#0d0d14;border:1px solid #c9a84c33;border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;" />
+      </div>
+      <div style="margin-bottom:0.75rem;">
+        <input type="tel" id="gwPhone" placeholder="Phone (optional — for text updates &amp; exclusive event access)" style="width:100%;padding:0.75rem 1rem;background:#0d0d14;border:1px solid #c9a84c33;border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.85rem;outline:none;" />
+        <p style="font-size:0.65rem;color:#9a7a2e;margin-top:0.4rem;padding-left:0.25rem;">📱 Drop your number to get book launch updates &amp; early access to exclusive events via text.</p>
+      </div>
+
+      <button id="gwSubmit" onclick="submitGWVote()" style="width:100%;padding:0.9rem;background:linear-gradient(135deg,#c9a84c,#e4c97e,#9a7a2e);color:#060605;font-family:'Inter',sans-serif;font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;border:none;border-radius:10px;cursor:pointer;">★ Submit My Vote</button>
+      <p style="font-size:0.68rem;color:#9a7a2e;text-align:center;margin-top:0.6rem;">Takes 10 seconds · Your vote directly influences the final title.</p>
+    </div>
+
+    <div id="gwSuccess" style="display:none;text-align:center;padding:2rem 0;">
+      <p style="font-size:1.5rem;margin-bottom:0.5rem;">★</p>
+      <p style="font-family:'Playfair Display',serif;font-size:1.2rem;color:#c9a84c;margin-bottom:0.4rem;">Vote received.</p>
+      <p style="font-size:0.85rem;color:#9a7a2e;">Thank you — you're part of shaping this book.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gw-opt {
+    display:flex;align-items:flex-start;gap:0.75rem;
+    padding:0.85rem 1rem;
+    background:rgba(255,255,255,0.02);
+    border:1px solid #c9a84c1a;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;font-size:0.82rem;color:#a89dbf;
+    line-height:1.4;
+    transition:border-color 0.2s,background 0.2s;
+  }
+  .gw-opt:hover { border-color:#c9a84c44;background:rgba(201,168,76,0.04); }
+  .gw-opt input[type="radio"] { accent-color:#c9a84c;flex-shrink:0;margin-top:0.15rem; }
+  .gw-opt:has(input:checked) { border-color:#c9a84c;background:rgba(201,168,76,0.07);color:#f5f0ff; }
+</style>
+
+<script>
+  document.querySelectorAll('.gw-opt input[type="radio"]').forEach(r => {
+    r.addEventListener('change', () => {
+      document.getElementById('gwOther').style.display = r.value === 'other' ? 'block' : 'none';
+    });
+  });
+
+  async function submitGWVote() {
+    const selected = document.querySelector('input[name="gwvote"]:checked');
+    if (!selected) { alert('Please select an option to vote.'); return; }
+    const name = document.getElementById('gwName').value.trim();
+    const email = document.getElementById('gwEmail').value.trim();
+    if (!name) { alert('Please enter your first name.'); document.getElementById('gwName').focus(); return; }
+    if (!email) { alert('Please enter your email so we can send you the final title reveal.'); document.getElementById('gwEmail').focus(); return; }
+    const btn = document.getElementById('gwSubmit');
+    btn.disabled = true; btn.textContent = 'Submitting...';
+
+    const optionLabels = {
+      '1': "The Conscious Entrepreneur's Guide to Breaking Chains and Creating Wealth",
+      '2': "The Soul-Aligned Strategy: From Anxious and Alone to Abundant and Aligned",
+      '3': "The Soul & Strategy: How Top Conscious Entrepreneurs Break Cycles and Build Legacies",
+      '4': "How Conscious Entrepreneurs Heal the Past, Own the Present, and Build Lasting Legacies",
+      '5': "A Soul-Aligned Blueprint: From Vision to Wealth for the Conscious Entrepreneur",
+      'other': 'Other / Custom Suggestion',
+    };
+    const otherText = document.getElementById('gwOther').value.trim();
+
+    try {
+      const res = await fetch('/.netlify/functions/onboarding-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source:    'generational-worth-subtitle-vote',
+          firstName: name,
+          email:     email,
+          phone:     document.getElementById('gwPhone').value.trim(),
+          tags:      ['book-vote', 'generational-worth', 'arc-member'],
+          level:     'connect',
+          goals:     `Subtitle vote: Option ${selected.value} — ${optionLabels[selected.value]}${otherText ? ' | Custom: ' + otherText : ''}`,
+          bio:       `Voted on GW subtitle from ARC page. Option ${selected.value}.${otherText ? ' Suggestion: ' + otherText : ''}`,
+        }),
+      });
+      if (!res.ok) throw new Error('Server error ' + res.status);
+    } catch(err) {
+      console.error('Vote submit error:', err);
+      btn.disabled = false; btn.textContent = '★ Submit My Vote';
+      alert('Something went wrong — please try again.');
+      return;
+    }
+
+    document.getElementById('voteFormWrap').style.display = 'none';
+    document.getElementById('gwSuccess').style.display = 'block';
+  }
+</script>
+
+<!-- FORM -->
+<section class="form-section" id="apply">
+  <div class="inner">
+    <p class="section-label">Apply for Access</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;line-height:1.1;">
+      Ready to join the<br/><em style="color:var(--gold);font-style:normal;">Advanced Readers Club?</em>
+    </h2>
+    <p class="sub">Access is free. Spots are limited. Fill out the short form below — we'll send your manuscript link and AI companion access within 24 hours.</p>
+
+    <div class="form-container">
+      <form id="arcForm" onsubmit="submitARC(event)" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <input id="arcFirst" type="text" placeholder="First Name *" required
+            style="flex:1;min-width:140px;padding:0.85rem 1rem;background:#0d0d14;border:1px solid rgba(201,168,76,0.2);border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;" />
+          <input id="arcLast" type="text" placeholder="Last Name"
+            style="flex:1;min-width:140px;padding:0.85rem 1rem;background:#0d0d14;border:1px solid rgba(201,168,76,0.2);border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;" />
+        </div>
+        <input id="arcEmail" type="email" placeholder="Email Address *" required
+          style="width:100%;padding:0.85rem 1rem;background:#0d0d14;border:1px solid rgba(201,168,76,0.2);border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;" />
+        <input id="arcPhone" type="tel" placeholder="Phone (optional — for book launch updates)"
+          style="width:100%;padding:0.85rem 1rem;background:#0d0d14;border:1px solid rgba(201,168,76,0.2);border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;" />
+        <textarea id="arcBio" placeholder="What are you working on right now? (optional)"
+          style="width:100%;padding:0.85rem 1rem;background:#0d0d14;border:1px solid rgba(201,168,76,0.2);border-radius:10px;color:#f5f0ff;font-family:'Inter',sans-serif;font-size:0.88rem;outline:none;resize:vertical;min-height:80px;line-height:1.6;"></textarea>
+        <button type="submit" id="arcSubmitBtn"
+          style="width:100%;padding:1rem;background:linear-gradient(135deg,#e4c97e,#c9a84c,#9a7a2e);color:#060605;font-family:'Inter',sans-serif;font-size:0.88rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;border:none;border-radius:10px;cursor:pointer;">
+          ★ Apply for Free Access
+        </button>
+      </form>
+      <div id="arcSuccess" style="display:none;text-align:center;padding:2rem 0;">
+        <p style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--gold);margin-bottom:0.5rem;">You're in. ✨</p>
+        <p style="color:var(--muted);font-size:0.9rem;line-height:1.7;">Check your inbox — your manuscript link and AI companion access will arrive within 24 hours.<br/>Welcome to the Advanced Readers Club.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+async function submitARC(e) {
+  e.preventDefault();
+  const btn = document.getElementById('arcSubmitBtn');
+  btn.disabled = true; btn.textContent = 'Submitting...';
+  try {
+    const res = await fetch('/.netlify/functions/onboarding-submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        source:    'arc-application',
+        firstName: document.getElementById('arcFirst').value.trim(),
+        lastName:  document.getElementById('arcLast').value.trim(),
+        email:     document.getElementById('arcEmail').value.trim(),
+        phone:     document.getElementById('arcPhone').value.trim(),
+        bio:       document.getElementById('arcBio').value.trim(),
+        level:     'connect',
+        tags:      ['arc-member', 'generational-worth', 'book-waitlist'],
+        goals:     'Applied for Advanced Readers Club — Generational Worth',
+      }),
+    });
+    if (!res.ok) throw new Error('Server error ' + res.status);
+  } catch(err) {
+    console.error(err);
+    btn.disabled = false; btn.textContent = '★ Apply for Free Access';
+    alert('Something went wrong — please try again.');
+    return;
+  }
+  document.getElementById('arcForm').style.display = 'none';
+  document.getElementById('arcSuccess').style.display = 'block';
+}
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Playfair Display',serif;font-size:1rem;color:var(--gold);margin-bottom:8px;">Manifest X Mastermind</p>
+  <p style="margin-bottom:6px;"><em style="font-style:normal;color:var(--muted);">Where Soul Meets Strategy</em></p>
+  <p><a href="/">Home</a> &nbsp;·&nbsp; <a href="/onboarding.html">Client Onboarding</a> &nbsp;·&nbsp; <a href="mailto:miro@manifestxmastermind.com">miro@manifestxmastermind.com</a></p>
+  <p style="margin-top:16px;font-size:0.72rem;">© 2026 Manifest X Mastermind. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

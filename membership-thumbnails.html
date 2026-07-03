@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>MXM Membership Thumbnails — Screenshot Each Card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #080810;
+      font-family: 'Inter', sans-serif;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: center;
+    }
+
+    h1 {
+      color: #c9a84c;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .instructions {
+      color: #a89dbf;
+      font-size: 0.82rem;
+      text-align: center;
+      max-width: 680px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    /* ── THUMBNAIL CARD ── 1280x720 → displayed at 640x360 (2x scale) */
+    .thumb {
+      width: 640px;
+      height: 360px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* ─ LABEL ABOVE EACH CARD ─ */
+    .card-wrap { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .card-label {
+      color: #a89dbf;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* ── BASE DARK BACKGROUND ── */
+    .thumb-bg {
+      position: absolute; inset: 0;
+      background: #0d0d14;
+    }
+
+    /* ── RADIAL GLOW LAYER ── */
+    .glow-gold {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 20% 50%, rgba(201,168,76,0.18) 0%, transparent 65%);
+    }
+    .glow-violet {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 90% 80%, rgba(124,58,237,0.18) 0%, transparent 65%);
+    }
+    .glow-pink {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 50% at 80% 20%, rgba(208,0,111,0.12) 0%, transparent 60%);
+    }
+
+    /* ── NOISE / GRAIN TEXTURE ── */
+    .thumb::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* ── GOLD LINE ACCENT ── */
+    .gold-accent {
+      position: absolute;
+      left: 52px;
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, #c9a84c, #e4c97e);
+    }
+
+    /* ── VERTICAL LEFT BAR ── */
+    .left-bar {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, #c9a84c 0%, #9a7a2e 60%, transparent 100%);
+    }
+
+    /* ── CONTENT LAYER ── */
+    .thumb-content {
+      position: absolute; inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 52px;
+    }
+
+    .thumb-eyebrow {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 14px;
+    }
+
+    .thumb-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      line-height: 1.08;
+      color: #f5f0ff;
+      margin-bottom: 20px;
+    }
+    .thumb-title .gradient-word {
+      background: linear-gradient(135deg, #c9a84c 0%, #e4c97e 50%, #c9a84c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .thumb-sub {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #a89dbf;
+      line-height: 1.6;
+      max-width: 380px;
+    }
+
+    .thumb-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.08);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+
+    /* ── PART NUMBER (big) ── */
+    .part-number {
+      position: absolute;
+      right: 44px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 7rem;
+      color: rgba(201,168,76,0.06);
+      line-height: 1;
+      letter-spacing: -0.05em;
+      user-select: none;
+    }
+
+    /* ── LOGO WATERMARK ── */
+    .thumb-logo {
+      position: absolute;
+      bottom: 28px;
+      left: 52px;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.35);
+    }
+
+    /* ── SPECIAL: WELCOME CARD (full-width hero feel) ── */
+    .thumb.welcome .glow-gold {
+      background: radial-gradient(ellipse 90% 80% at 50% 50%, rgba(201,168,76,0.14) 0%, transparent 70%);
+    }
+    .thumb.welcome .thumb-content { align-items: center; text-align: center; padding: 40px 60px; }
+    .thumb.welcome .thumb-eyebrow { margin-bottom: 10px; }
+    .thumb.welcome .thumb-title { font-size: 2.4rem; }
+    .thumb.welcome .thumb-sub { max-width: 420px; text-align: center; }
+    .thumb.welcome .gold-accent { left: 50%; transform: translateX(-50%); }
+
+    /* ── SPECIAL: WORKBOOK CARD ── */
+    .thumb.workbook .glow-gold {
+      background: radial-gradient(ellipse 70% 70% at 30% 40%, rgba(124,58,237,0.2) 0%, transparent 70%);
+    }
+
+    /* ── HORIZONTAL RULE ── */
+    .thumb-rule {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, #c9a84c, transparent);
+      margin: 14px 0;
+    }
+
+    /* ── CIRCLE ICON ── */
+    .thumb-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+    }
+
+    /* ── ARC CARD special ── */
+    .thumb.arc .glow-gold {
+      background: radial-gradient(ellipse 60% 60% at 15% 50%, rgba(201,168,76,0.15) 0%, transparent 65%);
+    }
+  </style>
+</head>
+<body>
+
+<h1>Manifest X Mastermind — Course Thumbnails</h1>
+<p class="instructions">
+  Screenshot each card below at 640×360px (right-click → Inspect → set device to 640×360, or use Snipping Tool).<br>
+  Upload each as the thumbnail image in GHL → Memberships → Courses → [course name] → Settings → Thumbnail.<br>
+  All thumbnails render at 2× resolution (1280×720) when used in GHL.
+</p>
+
+<!-- ══ 1. WELCOME / START HERE ══ -->
+<div class="card-wrap">
+  <div class="card-label">1 — Welcome / Start Here thumbnail</div>
+  <div class="thumb welcome">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="left-bar"></div>
+    <div class="thumb-content">
+      <div class="thumb-eyebrow">Manifest X Mastermind</div>
+      <div class="thumb-icon" style="margin:0 auto 16px">🔑</div>
+      <div class="thumb-title" style="font-size:2.2rem">
+        Welcome to Your<br><span class="gradient-word">Empire.</span>
+      </div>
+      <div class="gold-accent" style="position:relative;left:0;top:0;margin:0 auto 20px;width:48px"></div>
+      <div class="thumb-sub">Start here. This is where everything changes.</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<!-- ══ 2. MASTERCLASS PART 1 ══ -->
+<div class="card-wrap">
+  <div class="card-label">2 — Masterclass Part 1 thumbnail</div>
+  <div class="thumb">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="left-bar"></div>
+    <div class="part-number">01</div>
+    <div class="thumb-content">
+      <div class="thumb-badge">🎓 Masterclass Series</div>
+      <div class="thumb-eyebrow">Part 1 of 5</div>
+      <div class="thumb-title" style="font-size:2.1rem">
+        The Inner<br><span class="gradient-word">Breakthrough</span>
+      </div>
+      <div class="thumb-rule"></div>
+      <div class="thumb-sub">Reprogram the beliefs blocking your next income level</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<!-- ══ 3. MASTERCLASS PART 2 ══ -->
+<div class="card-wrap">
+  <div class="card-label">3 — Masterclass Part 2 thumbnail</div>
+  <div class="thumb">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="glow-pink"></div>
+    <div class="left-bar"></div>
+    <div class="part-number">02</div>
+    <div class="thumb-content">
+      <div class="thumb-badge">🎓 Masterclass Series</div>
+      <div class="thumb-eyebrow">Part 2 of 5</div>
+      <div class="thumb-title" style="font-size:2.1rem">
+        Generational<br><span class="gradient-word">Worth Blueprint</span>
+      </div>
+      <div class="thumb-rule"></div>
+      <div class="thumb-sub">The framework that builds wealth across generations</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<!-- ══ 4. MASTERCLASS PART 3 ══ -->
+<div class="card-wrap">
+  <div class="card-label">4 — Masterclass Part 3 thumbnail</div>
+  <div class="thumb">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="left-bar"></div>
+    <div class="part-number">03</div>
+    <div class="thumb-content">
+      <div class="thumb-badge">🎓 Masterclass Series</div>
+      <div class="thumb-eyebrow">Part 3 of 5</div>
+      <div class="thumb-title" style="font-size:2.1rem">
+        10× High-Ticket<br><span class="gradient-word">Sales Mastery</span>
+      </div>
+      <div class="thumb-rule"></div>
+      <div class="thumb-sub">Close premium offers from a place of aligned confidence</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<!-- ══ 5. MASTERCLASS PART 4 ══ -->
+<div class="card-wrap">
+  <div class="card-label">5 — Masterclass Part 4 thumbnail</div>
+  <div class="thumb">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="glow-pink"></div>
+    <div class="left-bar"></div>
+    <div class="part-number">04</div>
+    <div class="thumb-content">
+      <div class="thumb-badge">🎓 Masterclass Series</div>
+      <div class="thumb-eyebrow">Part 4 of 5</div>
+      <div class="thumb-title" style="font-size:2.1rem">
+        Scale Your<br><span class="gradient-word">Conscious Impact</span>
+      </div>
+      <div class="thumb-rule"></div>
+      <div class="thumb-sub">Build systems that grow while you sleep</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<!-- ══ 6. MASTERCLASS PART 5 ══ -->
+<div class="card-wrap">
+  <div class="card-label">6 — Masterclass Part 5 thumbnail</div>
+  <div class="thumb">
+    <div class="thumb-bg" style="background:linear-gradient(135deg,#0d0d14 0%,#12101a 100%)"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="left-bar" style="background:linear-gradient(180deg,#e4c97e,#c9a84c 50%,#9a7a2e 100%)"></div>
+    <div class="part-number" style="color:rgba(201,168,76,0.1)">05</div>
+    <div class="thumb-content">
+      <div class="thumb-badge" style="border-color:rgba(228,201,126,0.5);color:#e4c97e">🏆 Masterclass Series · Finale</div>
+      <div class="thumb-eyebrow" style="color:#e4c97e">Part 5 of 5</div>
+      <div class="thumb-title" style="font-size:2.1rem">
+        Empire<br><span class="gradient-word">Architecture</span>
+      </div>
+      <div class="thumb-rule" style="background:linear-gradient(90deg,#e4c97e,transparent)"></div>
+      <div class="thumb-sub">Design the legacy business that outlasts you</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<!-- ══ 7. GWW WORKBOOK ══ -->
+<div class="card-wrap">
+  <div class="card-label">7 — Generational Worth Workbook thumbnail</div>
+  <div class="thumb workbook">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="left-bar" style="background:linear-gradient(180deg,#7c3aed,#c9a84c 100%)"></div>
+    <div class="thumb-content">
+      <div class="thumb-badge" style="border-color:rgba(124,58,237,0.5);color:#a78bfa;background:rgba(124,58,237,0.1)">📖 Interactive Workbook</div>
+      <div class="thumb-eyebrow">Your Transformation Tool</div>
+      <div class="thumb-title" style="font-size:2.1rem">
+        Generational<br><span class="gradient-word">Worth</span><span style="color:#f5f0ff"> Workbook</span>
+      </div>
+      <div class="thumb-rule"></div>
+      <div class="thumb-sub">Fill this in. Do the work. Change your lineage forever.</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<!-- ══ 8. ARC — ADVANCED READERS CLUB ══ -->
+<div class="card-wrap">
+  <div class="card-label">8 — ARC (Advanced Readers Club) thumbnail</div>
+  <div class="thumb arc">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold"></div>
+    <div class="glow-violet"></div>
+    <div class="left-bar"></div>
+    <div class="part-number" style="font-size:6rem;color:rgba(201,168,76,0.05);right:30px">ARC</div>
+    <div class="thumb-content">
+      <div class="thumb-badge">📚 Members Only</div>
+      <div class="thumb-eyebrow">Advanced Readers Club</div>
+      <div class="thumb-title" style="font-size:2.0rem">
+        Read Like<br>a <span class="gradient-word">Sovereign.</span>
+      </div>
+      <div class="thumb-rule"></div>
+      <div class="thumb-sub">Curated books. Deep dives. Monthly mastery rituals.</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com · ARC</div>
+  </div>
+</div>
+
+<!-- ══ 9. BONUS / COMMUNITY WINS ══ -->
+<div class="card-wrap">
+  <div class="card-label">9 — Community Wins / Testimonials thumbnail</div>
+  <div class="thumb">
+    <div class="thumb-bg"></div>
+    <div class="glow-gold" style="background:radial-gradient(ellipse 70% 60% at 60% 40%,rgba(201,168,76,0.15) 0%,transparent 65%)"></div>
+    <div class="glow-pink" style="background:radial-gradient(ellipse 50% 50% at 20% 70%,rgba(208,0,111,0.12) 0%,transparent 60%)"></div>
+    <div class="left-bar" style="background:linear-gradient(180deg,#d0006f,#c9a84c 100%)"></div>
+    <div class="thumb-content">
+      <div class="thumb-badge" style="border-color:rgba(208,0,111,0.4);color:#f472b6;background:rgba(208,0,111,0.08)">🔥 Community</div>
+      <div class="thumb-eyebrow">Real Results. Real People.</div>
+      <div class="thumb-title" style="font-size:2.2rem">
+        The <span class="gradient-word">Wins</span><br>Keep Coming.
+      </div>
+      <div class="thumb-rule"></div>
+      <div class="thumb-sub">Celebrations, breakthroughs, and proof of mission.</div>
+    </div>
+    <div class="thumb-logo">manifestxmastermind.com</div>
+  </div>
+</div>
+
+<div class="instructions" style="margin-top:20px;padding:20px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);border-radius:12px;max-width:680px">
+  <strong style="color:#c9a84c;display:block;margin-bottom:8px">📋 Screenshot Instructions</strong>
+  Open Chrome DevTools (F12) → Toggle Device Toolbar → set custom size <strong style="color:#f5f0ff">640 × 360</strong> →
+  position each card to fill the viewport → Ctrl+Shift+P → "Capture screenshot".<br><br>
+  Or use the Windows Snipping Tool set to 640×360px per card.<br><br>
+  <strong style="color:#c9a84c">Upload order in GHL:</strong><br>
+  Memberships → Courses → [course name] → Sub-Products or Lessons → click the lesson → Upload Thumbnail
+</div>
+
+</body>
+</html>

@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Onboarding — Manifest X Mastermind</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg: #0d0d14; --bg2: #11111f; --bg3: #16162a;
+      --gold: #c9a84c; --gold-light: #e4c97e; --gold-dark: #9a7a2e;
+      --violet: #7c3aed; --violet2: #5b21b6;
+      --white: #f5f0ff; --muted: #a89dbf;
+      --glass: rgba(255,255,255,0.04);
+      --glass-border: rgba(201,168,76,0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; min-height: 100vh; overflow-x: hidden; }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 2.5rem; border-bottom: 1px solid var(--glass-border); backdrop-filter: blur(20px); position: sticky; top: 0; z-index: 100; background: rgba(13,13,20,0.85); }
+    .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; }
+    .nav-tagline { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .hero { text-align: center; padding: 4rem 1.5rem 2.5rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 800px; background: radial-gradient(ellipse, rgba(124,58,237,0.15) 0%, transparent 70%); pointer-events: none; }
+    .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1rem; }
+    .hero h1 span { background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 540px; margin: 0 auto; line-height: 1.7; }
+
+    .progress-wrap { max-width: 680px; margin: 2.5rem auto; padding: 0 1.5rem; }
+    .progress-steps { display: flex; align-items: center; margin-bottom: 0.6rem; }
+    .progress-step { display: flex; align-items: center; flex: 1; }
+    .step-dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--glass-border); background: var(--bg2); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 600; color: var(--muted); flex-shrink: 0; transition: all 0.3s; z-index: 1; }
+    .step-dot.active { border-color: var(--gold); background: var(--gold); color: var(--bg); }
+    .step-dot.done { border-color: var(--gold); background: var(--gold); color: var(--bg); }
+    .step-line { flex: 1; height: 2px; background: var(--glass-border); transition: background 0.3s; }
+    .step-line.done { background: var(--gold); }
+    .progress-labels { display: grid; text-align: center; }
+    .progress-label { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+    .progress-label.active { color: var(--gold); }
+
+    .form-outer { max-width: 780px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+    .form-step { display: none; animation: fadeUp 0.35s ease; }
+    .form-step.active { display: block; }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+
+    /* LEVEL CARDS */
+    .level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1.75rem; }
+    @media(min-width:700px){ .level-grid { grid-template-columns: repeat(4, 1fr); } }
+    .level-card { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 14px; padding: 1.5rem 1.25rem; cursor: pointer; transition: all 0.3s; text-align: center; position: relative; overflow: hidden; }
+    .level-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background: linear-gradient(90deg, var(--gold-dark), var(--gold-light)); opacity:0; transition:opacity 0.3s; }
+    .level-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-3px); }
+    .level-card.selected { border-color: var(--gold); background: rgba(201,168,76,0.08); }
+    .level-card.selected::before { opacity:1; }
+    .level-card.retreat-card { border-color: rgba(124,58,237,0.35); }
+    .level-card.retreat-card.selected { border-color: var(--violet); background: rgba(124,58,237,0.1); }
+    .level-card.retreat-card::before { background: linear-gradient(90deg, var(--violet2), var(--violet)); }
+    .level-tag { font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+    .retreat-card .level-tag { color: var(--violet); }
+    .level-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .level-sub { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+    .level-features { list-style:none; margin-top:0.75rem; text-align:left; }
+    .level-features li { font-size: 0.72rem; color: var(--muted); padding: 0.25rem 0; padding-left: 1rem; position: relative; line-height: 1.4; }
+    .level-features li::before { content:'◆'; position:absolute; left:0; color:var(--gold); font-size:0.45rem; top:0.4rem; }
+    .retreat-card .level-features li::before { color: var(--violet); }
+    .level-features li strong { color: var(--white); }
+    .level-check { width:22px; height:22px; border-radius:50%; background:var(--gold); color:var(--bg); display:none; align-items:center; justify-content:center; font-size:0.65rem; position:absolute; top:0.75rem; right:0.75rem; }
+    .level-card.selected .level-check { display:flex; }
+
+    /* RETREAT BADGE */
+    .retreat-badge { display:inline-block; background: rgba(124,58,237,0.2); border:1px solid rgba(124,58,237,0.4); color:var(--violet); font-size:0.6rem; letter-spacing:0.1em; text-transform:uppercase; padding:0.25rem 0.6rem; border-radius:999px; margin-bottom:0.5rem; }
+
+    /* SECTION HEADERS */
+    .section-header { margin: 2rem 0 1.25rem; }
+    .section-eyebrow { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.35rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+    .section-sub { color: var(--muted); font-size: 0.875rem; margin-top: 0.35rem; line-height: 1.65; }
+    .section-divider { height:1px; background: linear-gradient(90deg, var(--gold), transparent); margin: 1.75rem 0 1.25rem; opacity:0.3; }
+
+    /* POLICY BOX */
+    .policy-box { background: rgba(201,168,76,0.05); border: 1px solid rgba(201,168,76,0.2); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 1.25rem 0; }
+    .policy-box p { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+    .policy-box strong { color: var(--gold); }
+
+    /* FIELDS */
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+    .field-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+    .field-grid.full { grid-template-columns: 1fr; }
+    @media(max-width:580px){ .field-grid, .field-grid.three { grid-template-columns:1fr; } .level-grid { grid-template-columns:1fr; } }
+    .field { margin-bottom: 0.9rem; }
+    label { display:block; font-size:0.78rem; font-weight:500; color:var(--muted); margin-bottom:0.35rem; letter-spacing:0.02em; }
+    label span.req { color:var(--gold); margin-left:2px; }
+    input[type=text], input[type=email], input[type=tel], input[type=url], input[type=date], input[type=number], select, textarea {
+      width:100%; background:var(--glass); border:1px solid var(--glass-border); border-radius:10px; padding:0.8rem 1rem; color:var(--white); font-family:'Inter',sans-serif; font-size:0.875rem; outline:none; transition:border-color 0.2s;
+    }
+    input::placeholder, textarea::placeholder { color:rgba(168,157,191,0.5); }
+    input:focus, select:focus, textarea:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(201,168,76,0.1); }
+    select option { background:#1a1a2e; color:var(--white); }
+    textarea { resize:vertical; min-height:90px; }
+
+    /* radio group */
+    .radio-group { display:flex; gap:0.75rem; flex-wrap:wrap; margin-top:0.35rem; }
+    .radio-opt { display:flex; align-items:center; gap:0.5rem; cursor:pointer; }
+    .radio-opt input[type=radio] { accent-color:var(--gold); width:16px; height:16px; }
+    .radio-opt span { font-size:0.82rem; color:var(--muted); }
+
+    /* color row */
+    .color-row { display:flex; gap:0.6rem; align-items:center; }
+    .color-row input[type=text] { flex:1; }
+    .color-swatch { width:38px; height:38px; border-radius:8px; border:1px solid var(--glass-border); overflow:hidden; flex-shrink:0; }
+    .color-swatch input[type=color] { width:100%; height:100%; border:none; cursor:pointer; padding:0; background:none; }
+
+    /* offer rows */
+    .offer-row { background:var(--glass); border:1px solid var(--glass-border); border-radius:12px; padding:1.1rem; margin-bottom:0.65rem; position:relative; }
+    .offer-row-grid { display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:0.65rem; }
+    .remove-btn { position:absolute; top:0.65rem; right:0.65rem; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); color:#f87171; border-radius:6px; width:22px; height:22px; cursor:pointer; font-size:0.65rem; display:flex; align-items:center; justify-content:center; }
+    .add-btn { background:transparent; border:1px dashed var(--gold); color:var(--gold); border-radius:10px; padding:0.6rem 1.25rem; font-size:0.78rem; cursor:pointer; font-family:'Inter',sans-serif; letter-spacing:0.05em; transition:all 0.2s; width:100%; margin-top:0.4rem; }
+    .add-btn:hover { background:rgba(201,168,76,0.08); }
+
+    /* upload zone */
+    .upload-zone { border:1px dashed rgba(201,168,76,0.4); border-radius:12px; padding:1.75rem; text-align:center; cursor:pointer; transition:all 0.2s; background:rgba(201,168,76,0.03); position:relative; }
+    .upload-zone:hover { border-color:var(--gold); background:rgba(201,168,76,0.07); }
+    .upload-zone.uploading { border-color:rgba(201,168,76,0.6); background:rgba(201,168,76,0.05); }
+    .upload-zone.upload-done { border-color:#4ade80; background:rgba(74,222,128,0.05); border-style:solid; }
+    .upload-zone.upload-error { border-color:rgba(239,68,68,0.6); background:rgba(239,68,68,0.05); }
+    .upload-zone input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+    .upload-icon { font-size:1.75rem; margin-bottom:0.4rem; }
+    .upload-label { font-size:0.82rem; color:var(--muted); }
+    .upload-label strong { color:var(--gold); }
+    .upload-files-list { margin-top:0.65rem; text-align:left; }
+    .upload-file-item { font-size:0.72rem; color:var(--muted); padding:0.25rem 0; border-bottom:1px solid rgba(255,255,255,0.05); display:flex; align-items:center; gap:6px; }
+    .upload-file-item.uploading { color:var(--gold); }
+    .upload-file-item.done { color:#4ade80; }
+    .upload-file-item.error { color:#f87171; }
+    .upload-progress { width:100%; height:3px; background:rgba(255,255,255,0.08); border-radius:2px; margin-top:4px; overflow:hidden; }
+    .upload-progress-bar { height:100%; background:var(--gold); border-radius:2px; transition:width 0.3s ease; width:0%; }
+
+    /* chips */
+    .chip-group { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.4rem; }
+    .chip { padding:0.35rem 0.8rem; border-radius:999px; border:1px solid var(--glass-border); background:var(--glass); font-size:0.75rem; color:var(--muted); cursor:pointer; transition:all 0.2s; user-select:none; }
+    .chip.selected { border-color:var(--gold); background:rgba(201,168,76,0.12); color:var(--gold); }
+
+    /* location grid */
+    .location-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:0.65rem; margin-top:0.4rem; }
+    .loc-card { border:1px solid var(--glass-border); border-radius:10px; padding:0.75rem; text-align:center; cursor:pointer; transition:all 0.2s; background:var(--glass); }
+    .loc-card:hover { border-color:rgba(201,168,76,0.5); }
+    .loc-card.selected { border-color:var(--gold); background:rgba(201,168,76,0.08); }
+    .loc-icon { font-size:1.3rem; margin-bottom:0.25rem; }
+    .loc-name { font-size:0.72rem; font-weight:600; color:var(--white); }
+    .loc-sub { font-size:0.6rem; color:var(--muted); margin-top:0.15rem; }
+
+    /* checkbox */
+    .check-row { display:flex; gap:0.75rem; align-items:flex-start; margin:0.75rem 0; cursor:pointer; }
+    .check-row input[type=checkbox] { accent-color:var(--gold); width:16px; height:16px; flex-shrink:0; margin-top:2px; cursor:pointer; }
+    .check-row span { font-size:0.82rem; color:var(--muted); line-height:1.55; }
+    .check-row span strong { color:var(--white); }
+
+    /* nav buttons */
+    .btn-row { display:flex; gap:1rem; justify-content:flex-end; margin-top:2.25rem; align-items:center; }
+    .btn-back { background:transparent; border:1px solid var(--glass-border); color:var(--muted); padding:0.8rem 1.6rem; border-radius:999px; font-family:'Inter',sans-serif; font-size:0.875rem; cursor:pointer; transition:all 0.2s; }
+    .btn-back:hover { border-color:var(--muted); color:var(--white); }
+    .btn-next { background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark)); color:#0d0d14; padding:0.8rem 2rem; border:none; border-radius:999px; font-family:'Inter',sans-serif; font-size:0.875rem; font-weight:600; cursor:pointer; transition:transform 0.2s, box-shadow 0.2s; letter-spacing:0.04em; }
+    .btn-next:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(201,168,76,0.35); }
+    .step-hint { font-size:0.72rem; color:#f87171; margin-right:auto; display:none; }
+
+    /* success */
+    .success-screen { text-align:center; padding:4rem 1.5rem; display:none; }
+    .success-screen.active { display:block; animation:fadeUp 0.5s ease; }
+    .success-icon { font-size:3.5rem; margin-bottom:1.25rem; }
+    .success-screen h2 { font-family:'Playfair Display',serif; font-size:2rem; margin-bottom:0.75rem; }
+    .success-screen p { color:var(--muted); font-size:0.95rem; line-height:1.7; max-width:480px; margin:0 auto 1.75rem; }
+    .next-steps { background:var(--glass); border:1px solid var(--glass-border); border-radius:16px; padding:1.5rem; max-width:500px; margin:0 auto; text-align:left; }
+    .next-steps h4 { font-size:0.7rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; }
+    .next-step-item { display:flex; gap:0.9rem; align-items:flex-start; padding:0.55rem 0; border-bottom:1px solid rgba(255,255,255,0.05); }
+    .next-step-item:last-child { border-bottom:none; }
+    .ns-num { width:22px; height:22px; border-radius:50%; background:rgba(201,168,76,0.15); border:1px solid var(--gold); color:var(--gold); font-size:0.65rem; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+    .ns-text { font-size:0.82rem; color:var(--muted); line-height:1.5; }
+    .ns-text strong { color:var(--white); display:block; margin-bottom:0.1rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div>
+    <div class="nav-logo">MANIFEST X</div>
+    <div class="nav-tagline">Where Soul Meets Strategy</div>
+  </div>
+  <div style="font-size:0.78rem;color:var(--muted);">Client Onboarding</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Welcome to the Family</div>
+  <h1>Your <span>Empire</span> Starts<br>Right Here.</h1>
+  <p>This onboarding ensures we can serve you at the highest level — from day one. Takes about 5 minutes.</p>
+</div>
+
+<div class="progress-wrap" id="progressWrap"></div>
+
+<div class="form-outer">
+
+  <!-- ══════════════════════════════════════
+       STEP 1 — LEVEL SELECTION
+  ══════════════════════════════════════ -->
+  <div class="form-step active" id="step-1">
+    <div class="section-header">
+      <div class="section-eyebrow">Step 1 of 4</div>
+      <div class="section-title">Which path are you joining?</div>
+      <div class="section-sub">Select your program. The form will customize itself to exactly what we need from you.</div>
+    </div>
+    <div class="level-grid">
+
+      <div class="level-card" data-level="connect" onclick="selectLevel(this)">
+        <div class="level-check">✓</div>
+        <div class="level-tag">Level 1</div>
+        <div class="level-name">Connect</div>
+        <div class="level-sub">Abundance Accelerator</div>
+        <ul class="level-features">
+          <li><strong>Private community</strong> access</li>
+          <li>Online workshops &amp; events</li>
+          <li>In-person event access</li>
+          <li>Monthly group calls</li>
+          <li>Resource library</li>
+        </ul>
+      </div>
+
+      <div class="level-card" data-level="collaborate" onclick="selectLevel(this)">
+        <div class="level-check">✓</div>
+        <div class="level-tag">Level 2</div>
+        <div class="level-name">Collaborate</div>
+        <div class="level-sub">VIP Day Experience</div>
+        <ul class="level-features">
+          <li>Everything in Connect</li>
+          <li><strong>Full VIP Day</strong> with Miro</li>
+          <li>Custom location &amp; agenda</li>
+          <li>Offer definition session</li>
+          <li>45-min integration call</li>
+        </ul>
+      </div>
+
+      <div class="level-card" data-level="cocreate" onclick="selectLevel(this)">
+        <div class="level-check">✓</div>
+        <div class="level-tag">Level 3</div>
+        <div class="level-name">Co-Create</div>
+        <div class="level-sub">Generational Worth Inner Circle</div>
+        <ul class="level-features">
+          <li>Everything in Collaborate</li>
+          <li><strong>Keynote speaking production</strong></li>
+          <li><strong>Done-for-you GHL funnel</strong></li>
+          <li>Premium brand build</li>
+          <li>Full website &amp; automation</li>
+        </ul>
+      </div>
+
+      <div class="level-card retreat-card" data-level="retreat" onclick="selectLevel(this)">
+        <div class="level-check">✓</div>
+        <div class="retreat-badge">International</div>
+        <div class="level-name">Retreat</div>
+        <div class="level-sub">Immersive Experience</div>
+        <ul class="level-features">
+          <li><strong>Thailand — Oct 31, 2026</strong></li>
+          <li>Future retreats: Dubai &amp; beyond</li>
+          <li>Lifetime credit transfer policy</li>
+          <li>Meals &amp; experiences included</li>
+          <li>Transformation immersion</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="btn-row">
+      <span class="step-hint" id="levelHint">Please select a path to continue.</span>
+      <button class="btn-next" onclick="goNext(1)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       STEP 2 — PERSONAL INFO (universal)
+  ══════════════════════════════════════ -->
+  <div class="form-step" id="step-2">
+    <div class="section-header">
+      <div class="section-eyebrow">Step 2 of 4</div>
+      <div class="section-title">Tell us about you.</div>
+      <div class="section-sub">The essentials — so we can welcome you properly and connect everything from day one.</div>
+    </div>
+
+    <div class="field-grid">
+      <div class="field"><label>First Name <span class="req">*</span></label><input type="text" id="firstName" placeholder="Sonia" /></div>
+      <div class="field"><label>Last Name <span class="req">*</span></label><input type="text" id="lastName" placeholder="Ramirez" /></div>
+      <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" id="email" placeholder="you@yourdomain.com" /></div>
+      <div class="field"><label>Mobile Number <span class="req">*</span></label><input type="tel" id="phone" placeholder="+1 (310) 000-0000" /></div>
+      <div class="field"><label>Instagram Handle</label><input type="text" placeholder="@yourhandle" /></div>
+      <div class="field"><label>City / Location <span class="req">*</span></label><input type="text" id="city" placeholder="Los Angeles, CA" /></div>
+    </div>
+
+    <div class="field-grid full">
+      <div class="field"><label>Current Website (if any)</label><input type="url" placeholder="https://yourwebsite.com" /></div>
+      <div class="field"><label>Business / Brand Name</label><input type="text" id="bizName" placeholder="Your brand or business name" /></div>
+      <div class="field">
+        <label>What best describes you? <span class="req">*</span></label>
+        <div class="chip-group">
+          <div class="chip" onclick="toggleChip(this)">Coach</div><div class="chip" onclick="toggleChip(this)">Healer</div><div class="chip" onclick="toggleChip(this)">Speaker</div><div class="chip" onclick="toggleChip(this)">Author</div><div class="chip" onclick="toggleChip(this)">Consultant</div><div class="chip" onclick="toggleChip(this)">Facilitator</div><div class="chip" onclick="toggleChip(this)">Entrepreneur</div><div class="chip" onclick="toggleChip(this)">Executive</div><div class="chip" onclick="toggleChip(this)">Therapist</div><div class="chip" onclick="toggleChip(this)">Artist</div><div class="chip" onclick="toggleChip(this)">Investor</div><div class="chip" onclick="toggleChip(this)">Personal Development Junkie</div><div class="chip" onclick="toggleChip(this)">Spiritual Seeker</div><div class="chip" onclick="toggleChip(this)">Aspiring Founder</div><div class="chip" onclick="toggleChip(this)">Corporate Professional</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Short Bio <span class="req">*</span></label>
+        <textarea id="bio" rows="3" placeholder="2–3 sentences: who you are, what you do, who you serve. This is used for your community profile and introductions."></textarea>
+      </div>
+
+      <div class="field"><label>Where are you right now, monthly revenue-wise?</label>
+        <select id="revenue"><option value="">Select a range</option><option>Pre-revenue / just starting</option><option>Under $2,000/month</option><option>$2,000 – $5,000/month</option><option>$5,000 – $10,000/month</option><option>$10,000 – $25,000/month</option><option>$25,000 – $50,000/month</option><option>$50,000+/month</option></select>
+      </div>
+
+      <div class="field"><label>Your 90-Day Goal <span class="req">*</span></label><textarea id="goal90" placeholder="What do you want to achieve in the next 90 days? Be specific — this shapes everything we build together."></textarea></div>
+
+      <div class="field">
+        <label>What does your dream life &amp; biz look like in 3 years from now? Be as specific as you can. Include numbers. Clarity creates reality. :) <span class="req">*</span></label>
+        <textarea id="visionZ" rows="4" placeholder="Paint the full picture — income, lifestyle, team, impact, freedom. The more specific, the more real it becomes."></textarea>
+      </div>
+
+      <div class="field">
+        <label>What do you feel is your biggest bottleneck or challenge in getting there? (internal and external) <span class="req">*</span></label>
+        <textarea id="painPoint" rows="3" placeholder="Be honest about both the inner and outer obstacles. This stays between us."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Manifest X Mastermind Membership is not Guaranteed. If we both decide it's aligned to move forward together out of 100+ applications — why should we choose you to be a part of it over the next applicant? <span class="req">*</span></label>
+        <textarea id="whyNow" rows="4" placeholder="This is your moment to show up fully. Tell us who you are, why you're ready, and what you'll bring to this community."></textarea>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="section-eyebrow" style="margin-bottom:0.75rem;">Health &amp; Logistics</div>
+
+    <div class="field-grid full">
+      <div class="field">
+        <label>Dietary preferences or food allergies</label>
+        <div class="chip-group" style="margin-bottom:0.5rem;">
+          <div class="chip" onclick="toggleChip(this)">No restrictions</div><div class="chip" onclick="toggleChip(this)">Vegetarian</div><div class="chip" onclick="toggleChip(this)">Vegan</div><div class="chip" onclick="toggleChip(this)">Gluten-free</div><div class="chip" onclick="toggleChip(this)">Dairy-free</div><div class="chip" onclick="toggleChip(this)">Kosher</div><div class="chip" onclick="toggleChip(this)">Halal</div><div class="chip" onclick="toggleChip(this)">Nut allergy</div><div class="chip" onclick="toggleChip(this)">Shellfish allergy</div>
+        </div>
+        <input type="text" placeholder="Any other allergies or dietary needs we should know about?" />
+      </div>
+      <div class="field">
+        <label>Do you have a valid passport?</label>
+        <div class="radio-group">
+          <label class="radio-opt"><input type="radio" name="passport" value="yes" /><span>Yes — valid</span></label>
+          <label class="radio-opt"><input type="radio" name="passport" value="no" /><span>No — I need to get one</span></label>
+          <label class="radio-opt"><input type="radio" name="passport" value="expiring" /><span>Yes — expiring within 12 months</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goBack(2)">← Back</button>
+      <button class="btn-next" onclick="goNext(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       STEP 3 — LEVEL-SPECIFIC DETAILS
+  ══════════════════════════════════════ -->
+  <div class="form-step" id="step-3">
+
+    <!-- CONNECT -->
+    <div id="connectStep3">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 3 of 4 — Connect</div>
+        <div class="section-title">Your Community Preferences</div>
+        <div class="section-sub">Help us personalize your experience from the start.</div>
+      </div>
+      <div class="field-grid full">
+        <div class="field"><label>Topics you're most excited to explore</label>
+          <div class="chip-group"><div class="chip" onclick="toggleChip(this)">Theta Healing</div><div class="chip" onclick="toggleChip(this)">High-Ticket Sales</div><div class="chip" onclick="toggleChip(this)">Offer Creation</div><div class="chip" onclick="toggleChip(this)">Mindset &amp; Identity</div><div class="chip" onclick="toggleChip(this)">Generational Wealth</div><div class="chip" onclick="toggleChip(this)">Content Strategy</div><div class="chip" onclick="toggleChip(this)">Event Hosting</div><div class="chip" onclick="toggleChip(this)">Speaking</div></div>
+        </div>
+        <div class="field"><label>Preferred way to stay connected</label>
+          <div class="chip-group"><div class="chip" onclick="toggleChip(this)">WhatsApp</div><div class="chip" onclick="toggleChip(this)">Email</div><div class="chip" onclick="toggleChip(this)">Community App</div><div class="chip" onclick="toggleChip(this)">SMS / iMessage</div></div>
+        </div>
+        <div class="field"><label>Any events or workshops you're targeting?</label><textarea placeholder="Specific events, dates, or themes you're looking forward to."></textarea></div>
+        <div class="field"><label>Anything else we should know?</label><textarea placeholder="Open field — share whatever will help us serve you better."></textarea></div>
+      </div>
+    </div>
+
+    <!-- COLLABORATE -->
+    <div id="collaborateStep3" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 3 of 4 — Collaborate</div>
+        <div class="section-title">Your VIP Day</div>
+        <div class="section-sub">Let's design your day. The more specific you are, the more powerful we make it.</div>
+      </div>
+      <div class="field-grid full">
+        <div class="field"><label>Preferred VIP Day Location</label>
+          <div class="location-grid">
+            <div class="loc-card" onclick="selectLoc(this)"><div class="loc-icon">🏔️</div><div class="loc-name">Topanga Canyon</div><div class="loc-sub">Miro's signature venue, LA</div></div>
+            <div class="loc-card" onclick="selectLoc(this)"><div class="loc-icon">📍</div><div class="loc-name">My City</div><div class="loc-sub">We come to you</div></div>
+            <div class="loc-card" onclick="selectLoc(this)"><div class="loc-icon">🌐</div><div class="loc-name">Virtual</div><div class="loc-sub">Zoom, full immersion</div></div>
+          </div>
+        </div>
+        <div class="field"><label>If "My City" — where are you?</label><input type="text" id="vipCity" placeholder="City, State / Country" /></div>
+        <div class="field"><label>Preferred Date Range</label><div class="field-grid"><input type="text" id="vipDates" placeholder="First choice (e.g., April 15–20)" /><input type="text" id="vipDatesBackup" placeholder="Backup choice" /></div></div>
+        <div class="field"><label>What is the #1 outcome you want from your VIP Day?</label><textarea id="vipOutcome" placeholder="Be specific. What would make this the best investment of your year?"></textarea></div>
+        <div class="field"><label>What are you currently working on in your business?</label><textarea id="vipCurrentWork" placeholder="Current offers, challenges, goals you're navigating right now."></textarea></div>
+        <div class="field"><label>Focus areas for the day</label>
+          <div class="chip-group"><div class="chip" onclick="toggleChip(this)">Offer Creation</div><div class="chip" onclick="toggleChip(this)">Brand Identity</div><div class="chip" onclick="toggleChip(this)">Sales System</div><div class="chip" onclick="toggleChip(this)">Theta Healing</div><div class="chip" onclick="toggleChip(this)">Launch Strategy</div><div class="chip" onclick="toggleChip(this)">Identity &amp; Mindset</div><div class="chip" onclick="toggleChip(this)">Pricing</div><div class="chip" onclick="toggleChip(this)">Content Strategy</div></div>
+        </div>
+        <div class="field"><label>Anything we should know to make your VIP Day exceptional?</label><textarea placeholder="Personal context, what's been holding you back, dreams you haven't said out loud yet."></textarea></div>
+      </div>
+    </div>
+
+    <!-- CO-CREATE -->
+    <div id="cocreateStep3" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 3 of 4 — Co-Create</div>
+        <div class="section-title">Your Brand Identity</div>
+        <div class="section-sub">We're building your premium funnel. Give us everything — this becomes the foundation of your empire online.</div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="section-eyebrow" style="margin-bottom:0.5rem;">Brand Essentials</div>
+      <div class="field-grid full">
+        <div class="field"><label>Primary Business Name <span class="req">*</span></label><input type="text" id="brandName" placeholder="e.g. The Groundbreakers Collective" /></div>
+        <div class="field"><label>Tagline or Positioning Statement</label><input type="text" id="brandTagline" placeholder="e.g. Empowering investors to lead with legacy" /></div>
+        <div class="field"><label>Describe your brand in 3 words</label><input type="text" id="brandWords" placeholder="e.g. Bold, Sovereign, Magnetic" /></div>
+        <div class="field"><label>Who is your ideal client? (be specific)</label><textarea id="brandICA" placeholder="Age range, identity, what they struggle with, what they want."></textarea></div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="section-eyebrow" style="margin-bottom:0.6rem;">Brand Colors</div>
+      <div class="field-grid three">
+        <div class="field"><label>Primary Color</label><div class="color-row"><input type="text" id="colorPrimary" placeholder="#C9A84C or 'deep gold'" /><div class="color-swatch"><input type="color" value="#C9A84C" /></div></div></div>
+        <div class="field"><label>Secondary Color</label><div class="color-row"><input type="text" id="colorSecondary" placeholder="#0D0D14 or 'obsidian'" /><div class="color-swatch"><input type="color" value="#0D0D14" /></div></div></div>
+        <div class="field"><label>Accent Color</label><div class="color-row"><input type="text" id="colorAccent" placeholder="#7C3AED or 'violet'" /><div class="color-swatch"><input type="color" value="#7C3AED" /></div></div></div>
+      </div>
+      <div class="field-grid">
+        <div class="field"><label>Font Style Preference</label><select><option>Leave it to you</option><option>Serif / Elegant (Playfair-style)</option><option>Modern Sans (Inter-style)</option><option>Bold &amp; Impactful</option><option>Minimal &amp; Clean</option></select></div>
+        <div class="field"><label>Website Visual Style</label><select><option>Dark &amp; Premium (like Manifest X)</option><option>Light &amp; Elegant</option><option>Bold &amp; Colorful</option><option>Minimal &amp; White</option><option>Earthy &amp; Warm</option></select></div>
+      </div>
+      <div class="field"><label>Websites you love (up to 3 URLs)</label><textarea rows="2" placeholder="https://example1.com&#10;https://example2.com"></textarea></div>
+
+      <div class="section-divider"></div>
+      <div class="section-eyebrow" style="margin-bottom:0.6rem;">Your Offer Suite</div>
+      <div id="offersContainer">
+        <div class="offer-row">
+          <div class="offer-row-grid">
+            <div class="field"><label>Offer Name</label><input type="text" placeholder="e.g. Groundbreakers 60-Day" /></div>
+            <div class="field"><label>Price</label><input type="text" placeholder="e.g. $5,000" /></div>
+            <div class="field"><label>Format</label><select><option>1:1 Coaching</option><option>Group Program</option><option>VIP Day</option><option>Course / Digital</option><option>Retreat</option><option>Membership</option><option>Done-For-You</option><option>Workshop</option><option>Speaking</option></select></div>
+          </div>
+          <div class="field" style="margin-top:0.5rem;margin-bottom:0"><label>Description</label><input type="text" placeholder="One sentence — who it's for and what they get." /></div>
+        </div>
+      </div>
+      <button class="add-btn" onclick="addOffer()">+ Add Another Offer</button>
+
+      <div class="section-divider"></div>
+      <div class="section-eyebrow" style="margin-bottom:0.5rem;">Social Media</div>
+      <div class="field-grid three">
+        <div class="field"><label>Instagram</label><input type="text" id="socialIG" placeholder="@yourhandle" /></div>
+        <div class="field"><label>Facebook</label><input type="text" id="socialFB" placeholder="facebook.com/yourpage" /></div>
+        <div class="field"><label>LinkedIn</label><input type="text" id="socialLI" placeholder="linkedin.com/in/name" /></div>
+        <div class="field"><label>YouTube</label><input type="text" id="socialYT" placeholder="youtube.com/@channel" /></div>
+        <div class="field"><label>TikTok</label><input type="text" id="socialTT" placeholder="@yourhandle" /></div>
+        <div class="field"><label>Other</label><input type="text" id="socialOther" placeholder="Platform + handle" /></div>
+      </div>
+
+      <div class="section-divider"></div>
+      <div class="section-eyebrow" style="margin-bottom:0.5rem;">Keynote Speaking</div>
+      <div class="field-grid full">
+        <div class="field"><label>Signature Talk Title</label><input type="text" id="keynoteTalk" placeholder="e.g. The Groundbreakers Method: Build Wealth from the Inside Out" /></div>
+        <div class="field"><label>Ideal Keynote Audience</label><input type="text" id="keynoteAudience" placeholder="e.g. Real estate investor conferences, women's leadership summits" /></div>
+        <div class="field"><label>Speaking Fee Range</label><select id="keynoteFee"><option>Just getting started (open to exposure)</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000 – $15,000</option><option>$15,000+</option></select></div>
+      </div>
+    </div>
+
+    <!-- RETREAT -->
+    <div id="retreatStep3" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 3 of 4 — Retreat</div>
+        <div class="section-title">Your Retreat Details</div>
+        <div class="section-sub">Help us take care of every detail so you can show up fully and transform completely.</div>
+      </div>
+
+      <div class="policy-box">
+        <p><strong>Important — Please Read:</strong> All retreat investments are final. However, your credit transfers for life. If you are unable to attend your registered retreat for any reason, your investment applies to the next available retreat (Thailand, Dubai, or any future Manifest X international event). We've got you.</p>
+      </div>
+
+      <div class="field-grid full">
+        <div class="field"><label>Which retreat are you registering for? <span class="req">*</span></label>
+          <select id="retreatSelection"><option value="">Select retreat</option><option>Thailand — October 31, 2026</option><option>Dubai — Date TBA</option><option>Future retreat (notify me)</option></select>
+        </div>
+        <div class="field"><label>Full Legal Name (as on passport) <span class="req">*</span></label><input type="text" id="legalName" placeholder="As it appears on your passport — required for travel logistics" /></div>
+        <div class="field"><label>Passport Expiry Date</label><input type="date" id="passportExpiry" /></div>
+        <div class="field"><label>Country of Citizenship</label><input type="text" id="citizenship" placeholder="e.g. United States" /></div>
+        <div class="field"><label>Emergency Contact Name <span class="req">*</span></label><input type="text" id="emergencyName" placeholder="Full name" /></div>
+        <div class="field"><label>Emergency Contact Phone <span class="req">*</span></label><input type="tel" id="emergencyPhone" placeholder="+1 (000) 000-0000" /></div>
+        <div class="field"><label>Relationship to Emergency Contact</label><input type="text" id="emergencyRelation" placeholder="e.g. Partner, Parent, Sister" /></div>
+
+        <div class="field"><label>Rooming preference</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="rooming" value="single" /><span>Single occupancy</span></label>
+            <label class="radio-opt"><input type="radio" name="rooming" value="shared" /><span>Shared room (reduced rate)</span></label>
+            <label class="radio-opt"><input type="radio" name="rooming" value="request" /><span>I have a specific roommate request</span></label>
+          </div>
+        </div>
+        <div class="field"><label>Roommate request (if applicable)</label><input type="text" placeholder="Name and email of your preferred roommate" /></div>
+
+        <div class="field"><label>What is your intention for this retreat?</label><textarea id="retreatIntentions" placeholder="What are you releasing? What are you calling in? What transformation are you committed to?"></textarea></div>
+
+        <div class="field"><label>Any medical conditions or mobility needs we should be aware of?</label><textarea id="retreatMedical" placeholder="Confidential — this helps us ensure your safety and comfort."></textarea></div>
+
+        <div class="field"><label>Have you traveled internationally before?</label>
+          <div class="radio-group">
+            <label class="radio-opt"><input type="radio" name="travel" value="yes" /><span>Yes, frequently</span></label>
+            <label class="radio-opt"><input type="radio" name="travel" value="some" /><span>A few times</span></label>
+            <label class="radio-opt"><input type="radio" name="travel" value="no" /><span>This will be my first time</span></label>
+          </div>
+        </div>
+
+        <div class="field"><label>Topics / pillars you want to focus on during the retreat</label>
+          <div class="chip-group">
+            <div class="chip" onclick="toggleChip(this)">Theta Healing &amp; Clearing</div><div class="chip" onclick="toggleChip(this)">Offer &amp; Business Strategy</div><div class="chip" onclick="toggleChip(this)">Identity Upgrade</div><div class="chip" onclick="toggleChip(this)">Generational Wealth</div><div class="chip" onclick="toggleChip(this)">Relationships &amp; Boundaries</div><div class="chip" onclick="toggleChip(this)">Spiritual Connection</div><div class="chip" onclick="toggleChip(this)">Health &amp; Body</div><div class="chip" onclick="toggleChip(this)">Legacy &amp; Impact</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goBack(3)">← Back</button>
+      <button class="btn-next" onclick="goNext(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       STEP 4 — ASSETS + ACKNOWLEDGEMENT
+  ══════════════════════════════════════ -->
+  <div class="form-step" id="step-4">
+
+    <!-- CONNECT -->
+    <div id="connectStep4">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 4 of 4</div>
+        <div class="section-title">Almost there.</div>
+        <div class="section-sub">A headshot so your community knows who you are.</div>
+      </div>
+      <div class="field">
+        <label>Profile Photo / Headshot</label>
+        <div class="upload-zone" id="connectHeadshot">
+          <div class="upload-icon">🤳</div>
+          <div class="upload-label"><strong>Click to upload</strong> or drag &amp; drop</div>
+          <div class="upload-label" style="font-size:0.7rem;margin-top:0.25rem;">JPG or PNG — up to 10MB</div>
+          <input type="file" accept="image/*" onchange="showFiles(this,'connectHeadshot')" />
+        </div>
+      </div>
+    </div>
+
+    <!-- COLLABORATE -->
+    <div id="collaborateStep4" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 4 of 4</div>
+        <div class="section-title">Final Assets</div>
+        <div class="section-sub">A few uploads so we hit the ground running the moment we're together.</div>
+      </div>
+      <div class="field-grid full">
+        <div class="field"><label>Professional Headshot</label>
+          <div class="upload-zone" id="collab-headshot"><div class="upload-icon">📸</div><div class="upload-label"><strong>Click to upload</strong> — best quality you have</div><input type="file" accept="image/*" onchange="showFiles(this,'collab-headshot')" /></div>
+        </div>
+        <div class="field"><label>Current Bio or One-Pager</label>
+          <div class="upload-zone" id="collab-bio"><div class="upload-icon">📄</div><div class="upload-label"><strong>Click to upload</strong> — PDF or DOCX</div><input type="file" accept=".pdf,.doc,.docx,.txt" onchange="showFiles(this,'collab-bio')" /></div>
+        </div>
+        <div class="field"><label>Any existing offer decks or proposals</label>
+          <div class="upload-zone" id="collab-docs"><div class="upload-icon">📁</div><div class="upload-label"><strong>Click to upload</strong> — multiple files OK</div><input type="file" multiple onchange="showFiles(this,'collab-docs')" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CO-CREATE -->
+    <div id="cocreateStep4" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 4 of 4</div>
+        <div class="section-title">Upload Everything.</div>
+        <div class="section-sub">The fuel for your funnel build. The more you give us, the more premium the result.</div>
+      </div>
+      <div class="field-grid full">
+        <div class="field"><label>Logo Files <span class="req">*</span></label>
+          <div class="upload-zone" id="up-logo"><div class="upload-icon">⚡</div><div class="upload-label"><strong>Upload your logo</strong> — SVG or PNG (transparent preferred)</div><input type="file" multiple accept="image/*,.svg" onchange="showFiles(this,'up-logo')" /></div>
+        </div>
+        <div class="field"><label>Premium Photos / Headshots</label>
+          <div class="upload-zone" id="up-photos"><div class="upload-icon">📷</div><div class="upload-label"><strong>Upload all brand photos</strong> — select multiple at once</div><input type="file" multiple accept="image/*" onchange="showFiles(this,'up-photos')" /></div>
+        </div>
+        <div class="field"><label>Promo Videos / Speaking Reels</label>
+          <div class="upload-zone" id="up-video"><div class="upload-icon">🎬</div><div class="upload-label"><strong>Upload videos</strong> or paste links below</div><input type="file" multiple accept="video/*" onchange="showFiles(this,'up-video')" /></div>
+          <input type="text" style="margin-top:0.5rem;" placeholder="YouTube / Vimeo / Drive links (one per line)" />
+        </div>
+        <div class="field"><label>Client Testimonials</label>
+          <div class="upload-zone" id="up-testimonials"><div class="upload-icon">💬</div><div class="upload-label"><strong>Upload screenshots or video testimonials</strong></div><input type="file" multiple onchange="showFiles(this,'up-testimonials')" /></div>
+        </div>
+        <div class="field"><label>Or paste testimonial text here</label><textarea rows="3" placeholder='"Working with Miro changed everything. Within 30 days I closed my biggest deal ever." — Name, Title'></textarea></div>
+        <div class="field"><label>Primary funnel CTA</label>
+          <div class="chip-group"><div class="chip" onclick="toggleChip(this)">Book a Discovery Call</div><div class="chip" onclick="toggleChip(this)">Apply to Join a Program</div><div class="chip" onclick="toggleChip(this)">Buy a Product / Course</div><div class="chip" onclick="toggleChip(this)">Join a Community</div><div class="chip" onclick="toggleChip(this)">Book a Speaking Engagement</div><div class="chip" onclick="toggleChip(this)">Register for an Event</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETREAT -->
+    <div id="retreatStep4" style="display:none;">
+      <div class="section-header">
+        <div class="section-eyebrow">Step 4 of 4</div>
+        <div class="section-title">Travel Documents</div>
+        <div class="section-sub">Required for international travel logistics. All uploads are secure and confidential.</div>
+      </div>
+      <div class="field-grid full">
+        <div class="field"><label>Passport Photo Page</label>
+          <div class="upload-zone" id="up-passport"><div class="upload-icon">🛂</div><div class="upload-label"><strong>Upload a clear photo of your passport photo page</strong></div><div class="upload-label" style="font-size:0.7rem;margin-top:0.25rem;">JPG or PNG — required for Thailand visa documentation</div><input type="file" accept="image/*,.pdf" onchange="showFiles(this,'up-passport')" /></div>
+        </div>
+        <div class="field"><label>Professional Headshot (for retreat directory)</label>
+          <div class="upload-zone" id="up-retreat-headshot"><div class="upload-icon">📸</div><div class="upload-label"><strong>Best quality photo of yourself</strong></div><input type="file" accept="image/*" onchange="showFiles(this,'up-retreat-headshot')" /></div>
+        </div>
+        <div class="field"><label>Any additional documents (travel insurance, medical, etc.)</label>
+          <div class="upload-zone" id="up-retreat-docs"><div class="upload-icon">📋</div><div class="upload-label"><strong>Optional — upload anything relevant</strong></div><input type="file" multiple onchange="showFiles(this,'up-retreat-docs')" /></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIVERSAL: POLICY ACKNOWLEDGEMENT -->
+    <div class="section-divider"></div>
+    <div class="section-eyebrow" style="margin-bottom:0.75rem;">Agreements &amp; Policy</div>
+
+    <div id="retreatPolicy" style="display:none;">
+      <div class="policy-box" style="margin-bottom:1rem;">
+        <p><strong>Retreat Credit Transfer Policy:</strong> All retreat investments are final. If you are unable to attend for any reason, your full investment transfers as a lifetime credit toward any future Manifest X retreat — Thailand, Dubai, or beyond. Credits never expire.</p>
+      </div>
+    </div>
+
+    <label class="check-row"><input type="checkbox" id="agreeTerms" /><span>I understand that <strong>all sales are final</strong>. I agree to the Manifest X Mastermind terms of service and cancellation policy.</span></label>
+    <label class="check-row"><input type="checkbox" id="agreeComms" /><span>I agree to receive onboarding communications, community updates, and event information via email, WhatsApp, and SMS from Manifest X Mastermind. I can unsubscribe at any time.</span></label>
+    <label class="check-row" id="agreeCircleRow"><input type="checkbox" id="agreeCircle" /><span>I consent to my profile bio being used for community introductions and to receiving my community access invite at the email I provided.</span></label>
+
+    <div class="field" style="margin-top:1.25rem;"><label>Anything final you want Miro to know before we begin?</label><textarea placeholder="Open space — share whatever's on your heart."></textarea></div>
+
+    <div id="agreementError" style="display:none;color:#ff6b6b;font-size:0.82rem;margin-top:0.5rem;padding:0.6rem 0.9rem;background:rgba(255,107,107,0.08);border:1px solid rgba(255,107,107,0.25);border-radius:8px;text-align:center;">
+      Please accept all three agreements above to continue.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-back" onclick="goBack(4)">← Back</button>
+      <button class="btn-next" onclick="submitForm()">Submit Onboarding ✦</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SUCCESS
+  ══════════════════════════════════════ -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✦</div>
+    <h2>You're <span style="color:var(--gold)">In.</span></h2>
+    <p>Your onboarding is complete. The Manifest X team will be in touch within 24 hours to welcome you properly and get everything activated.</p>
+    <div class="next-steps">
+      <h4>What Happens Next</h4>
+      <div class="next-step-item"><div class="ns-num">1</div><div class="ns-text"><strong>Welcome email on its way</strong>Check your inbox for your official welcome from Miro.</div></div>
+      <div class="next-step-item"><div class="ns-num">2</div><div class="ns-text"><strong>Community invite</strong>Your access to the Manifest X community will arrive within 24 hours.</div></div>
+      <div class="next-step-item" id="nextStep3"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  let currentLevel = null;
+  let currentStep = 1;
+  const totalSteps = 4;
+  let selectedChips = {};
+  let selectedLoc = null;
+
+  function selectLevel(card) {
+    document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    currentLevel = card.dataset.level;
+    document.getElementById('levelHint').style.display = 'none';
+  }
+
+  function renderProgress(step) {
+    const labels = ['Choose Path','Your Story','Details','Assets'];
+    const wrap = document.getElementById('progressWrap');
+    let s = '<div class="progress-steps">';
+    for (let i = 1; i <= totalSteps; i++) {
+      s += '<div class="progress-step">';
+      let dc = i < step ? 'done' : i === step ? 'active' : '';
+      s += `<div class="step-dot ${dc}">${i < step ? '✓' : i}</div>`;
+      if (i < totalSteps) s += `<div class="step-line ${i < step ? 'done' : ''}"></div>`;
+      s += '</div>';
+    }
+    s += '</div>';
+    let l = `<div class="progress-labels" style="grid-template-columns:repeat(${totalSteps},1fr)">`;
+    labels.forEach((lbl, i) => l += `<div class="progress-label ${i+1===step?'active':''}">${lbl}</div>`);
+    l += '</div>';
+    wrap.innerHTML = s + l;
+  }
+
+  function goNext(from) {
+    if (from === 1 && !currentLevel) {
+      document.getElementById('levelHint').style.display = 'block'; return;
+    }
+    if (from === 2) {
+      const req = ['firstName','lastName','email','phone','city','goal90','bio'];
+      for (let id of req) {
+        const el = document.getElementById(id);
+        if (el && !el.value.trim()) {
+          el.focus(); el.style.borderColor = 'rgba(239,68,68,0.8)';
+          setTimeout(() => el.style.borderColor = '', 2500); return;
+        }
+      }
+    }
+    showStep(from + 1);
+  }
+
+  function goBack(from) { showStep(from - 1); }
+
+  function showStep(step) {
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step-' + step).classList.add('active');
+    currentStep = step;
+    renderProgress(step);
+
+    if (step === 3 || step === 4) {
+      const suffix = step === 3 ? 'Step3' : 'Step4';
+      ['connect','collaborate','cocreate','retreat'].forEach(l => {
+        const el = document.getElementById(l + suffix);
+        if (el) el.style.display = l === currentLevel ? 'block' : 'none';
+      });
+    }
+    if (step === 4) {
+      const rp = document.getElementById('retreatPolicy');
+      if (rp) rp.style.display = currentLevel === 'retreat' ? 'block' : 'none';
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleChip(chip) { chip.classList.toggle('selected'); }
+
+  function selectLoc(card) {
+    card.closest('.location-grid').querySelectorAll('.loc-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+  }
+
+  // Cloudinary config
+  const CLD_CLOUD   = 'dsjvgr95r';
+  const CLD_PRESET  = 'mxm-onboarding';
+  const CLD_URL     = `https://api.cloudinary.com/v1_1/${CLD_CLOUD}/auto/upload`;
+
+  // Stores uploaded URLs keyed by zoneId → array of URLs
+  const uploadedUrls = {};
+
+  async function showFiles(input, zoneId) {
+    const zone = document.getElementById(zoneId);
+    let list = zone.querySelector('.upload-files-list');
+    if (!list) { list = document.createElement('div'); list.className = 'upload-files-list'; zone.appendChild(list); }
+    list.innerHTML = '';
+    uploadedUrls[zoneId] = [];
+
+    zone.classList.remove('upload-done', 'upload-error');
+    zone.classList.add('uploading');
+
+    const files = Array.from(input.files);
+
+    await Promise.all(files.map(async (file) => {
+      // Create row
+      const item = document.createElement('div');
+      item.className = 'upload-file-item uploading';
+      item.innerHTML = `<span>⏳</span><span class="fname">${file.name} (${(file.size/1024/1024).toFixed(1)} MB)</span>
+        <div class="upload-progress"><div class="upload-progress-bar" id="bar-${zoneId}-${file.name.replace(/\W/g,'_')}"></div></div>`;
+      list.appendChild(item);
+
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('upload_preset', CLD_PRESET);
+        fd.append('folder', `mxm-onboarding/${zoneId}`);
+        fd.append('context', `zone=${zoneId}|level=${currentLevel || 'unknown'}`);
+
+        // Simulate progress (XHR gives real progress; fetch doesn't — fake it)
+        const barEl = document.getElementById(`bar-${zoneId}-${file.name.replace(/\W/g,'_')}`);
+        let pct = 0;
+        const ticker = setInterval(() => {
+          pct = Math.min(pct + Math.random() * 18, 88);
+          if (barEl) barEl.style.width = pct + '%';
+        }, 200);
+
+        const res  = await fetch(CLD_URL, { method: 'POST', body: fd });
+        const data = await res.json();
+        clearInterval(ticker);
+
+        if (data.secure_url) {
+          if (barEl) barEl.style.width = '100%';
+          item.className = 'upload-file-item done';
+          item.innerHTML = `<span>✓</span><span>${file.name}</span>`;
+          uploadedUrls[zoneId].push(data.secure_url);
+        } else {
+          throw new Error(data.error?.message || 'Upload failed');
+        }
+      } catch (err) {
+        item.className = 'upload-file-item error';
+        item.innerHTML = `<span>✕</span><span>${file.name} — ${err.message}. Try again.</span>`;
+        zone.classList.add('upload-error');
+      }
+    }));
+
+    zone.classList.remove('uploading');
+    const allDone = uploadedUrls[zoneId].length === files.length;
+    if (allDone && !zone.classList.contains('upload-error')) {
+      zone.classList.add('upload-done');
+    }
+  }
+
+  function addOffer() {
+    const c = document.getElementById('offersContainer');
+    const row = document.createElement('div'); row.className = 'offer-row';
+    row.innerHTML = `<button class="remove-btn" onclick="this.closest('.offer-row').remove()">✕</button>
+      <div class="offer-row-grid">
+        <div class="field"><label>Offer Name</label><input type="text" placeholder="e.g. Inner Peace Retreat" /></div>
+        <div class="field"><label>Price</label><input type="text" placeholder="e.g. $2,500" /></div>
+        <div class="field"><label>Format</label><select><option>1:1 Coaching</option><option>Group Program</option><option>VIP Day</option><option>Course / Digital</option><option>Retreat</option><option>Membership</option><option>Done-For-You</option><option>Workshop</option><option>Speaking</option></select></div>
+      </div>
+      <div class="field" style="margin-top:0.5rem;margin-bottom:0"><label>Description</label><input type="text" placeholder="One sentence — who it's for and what they get." /></div>`;
+    c.appendChild(row);
+  }
+
+  async function submitForm() {
+    const agreeTerms = document.getElementById('agreeTerms');
+    const agreeComms = document.getElementById('agreeComms');
+    const agreeCircle = document.getElementById('agreeCircle');
+    const errorEl = document.getElementById('agreementError');
+
+    if (!agreeTerms.checked || !agreeComms.checked || !agreeCircle.checked) {
+      errorEl.style.display = 'block';
+      errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    errorEl.style.display = 'none';
+
+    // Collect all form data
+    const g = id => (document.getElementById(id) || {}).value || '';
+    const payload = {
+      level: currentLevel,
+      firstName: g('firstName'),
+      lastName: g('lastName'),
+      email: g('email'),
+      phone: g('phone'),
+      city: g('city'),
+      bio: g('bio'),
+      roles: selectedChips.roles || [],
+      revenue: g('revenue'),
+      goals: g('goal90'),
+      painPoint: g('painPoint'),
+      whyNow: g('whyNow'),
+      visionZ: g('visionZ'),
+      dietary: selectedChips.dietary || [],
+      dietaryOther: g('dietaryOther'),
+      passport: document.querySelector('input[name="passport"]:checked')?.value || '',
+      // Level-specific
+      communityPrefs: selectedChips.communityPrefs || [],
+      vipLocation: selectedLoc,
+      vipCity: g('vipCity'),
+      vipDates: g('vipDates'),
+      vipDatesBackup: g('vipDatesBackup'),
+      vipOutcome: g('vipOutcome'),
+      vipCurrentWork: g('vipCurrentWork'),
+      vipFocus: selectedChips.vipFocus || [],
+      // Co-Create brand
+      brandName: g('brandName'),
+      brandTagline: g('brandTagline'),
+      brandWords: g('brandWords'),
+      brandICA: g('brandICA'),
+      brandColors: [g('colorPrimary'), g('colorSecondary'), g('colorAccent')].filter(Boolean).join(' | '),
+      brandVibe: selectedChips.brandVibe || [],
+      offerSuite: (() => {
+        const rows = document.querySelectorAll('#offersContainer .offer-row');
+        return [...rows].map(r => {
+          const inputs = r.querySelectorAll('input, select, textarea');
+          return [...inputs].map(i => i.value).filter(Boolean).join(' | ');
+        }).filter(Boolean).join('\n');
+      })(),
+      socialLinks: ['IG:'+g('socialIG'),'FB:'+g('socialFB'),'LI:'+g('socialLI'),'YT:'+g('socialYT'),'TT:'+g('socialTT'),g('socialOther')].filter(v=>v.length>3).join(' | '),
+      keynoteTalk: g('keynoteTalk'),
+      keynoteAudience: g('keynoteAudience'),
+      keynoteFee: g('keynoteFee'),
+      keynoteTopics: selectedChips.keynoteTopics || [],
+      // Retreat
+      legalName: g('legalName'),
+      passportExpiry: g('passportExpiry'),
+      citizenship: g('citizenship'),
+      emergencyName: g('emergencyName'),
+      emergencyPhone: g('emergencyPhone'),
+      emergencyRelation: g('emergencyRelation'),
+      roomingPref: document.querySelector('input[name="rooming"]:checked')?.value || '',
+      retreatSelection: g('retreatSelection'),
+      travelExperience: document.querySelector('input[name="travel"]:checked')?.value || '',
+      retreatIntentions: g('retreatIntentions'),
+      retreatMedical: g('retreatMedical'),
+      // Cloudinary uploaded file URLs keyed by zone
+      uploadedFiles: uploadedUrls,
+    };
+
+    // Submit to GHL via Netlify function
+    try {
+      await fetch('/.netlify/functions/onboarding-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+    } catch (e) {
+      console.error('Onboarding submit error:', e);
+    }
+
+    // Show success screen regardless (don't block UX on network)
+    document.querySelectorAll('.form-step').forEach(s => s.classList.remove('active'));
+    document.getElementById('progressWrap').innerHTML = '';
+    document.getElementById('successScreen').classList.add('active');
+
+    const map = {
+      connect: { title: 'Community & WhatsApp access', body: 'Your invite to the Manifest X community and WhatsApp group is coming within 24 hours.' },
+      collaborate: { title: 'VIP Day confirmation', body: "Miro's team will reach out within 24 hours to confirm your date and logistics." },
+      cocreate: { title: 'Brand kickoff call booked', body: 'Your Founding Engineer will schedule a brand kickoff call within 48 hours to review your assets and begin building.' },
+      retreat: { title: 'Retreat logistics incoming', body: 'You\'ll receive detailed travel information, packing list, and retreat itinerary within 48 hours. See you in Thailand. 🌏' }
+    };
+    const ns = map[currentLevel] || map.connect;
+    document.getElementById('nextStep3').innerHTML = `<div class="ns-num">3</div><div class="ns-text"><strong>${ns.title}</strong>${ns.body}</div>`;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  renderProgress(1);
+</script>
+</body>
+</html>

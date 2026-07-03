@@ -1,0 +1,14 @@
+# Netlify build config for git-connected deploys.
+# Production builds run `npm install` (so @netlify/blobs is available and the
+# Blobs context is auto-injected — which fixes the leaderboard + rate limiter).
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# When connected to git:
+#   master  -> production (manifestxmastermind.com)
+#   develop -> branch deploy (staging URL) for previewing before live

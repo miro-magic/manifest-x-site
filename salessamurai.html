@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sales Samurai">
+<title>Sales Samurai — Enrollment Mastery</title>
+<link rel="manifest" href="/salessamurai.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black:    #0a0a0a;
+    --surface:  #111111;
+    --surface2: #161616;
+    --border:   #1e1e1e;
+    --border2:  #282828;
+    --gold:     #c9a84c;
+    --gold-l:   #e4c97e;
+    --gold-d:   #9a7a2e;
+    --gold-glow: rgba(201,168,76,.18);
+    --blood:    #8B0000;
+    --blood-l:  #C41E3A;
+    --white:    #f5f0e8;
+    --muted:    #555;
+    --muted-l:  #888;
+    --radius:   13px;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .screen {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .screen.hidden { opacity: 0; pointer-events: none; transform: translateX(16px); }
+
+  /* Sacred geometry icons — stroke/fill inherit through <use> shadow DOM */
+  .sg-icon {
+    display: block;
+    stroke: var(--gold);
+    fill: none;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* ══════════════════════════════════════════
+     ONBOARD
+  ══════════════════════════════════════════ */
+  #onboard {
+    background:
+      radial-gradient(ellipse at 50% -10%, rgba(201,168,76,.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 50% 110%, rgba(139,0,0,.08) 0%, transparent 50%),
+      var(--black);
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    overflow-y: auto;
+  }
+
+  .onboard-card {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .onboard-avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 0 0 6px rgba(201,168,76,.08), 0 0 40px rgba(201,168,76,.25);
+    margin-bottom: 20px;
+  }
+
+  .onboard-avatar-fallback {
+    background: #111;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .onboard-wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 900;
+    letter-spacing: .14em;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .onboard-tagline {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted-l);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  .onboard-label {
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted-l);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+
+  .onboard-input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    color: var(--white);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .onboard-input:focus {
+    border-color: rgba(201,168,76,.5);
+    box-shadow: 0 0 0 3px rgba(201,168,76,.08);
+  }
+
+  .onboard-input::placeholder { color: var(--muted); }
+  .onboard-input.invalid { border-color: rgba(196,30,58,.6); }
+
+  /* Persona picker */
+  .persona-label {
+    font-size: .68rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted-l); text-align: center; margin: 6px 0 12px;
+  }
+  .persona-picker { display: flex; gap: 12px; width: 100%; margin-bottom: 22px; }
+  .persona-choice {
+    flex: 1; background: var(--surface); border: 1px solid var(--border2); border-radius: 14px;
+    padding: 14px 10px 12px; cursor: pointer; display: flex; flex-direction: column;
+    align-items: center; gap: 6px; font-family: inherit;
+    transition: border-color .2s, background .2s, transform .15s;
+  }
+  .persona-choice:hover { transform: translateY(-2px); border-color: rgba(201,168,76,.4); }
+  .persona-choice.selected {
+    border-color: var(--gold); background: rgba(201,168,76,.06);
+    box-shadow: 0 0 0 1px var(--gold), 0 0 22px rgba(201,168,76,.18);
+  }
+  .persona-portrait {
+    position: relative; width: 64px; height: 64px; border-radius: 50%;
+    overflow: hidden; border: 2px solid var(--border2);
+  }
+  .persona-choice.selected .persona-portrait { border-color: var(--gold); }
+  .persona-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .persona-fallback { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; background: #111; }
+  .persona-choice-name { font-size: .82rem; font-weight: 600; color: var(--white); }
+  .persona-choice-sub { font-size: .63rem; color: var(--muted-l); letter-spacing: .04em; }
+
+  /* Switch-sensei link on home */
+  .switch-sensei {
+    background: none; border: none; cursor: pointer; font-family: inherit;
+    font-size: .68rem; letter-spacing: .06em; color: var(--muted-l);
+    padding: 4px 8px; border-radius: 6px; transition: color .2s, background .2s;
+  }
+  .switch-sensei:hover { color: var(--gold); background: var(--gold-glow); }
+  .persona-name-line {
+    font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold-l); text-align: center; margin-bottom: 4px;
+  }
+
+  .onboard-cta {
+    width: 100%;
+    padding: 14px;
+    border-radius: var(--radius);
+    border: none;
+    background: linear-gradient(135deg, var(--gold-d), var(--gold), var(--gold-l));
+    color: #0a0a0a;
+    font-size: .92rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: all .2s;
+    box-shadow: 0 4px 20px rgba(201,168,76,.28);
+    margin: 4px 0 16px;
+  }
+
+  .onboard-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 28px rgba(201,168,76,.4);
+  }
+
+  .onboard-error {
+    width: 100%;
+    text-align: center;
+    font-size: .78rem;
+    color: #ff7878;
+    background: rgba(139,0,0,.14);
+    border: 1px solid rgba(196,30,58,.35);
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+  }
+
+  .onboard-note {
+    font-size: .7rem;
+    color: var(--muted);
+    text-align: center;
+    letter-spacing: .04em;
+    line-height: 1.6;
+  }
+
+  /* ══════════════════════════════════════════
+     HOME
+  ══════════════════════════════════════════ */
+  #home {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(201,168,76,.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 100%, rgba(139,0,0,.05) 0%, transparent 50%),
+      var(--black);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .home-inner {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 24px 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .welcome-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .welcome-greeting {
+    font-size: .8rem;
+    color: var(--muted-l);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .welcome-greeting strong { color: var(--white); font-weight: 600; }
+
+  .belt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .64rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    color: var(--muted-l);
+  }
+
+  .belt-chip .belt-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .signout-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: .72rem;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: .05em;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: color .2s, background .2s;
+  }
+
+  .signout-btn:hover { color: var(--gold); background: var(--gold-glow); }
+
+  .ss-avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    object-fit: cover;
+    box-shadow: 0 0 0 6px rgba(201,168,76,.07), 0 0 40px rgba(201,168,76,.2);
+    margin-bottom: 18px;
+  }
+
+  .ss-avatar-fallback {
+    background: #111;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ss-wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.55rem, 5vw, 1.9rem);
+    font-weight: 900;
+    letter-spacing: .14em;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 4px;
+  }
+
+  .ss-tagline {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted-l);
+    text-align: center;
+    margin-bottom: 22px;
+  }
+
+  /* ── MASTERY CARD ── */
+  .mastery-card {
+    width: 100%;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(201,168,76,.06) 0%, transparent 60%),
+      var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px 16px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mastery-geometry {
+    position: absolute;
+    right: -30px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .06;
+    pointer-events: none;
+  }
+
+  .mastery-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .mastery-belt-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    color: var(--white);
+  }
+
+  .mastery-belt-band {
+    width: 34px;
+    height: 12px;
+    border-radius: 3px;
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: 0 1px 6px rgba(0,0,0,.5);
+  }
+
+  .mastery-belt-band::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,.35);
+    border-radius: 1px;
+  }
+
+  .mastery-xp {
+    font-size: .74rem;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: .06em;
+  }
+
+  .mastery-track {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,.06);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .mastery-progress {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--gold-d), var(--gold), var(--gold-l));
+    box-shadow: 0 0 10px rgba(201,168,76,.5);
+    transition: width .8s cubic-bezier(.22,1,.36,1);
+  }
+
+  .mastery-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: .68rem;
+    color: var(--muted-l);
+    letter-spacing: .04em;
+  }
+
+  .mastery-footer .next-belt { color: var(--muted); }
+
+  .mastery-crown {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: .66rem;
+    line-height: 1.4;
+    letter-spacing: .02em;
+    color: var(--muted-l);
+  }
+
+  .mastery-crown .crown-glyph {
+    font-size: 1rem;
+    color: var(--gold);
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 6px rgba(201,168,76,.5));
+  }
+
+  .mastery-invite {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: .66rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .mastery-invite .invite-code {
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--gold-l);
+    background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.28);
+    border-radius: 6px;
+    padding: 3px 9px;
+  }
+
+  .tier-badge {
+    font-size: .58rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tier-badge.tier-paid {
+    color: #0a0a0a;
+    background: linear-gradient(135deg, var(--gold-d), var(--gold-l));
+  }
+
+  .tier-badge.tier-free {
+    color: var(--muted-l);
+    background: var(--surface);
+    border: 1px solid var(--border2);
+  }
+
+  .tier-badge.tier-pending {
+    color: var(--gold-l);
+    background: rgba(201,168,76,.08);
+    border: 1px solid rgba(201,168,76,.3);
+  }
+
+  .ss-creed {
+    font-size: .68rem;
+    letter-spacing: .14em;
+    color: var(--muted-l);
+    text-align: center;
+    margin-bottom: 22px;
+    margin-top: -14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .ss-creed .creed-seal {
+    color: var(--gold);
+    font-size: .82rem;
+    letter-spacing: .1em;
+  }
+
+  /* Recent sessions */
+  /* ── THE DOJO BOARD ── */
+  .dojo-board { width: 100%; margin-bottom: 24px; }
+  .db-head { text-align: center; margin-bottom: 12px; }
+  .db-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; letter-spacing: .1em; color: var(--gold); display: block; }
+  .db-motto { font-size: .66rem; color: var(--muted-l); font-style: italic; letter-spacing: .02em; }
+  .db-chips { display: flex; gap: 6px; justify-content: center; margin-bottom: 14px; }
+  .db-chip {
+    font-family: inherit; font-size: .64rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--muted-l); background: none; border: 1px solid var(--border2); border-radius: 999px;
+    padding: 5px 13px; cursor: pointer; transition: all .2s;
+  }
+  .db-chip:hover { border-color: rgba(201,168,76,.4); color: var(--white); }
+  .db-chip.active { color: #0d0d14; font-weight: 700; border-color: transparent; background: linear-gradient(135deg, var(--gold-d), var(--gold-l)); }
+
+  .db-hero {
+    background: radial-gradient(ellipse at 100% 0%, rgba(201,168,76,.08), transparent 60%), var(--surface2);
+    border: 1px solid rgba(201,168,76,.3); border-radius: 14px; padding: 13px 15px; margin-bottom: 14px;
+  }
+  .db-hero-top { display: flex; align-items: center; justify-content: space-between; }
+  .db-hero-label { font-size: .58rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-l); }
+  .db-hero-belt { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; margin-top: 2px; }
+  .db-hero-xp { font-size: 1.1rem; font-weight: 700; color: var(--gold-l); text-align: right; }
+  .db-hero-mo { font-size: .64rem; color: #57c07a; text-align: right; }
+  .db-hero-you { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border); font-size: .7rem; color: var(--muted-l); }
+  .db-hero-you b { color: var(--gold-l); font-weight: 600; }
+  .db-hero-nudge { font-size: .74rem; color: var(--muted-l); text-align: center; padding: 4px 0; }
+  .db-hero-nudge a { color: var(--gold-l); cursor: pointer; }
+
+  .db-section-label { font-size: .58rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 2px 8px; }
+  .db-row { display: flex; align-items: center; gap: 11px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 6px; }
+  .db-row.you { background: rgba(201,168,76,.06); border-color: rgba(201,168,76,.4); }
+  .db-rank { width: 16px; text-align: center; font-size: .72rem; color: var(--muted-l); flex-shrink: 0; }
+  .db-row.you .db-rank { color: var(--gold-l); font-weight: 700; }
+  .db-info { flex: 1; min-width: 0; }
+  .db-name { font-size: .82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .db-row.you .db-name { color: var(--gold-l); }
+  .db-master { font-size: .54rem; color: var(--gold); letter-spacing: .06em; }
+  .db-up { color: #57c07a; font-size: .58rem; }
+  .db-belt-wrap { position: relative; height: 11px; border-radius: 3px; margin-top: 4px; }
+  .db-stripe { position: absolute; top: 2px; width: 3px; height: 7px; border-radius: 1px; }
+  .db-tag { font-size: .74rem; color: var(--muted-l); flex-shrink: 0; }
+  .db-gain { font-size: .82rem; font-weight: 700; color: var(--gold-l); flex-shrink: 0; }
+  .db-dots { text-align: center; color: #3a3a3a; font-size: .7rem; padding: 1px; }
+
+  .db-collective { margin-top: 14px; background: var(--surface); border: 1px solid rgba(201,168,76,.2); border-radius: 12px; padding: 12px 14px; }
+  .db-col-top { display: flex; justify-content: space-between; font-size: .64rem; color: var(--muted-l); letter-spacing: .04em; }
+  .db-col-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.06); margin: 8px 0 6px; overflow: hidden; }
+  .db-col-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold-d), var(--gold-l)); transition: width .8s cubic-bezier(.22,1,.36,1); }
+  .db-col-bot { display: flex; justify-content: space-between; font-size: .64rem; }
+  .db-col-bot .db-col-xp { color: var(--gold-l); font-weight: 600; }
+  .db-foot { text-align: center; font-size: .62rem; color: var(--muted); margin-top: 12px; line-height: 1.5; font-style: italic; }
+
+  .recent-wrap { width: 100%; margin-bottom: 22px; }
+
+  .recent-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .recent-header-label {
+    font-size: .65rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .recent-header-line { flex: 1; height: 1px; background: var(--border); }
+
+  .session-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+    transition: border-color .2s, background .2s, transform .15s;
+  }
+
+  .session-card:last-child { margin-bottom: 0; }
+
+  .session-card:hover {
+    border-color: rgba(201,168,76,.28);
+    background: rgba(201,168,76,.04);
+    transform: translateX(2px);
+  }
+
+  .session-icon { flex-shrink: 0; opacity: .85; width: 22px; height: 22px; }
+  .session-icon svg { width: 22px; height: 22px; }
+
+  .session-info { flex: 1; min-width: 0; }
+
+  .session-name {
+    font-size: .84rem;
+    font-weight: 600;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+    margin-bottom: 1px;
+  }
+
+  .session-meta { font-size: .7rem; color: var(--muted-l); }
+
+  .session-arrow {
+    color: var(--gold);
+    font-size: .85rem;
+    flex-shrink: 0;
+    opacity: .7;
+    transition: opacity .2s, transform .2s;
+  }
+
+  .session-card:hover .session-arrow { opacity: 1; transform: translateX(2px); }
+
+  /* Flows */
+  .flows-label {
+    font-size: .65rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .flows-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .flow-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 14px 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .flow-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,.12) 0%, transparent 70%);
+    transition: opacity .2s;
+  }
+
+  .flow-btn:hover { border-color: rgba(201,168,76,.35); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+  .flow-btn:hover::after { opacity: 1; }
+  .flow-btn:active { transform: translateY(0) scale(.98); }
+
+  .flow-btn .flow-icon { position: relative; width: 28px; height: 28px; }
+  .flow-btn .flow-icon svg { width: 28px; height: 28px; }
+
+  .flow-btn .flow-name {
+    font-size: .81rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .flow-btn .flow-desc {
+    font-size: .7rem;
+    color: var(--muted-l);
+    line-height: 1.3;
+    position: relative;
+  }
+
+  .flow-btn.featured {
+    border-color: rgba(201,168,76,.2);
+    background: rgba(201,168,76,.03);
+  }
+
+  .flow-btn.featured .flow-name { color: var(--gold-l); }
+
+  .home-input-wrap {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .home-input-wrap:focus-within {
+    border-color: rgba(201,168,76,.4);
+    box-shadow: 0 0 0 3px rgba(201,168,76,.07);
+  }
+
+  .home-input-wrap input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--white);
+    font-size: .93rem;
+    font-family: inherit;
+  }
+
+  .home-input-wrap input::placeholder { color: var(--muted); }
+
+  .home-send {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--gold);
+    font-size: 1.15rem;
+    padding: 0 4px;
+    line-height: 1;
+    transition: transform .2s;
+  }
+
+  .home-send:hover { transform: translateX(3px); }
+
+  /* ══════════════════════════════════════════
+     CHAT
+  ══════════════════════════════════════════ */
+  #chat { background: var(--black); display: flex; flex-direction: column; }
+
+  .chat-header {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .back-btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: .82rem;
+    cursor: pointer;
+    padding: 6px 0;
+    font-family: inherit;
+    letter-spacing: .05em;
+    flex-shrink: 0;
+    transition: opacity .2s;
+  }
+
+  .back-btn:hover { opacity: .75; }
+
+  .chat-flow-name {
+    flex: 1;
+    text-align: center;
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--muted-l);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .chat-xp {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--muted-l);
+    flex-shrink: 0;
+  }
+
+  .chat-xp .belt-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+  .new-btn {
+    background: none;
+    border: 1px solid var(--border2);
+    border-radius: 6px;
+    color: var(--muted-l);
+    font-size: .76rem;
+    cursor: pointer;
+    padding: 5px 10px;
+    font-family: inherit;
+    flex-shrink: 0;
+    transition: border-color .2s, color .2s;
+  }
+
+  .new-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+  .messages-wrap { flex: 1; display: flex; flex-direction: column; position: relative; min-height: 0; }
+
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+    scroll-behavior: smooth;
+  }
+
+  .msg { display: flex; gap: 10px; animation: fadeUp .22s ease; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .msg.user { flex-direction: row-reverse; }
+
+  .msg-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(201,168,76,.4);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #111;
+    margin-top: 3px;
+  }
+
+  .msg-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+  .msg-avatar.user-avatar {
+    background: rgba(201,168,76,.12);
+    border-color: rgba(201,168,76,.25);
+    font-size: .65rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: .03em;
+  }
+
+  .msg-bubble {
+    max-width: min(80%, 460px);
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-size: .91rem;
+    line-height: 1.68;
+    white-space: pre-wrap;
+  }
+
+  .msg.assistant .msg-bubble {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px 14px 14px 14px;
+    color: var(--white);
+  }
+
+  .msg.user .msg-bubble {
+    background: rgba(201,168,76,.1);
+    border: 1px solid rgba(201,168,76,.18);
+    border-radius: 14px 4px 14px 14px;
+    color: var(--white);
+  }
+
+  .msg-bubble p { margin: 0; }
+  .msg-bubble p + p { margin-top: 10px; }
+
+  .matter-tag {
+    display: inline-block;
+    background: rgba(139,0,0,.28);
+    border: 1px solid rgba(196,30,58,.35);
+    color: #ff7878;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    padding: 2px 7px;
+    margin-bottom: 7px;
+  }
+
+  .typing { display: flex; align-items: center; gap: 10px; animation: fadeUp .22s ease; }
+
+  .typing-dots {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 4px 14px 14px 14px;
+  }
+
+  .typing-dots span {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: .35;
+    animation: dot 1.3s infinite ease-in-out;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: .2s; }
+  .typing-dots span:nth-child(3) { animation-delay: .4s; }
+
+  @keyframes dot {
+    0%, 80%, 100% { opacity: .35; transform: scale(.8); }
+    40% { opacity: 1; transform: scale(1.1); }
+  }
+
+  /* XP toast */
+  .xp-toast {
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    background: rgba(201,168,76,.14);
+    border: 1px solid rgba(201,168,76,.4);
+    color: var(--gold-l);
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    padding: 6px 13px;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(8px);
+    backdrop-filter: blur(6px);
+  }
+
+  .xp-toast.show { animation: xpFloat 1.6s cubic-bezier(.22,1,.36,1) forwards; }
+
+  @keyframes xpFloat {
+    0%   { opacity: 0; transform: translateY(10px) scale(.9); }
+    18%  { opacity: 1; transform: translateY(0) scale(1.05); }
+    30%  { transform: translateY(-2px) scale(1); }
+    75%  { opacity: 1; transform: translateY(-14px); }
+    100% { opacity: 0; transform: translateY(-26px); }
+  }
+
+  .input-bar {
+    flex-shrink: 0;
+    padding: 10px 14px max(10px, env(safe-area-inset-bottom));
+    background: rgba(10,10,10,.97);
+    border-top: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .voice-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border2);
+    background: var(--surface);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+  }
+
+  .voice-btn svg { width: 19px; height: 19px; stroke: var(--muted-l); transition: stroke .2s; }
+  .voice-btn:hover svg { stroke: var(--white); }
+
+  .voice-btn.listening {
+    border-color: var(--blood-l);
+    background: rgba(139,0,0,.2);
+    animation: pulse-red 1s infinite;
+  }
+
+  .voice-btn.listening svg { stroke: var(--blood-l); }
+
+  @keyframes pulse-red {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(196,30,58,.4); }
+    50% { box-shadow: 0 0 0 7px rgba(196,30,58,0); }
+  }
+
+  .chat-textarea {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: 11px;
+    padding: 11px 13px;
+    color: var(--white);
+    font-size: .91rem;
+    font-family: inherit;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+    max-height: 120px;
+    min-height: 42px;
+    overflow-y: auto;
+    transition: border-color .2s, box-shadow .2s;
+  }
+
+  .chat-textarea:focus {
+    border-color: rgba(201,168,76,.4);
+    box-shadow: 0 0 0 3px rgba(201,168,76,.07);
+  }
+
+  .chat-textarea::placeholder { color: var(--muted); }
+
+  .send-btn {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--gold-d), var(--gold));
+    color: var(--black);
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s;
+    box-shadow: 0 3px 14px rgba(201,168,76,.28);
+  }
+
+  .send-btn:hover { transform: scale(1.06); box-shadow: 0 5px 20px rgba(201,168,76,.4); }
+  .send-btn:active { transform: scale(.94); }
+  .send-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* ══════════════════════════════════════════
+     LEVEL-UP CEREMONY
+  ══════════════════════════════════════════ */
+  #levelup {
+    position: fixed; inset: 0;
+    z-index: 100;
+    background: rgba(5,5,5,.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+    opacity: 1;
+    transition: opacity .3s ease;
+  }
+
+  #levelup.gone { opacity: 0; pointer-events: none; visibility: hidden; }
+
+  .levelup-rings {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .levelup-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    opacity: 0;
+  }
+
+  #levelup:not(.gone) .levelup-ring { animation: ringExpand 2.2s cubic-bezier(.22,1,.36,1) infinite; }
+  #levelup:not(.gone) .levelup-ring:nth-child(2) { animation-delay: .5s; }
+  #levelup:not(.gone) .levelup-ring:nth-child(3) { animation-delay: 1s; }
+
+  @keyframes ringExpand {
+    0%   { transform: scale(.55); opacity: 0; }
+    15%  { opacity: .7; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  .levelup-belt {
+    width: 110px;
+    height: 30px;
+    border-radius: 6px;
+    position: relative;
+    box-shadow: 0 4px 30px rgba(0,0,0,.6);
+    animation: beltReveal .8s cubic-bezier(.22,1,.36,1);
+  }
+
+  .levelup-belt::after {
+    content: '';
+    position: absolute;
+    left: 50%; top: 0; bottom: 0;
+    width: 14px;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,.35);
+    border-radius: 2px;
+  }
+
+  @keyframes beltReveal {
+    0%   { transform: scale(.4) rotate(-6deg); opacity: 0; }
+    60%  { transform: scale(1.12) rotate(1deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  .levelup-eyebrow {
+    font-size: .68rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: var(--muted-l);
+    margin-bottom: 10px;
+    animation: fadeUp .6s ease .3s backwards;
+  }
+
+  .levelup-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: .1em;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 12px;
+    animation: fadeUp .6s ease .45s backwards;
+  }
+
+  .levelup-sub {
+    font-size: .88rem;
+    color: var(--muted-l);
+    text-align: center;
+    max-width: 300px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+    animation: fadeUp .6s ease .6s backwards;
+  }
+
+  .levelup-cta {
+    padding: 13px 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(201,168,76,.5);
+    background: rgba(201,168,76,.1);
+    color: var(--gold-l);
+    font-size: .82rem;
+    font-weight: 700;
+    font-family: inherit;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .2s;
+    animation: fadeUp .6s ease .75s backwards;
+  }
+
+  .levelup-cta:hover { background: rgba(201,168,76,.2); transform: translateY(-1px); }
+
+  @media (min-width: 680px) {
+    #chat {
+      max-width: 640px;
+      margin: 0 auto;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- Sacred geometry icon library -->
+<svg class="sg-icon" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Enso + center dot — Call Debrief (reflection) -->
+    <g id="sg-enso-dot">
+      <path d="M24.2 8.6 A11 11 0 1 0 27 15.4"/>
+      <circle cx="16" cy="16" r="2" fill="#c9a84c" stroke="none"/>
+    </g>
+    <!-- Mountain triangle in circle — Pre-Call Ritual (grounding) -->
+    <g id="sg-mountain">
+      <circle cx="16" cy="16" r="12.5"/>
+      <path d="M16 9.5 L23 22.5 H9 Z"/>
+    </g>
+    <!-- Lotus — Unblock Resistance (opening) -->
+    <g id="sg-lotus">
+      <path d="M16 24.5 C13.4 21 13.4 14.5 16 9.5 C18.6 14.5 18.6 21 16 24.5 Z"/>
+      <path d="M16 24.5 C11.5 23.5 8.5 19.5 8.5 14.5 C12.3 16.2 15 19.8 16 24.5"/>
+      <path d="M16 24.5 C20.5 23.5 23.5 19.5 23.5 14.5 C19.7 16.2 17 19.8 16 24.5"/>
+    </g>
+    <!-- Crossed blades — Objection Aikido -->
+    <g id="sg-blades">
+      <path d="M8.5 23.5 L22 10 M22 10 L24.5 7.5 M22 10 L23.8 12"/>
+      <path d="M23.5 23.5 L10 10 M10 10 L7.5 7.5 M10 10 L8.2 12"/>
+      <circle cx="16" cy="16.8" r="1.4"/>
+    </g>
+    <!-- Vesica piscis — Role Play (two beings meet) -->
+    <g id="sg-vesica">
+      <circle cx="12.8" cy="16" r="7.6"/>
+      <circle cx="19.2" cy="16" r="7.6"/>
+    </g>
+    <!-- Open enso — Open Session -->
+    <g id="sg-enso">
+      <path d="M24.6 10.2 A11 11 0 1 0 26.8 17.6"/>
+    </g>
+    <!-- Concentric target — Know Your Person -->
+    <g id="sg-target">
+      <circle cx="16" cy="16" r="12"/>
+      <circle cx="16" cy="16" r="7"/>
+      <circle cx="16" cy="16" r="2.2" fill="#c9a84c" stroke="none"/>
+    </g>
+    <!-- Offering tray — Upload for Review -->
+    <g id="sg-offer">
+      <path d="M16 19.5 V8.5 M11.8 12.5 L16 8.5 L20.2 12.5"/>
+      <path d="M8 21.5 v3.5 h16 v-3.5"/>
+    </g>
+    <!-- Seed of life — avatar fallback / mastery watermark -->
+    <g id="sg-seed">
+      <circle cx="16" cy="16" r="5.4"/>
+      <circle cx="16" cy="10.6" r="5.4"/>
+      <circle cx="16" cy="21.4" r="5.4"/>
+      <circle cx="11.3" cy="13.3" r="5.4"/>
+      <circle cx="20.7" cy="13.3" r="5.4"/>
+      <circle cx="11.3" cy="18.7" r="5.4"/>
+      <circle cx="20.7" cy="18.7" r="5.4"/>
+    </g>
+    <!-- Mic -->
+    <g id="sg-mic">
+      <rect x="12.8" y="6.5" width="6.4" height="11.5" rx="3.2"/>
+      <path d="M9 14.5 a7 7 0 0 0 14 0 M16 21.5 v4"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ═══════════════════ ONBOARD ═══════════════════ -->
+<div id="onboard" class="screen">
+  <div class="onboard-card">
+    <div class="onboard-wordmark">SALES SAMURAI</div>
+    <div class="onboard-tagline">Enrollment Mastery Coach</div>
+
+    <div class="persona-label">Choose your sensei</div>
+    <div class="persona-picker">
+      <button type="button" class="persona-choice selected" id="pc-samurai" onclick="pickPersona('samurai')">
+        <span class="persona-portrait">
+          <img src="/sales-samurai-character.png" alt="The Samurai" onerror="this.style.display='none';this.parentNode.querySelector('.persona-fallback').style.display='flex';">
+          <span class="persona-fallback"><svg class="sg-icon" width="32" height="32" viewBox="0 0 32 32"><use href="#sg-enso-dot"/></svg></span>
+        </span>
+        <span class="persona-choice-name">The Samurai</span>
+        <span class="persona-choice-sub">Warrior-philosopher</span>
+      </button>
+      <button type="button" class="persona-choice" id="pc-onna" onclick="pickPersona('onna')">
+        <span class="persona-portrait">
+          <img src="/sales-samurai-onna.jpg" alt="The Onna-Musha" onerror="this.style.display='none';this.parentNode.querySelector('.persona-fallback').style.display='flex';">
+          <span class="persona-fallback"><svg class="sg-icon" width="32" height="32" viewBox="0 0 32 32"><use href="#sg-lotus"/></svg></span>
+        </span>
+        <span class="persona-choice-name">The Onna-Musha</span>
+        <span class="persona-choice-sub">Warrior Queen</span>
+      </button>
+    </div>
+
+    <div class="onboard-label">Enter the Dojo</div>
+    <input
+      type="text"
+      id="onboard-name"
+      class="onboard-input"
+      placeholder="Your first name"
+      autocomplete="given-name"
+    >
+    <input
+      type="email"
+      id="onboard-email"
+      class="onboard-input"
+      placeholder="Your email"
+      autocomplete="email"
+    >
+    <input
+      type="text"
+      id="onboard-code"
+      class="onboard-input"
+      placeholder="Dojo access code"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+    >
+    <input
+      type="text"
+      id="onboard-referrer"
+      class="onboard-input"
+      placeholder="Invited by (code) — optional"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      onkeydown="if(event.key==='Enter')onboardSubmit()"
+    >
+    <div id="onboard-error" class="onboard-error hidden"></div>
+    <button class="onboard-cta" id="onboard-cta" onclick="onboardSubmit()">Begin Training</button>
+    <div class="onboard-note">Members only. Your access code sets your rank access —<br>ask Miro for the code if you don't have one yet.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════ HOME ═══════════════════ -->
+<div id="home" class="screen hidden">
+  <div class="home-inner">
+
+    <div class="welcome-bar" id="welcome-bar" style="display:none">
+      <span class="welcome-greeting">
+        <strong id="welcome-name-text"></strong>
+        <span class="belt-chip" id="home-belt-chip"><span class="belt-dot"></span><span class="belt-chip-label"></span></span>
+        <span class="tier-badge tier-free" id="tier-badge">FREE · THIS DEVICE</span>
+      </span>
+      <button class="signout-btn" onclick="signOut()">Sign out</button>
+    </div>
+
+    <img
+      src="/sales-samurai-character.png"
+      alt="Sales Samurai"
+      class="ss-avatar"
+      id="ss-avatar-img"
+      onerror="this.style.display='none'; document.getElementById('ss-fallback').style.display='flex';"
+    >
+    <div id="ss-fallback" class="ss-avatar ss-avatar-fallback">
+      <svg class="sg-icon" width="46" height="46" viewBox="0 0 32 32"><use href="#sg-seed"/></svg>
+    </div>
+
+    <div class="ss-wordmark">SALES SAMURAI</div>
+    <div class="ss-tagline">Enrollment Mastery Coach</div>
+    <div class="persona-name-line" id="persona-name-line">The Samurai</div>
+    <div class="ss-creed"><span class="creed-seal" id="creed-seal">佛心魔手</span> <span id="creed-text">Buddha Heart · Demon Hands</span></div>
+    <button class="switch-sensei" id="switch-sensei-btn" onclick="switchPersona()">⇄ Switch sensei</button>
+
+    <!-- MASTERY CARD -->
+    <div class="mastery-card">
+      <svg class="mastery-geometry sg-icon" width="150" height="150" viewBox="0 0 32 32"><use href="#sg-seed"/></svg>
+      <div class="mastery-header">
+        <div class="mastery-belt-name">
+          <span class="mastery-belt-band" id="mastery-band"></span>
+          <span id="mastery-belt-label">White Belt</span>
+        </div>
+        <span class="mastery-xp" id="mastery-xp">0 XP</span>
+      </div>
+      <div class="mastery-track">
+        <div class="mastery-progress" id="mastery-progress" style="width:0%"></div>
+      </div>
+      <div class="mastery-footer">
+        <span id="mastery-sessions">0 trainings completed</span>
+        <span class="next-belt" id="mastery-next">100 XP to Blue Belt</span>
+      </div>
+      <div class="mastery-crown">
+        <span class="crown-glyph">♛</span>
+        <span>THE CROWN — earned not by rising, but by lifting another to rise faster than you did</span>
+      </div>
+      <div class="mastery-invite">
+        <span>Your invite code</span>
+        <span class="invite-code" id="invite-code">SENSEI-—</span>
+      </div>
+    </div>
+
+    <!-- THE DOJO BOARD -->
+    <div class="dojo-board hidden" id="dojo-board">
+      <div class="db-head">
+        <span class="db-title">The Dojo Board</span>
+        <span class="db-motto">Your opponent is your training partner. Rise together.</span>
+      </div>
+      <div class="db-chips">
+        <button class="db-chip" data-view="week" onclick="setDojoView('week')">Week</button>
+        <button class="db-chip" data-view="sprint" onclick="setDojoView('sprint')">Sprint</button>
+        <button class="db-chip active" data-view="belt" onclick="setDojoView('belt')">Belt Rank</button>
+      </div>
+      <div class="db-body" id="db-body"></div>
+    </div>
+
+    <div class="recent-wrap hidden" id="recent-wrap">
+      <div class="recent-header">
+        <span class="recent-header-label">Continue Training</span>
+        <div class="recent-header-line"></div>
+      </div>
+      <div id="recent-sessions"></div>
+    </div>
+
+    <div class="flows-label">Choose Your Training</div>
+
+    <div class="flows-grid">
+      <button class="flow-btn featured" onclick="startFlow('debrief','sg-enso-dot','Call Debrief')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-enso-dot"/></svg></span>
+        <span class="flow-name">Debrief My Last Call</span>
+        <span class="flow-desc">MATTER Model diagnosis</span>
+      </button>
+      <button class="flow-btn featured" onclick="startFlow('pre-call','sg-mountain','Pre-Call Ritual')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-mountain"/></svg></span>
+        <span class="flow-name">Pre-Call Ritual</span>
+        <span class="flow-desc">Center before you serve</span>
+      </button>
+      <button class="flow-btn" onclick="startFlow('unblock','sg-lotus','Unblock Resistance')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-lotus"/></svg></span>
+        <span class="flow-name">Unblock My Resistance</span>
+        <span class="flow-desc">Your internal MATTER blocks</span>
+      </button>
+      <button class="flow-btn" onclick="startFlow('objection-aikido','sg-blades','Objection Aikido')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-blades"/></svg></span>
+        <span class="flow-name">Objection Aikido</span>
+        <span class="flow-desc">Exact words, right now</span>
+      </button>
+      <button class="flow-btn" onclick="startFlow('roleplay','sg-vesica','Role Play')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-vesica"/></svg></span>
+        <span class="flow-name">Role Play</span>
+        <span class="flow-desc">Practice with Jordan</span>
+      </button>
+      <button class="flow-btn" onclick="startFlow(null,'sg-enso','Open Session')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-enso"/></svg></span>
+        <span class="flow-name">Open Session</span>
+        <span class="flow-desc">Ask anything</span>
+      </button>
+      <button class="flow-btn featured" onclick="startFlow('know-your-person','sg-target','Know Your Person')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-target"/></svg></span>
+        <span class="flow-name">Know Your Person</span>
+        <span class="flow-desc">X → Y → Z call brief</span>
+      </button>
+      <button class="flow-btn" onclick="startFlow(null,'sg-offer','Upload Review')">
+        <span class="flow-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-offer"/></svg></span>
+        <span class="flow-name">Upload for Review</span>
+        <span class="flow-desc">Scripts, transcripts, notes</span>
+      </button>
+    </div>
+
+    <div class="home-input-wrap">
+      <input
+        type="text"
+        id="home-input"
+        placeholder="Or ask anything…"
+        onkeydown="if(event.key==='Enter')sendFromHome()"
+      >
+      <button class="home-send" onclick="sendFromHome()">→</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════ CHAT ═══════════════════ -->
+<div id="chat" class="screen hidden">
+
+  <div class="chat-header">
+    <button class="back-btn" onclick="goHome()">← Dojo</button>
+    <div class="chat-flow-name" id="chat-title">Sales Samurai</div>
+    <span class="chat-xp"><span class="belt-dot" id="chat-belt-dot"></span><span id="chat-xp-label">0 XP</span></span>
+    <button class="new-btn" onclick="newChat()">New</button>
+  </div>
+
+  <div class="messages-wrap">
+    <div class="messages" id="messages"></div>
+    <div class="xp-toast" id="xp-toast">+10 XP</div>
+  </div>
+
+  <div class="input-bar">
+    <button class="voice-btn" id="voice-btn" onclick="toggleVoice()" title="Voice input">
+      <svg class="sg-icon" viewBox="0 0 32 32"><use href="#sg-mic"/></svg>
+    </button>
+    <textarea
+      class="chat-textarea"
+      id="chat-input"
+      placeholder="Type or tap mic…"
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="send-btn" id="send-btn" onclick="sendMessage()">
+      <svg width="16" height="16" viewBox="0 0 32 32" fill="none">
+        <path d="M7 16 H24 M24 16 L18 10 M24 16 L18 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+</div>
+
+<!-- ═══════════════════ LEVEL-UP CEREMONY ═══════════════════ -->
+<div id="levelup" class="gone">
+  <div class="levelup-rings">
+    <div class="levelup-ring"></div>
+    <div class="levelup-ring"></div>
+    <div class="levelup-ring"></div>
+    <div class="levelup-belt" id="levelup-belt"></div>
+  </div>
+  <div class="levelup-eyebrow">Rank Achieved</div>
+  <div class="levelup-title" id="levelup-title">Blue Belt</div>
+  <div class="levelup-sub" id="levelup-sub">Your dedication is showing. The path continues.</div>
+  <button class="levelup-cta" onclick="closeLevelUp()">Continue Training</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════
+// App token — pairs with the server-side origin allowlist + payload caps to
+// block endpoint scanners. Not a secret (static site); it raises the bar.
+const SS_TOKEN = 'ss_pk_m9Xq2Kv7Rn4Tb8Wc3Fj6Ld5Hs0Gz';
+
+let history = [];
+let currentFlow = null;
+let currentFlowLabel = 'Open Session';
+let currentFlowIcon = 'sg-enso';
+let sessionId = null;
+let sessionCompleted = false;
+let isWaiting = false;
+let recognition = null;
+let isListening = false;
+let currentUser = null;
+
+// ═══════════════════════════════════════════════
+//  PERSONAS — same engine, two senseis
+// ═══════════════════════════════════════════════
+const PERSONAS = {
+  samurai: { key: 'samurai', name: 'The Samurai',  sub: 'Warrior-philosopher', img: '/sales-samurai-character.png', fallback: 'sg-enso-dot', creedSeal: '佛心魔手', creed: 'Buddha Heart · Demon Hands' },
+  onna:    { key: 'onna',    name: 'The Onna-Musha', sub: 'Warrior Queen',     img: '/sales-samurai-onna.jpg',       fallback: 'sg-lotus',    creedSeal: '柔中有剛', creed: 'The Velvet Sword' },
+};
+let selectedPersona = 'samurai'; // onboard picker selection
+function activePersona() { return (currentUser && PERSONAS[currentUser.persona]) ? currentUser.persona : 'samurai'; }
+function personaImg() { return PERSONAS[activePersona()].img; }
+function personaFallback() { return PERSONAS[activePersona()].fallback; }
+
+// ═══════════════════════════════════════════════
+//  BELT / XP SYSTEM
+// ═══════════════════════════════════════════════
+// Authentic BJJ progression (White→Blue→Purple→Brown→Black→Red grandmaster),
+// plus the brand-only Gold "transcendent" tier. The Crown sits above all of
+// these — it is NOT XP-gated (earned by paying it forward), handled separately.
+const BELTS = [
+  { name: 'White Belt',  color: '#ECE9E2', min: 0,     sub: 'Buddha heart, empty cup. Every master began exactly here.' },
+  { name: 'Blue Belt',   color: '#2F6FB0', min: 100,   sub: 'You feel the pattern now. The hands are learning the way.' },
+  { name: 'Purple Belt', color: '#6B4E9E', min: 400,   sub: 'Objections became invitations. The heart leads, the hands follow.' },
+  { name: 'Brown Belt',  color: '#6B4A2B', min: 1000,  sub: 'Craft. You serve before you sell — and they feel the difference.' },
+  { name: 'Black Belt',  color: '#1f1f22', min: 2500,  sub: 'Mastery is how you walk. Buddha heart, demon hands — one motion.' },
+  { name: 'Red Belt',    color: '#B01E28', min: 5000,  sub: 'Grandmaster. The rarest air in the dojo. Few ever breathe it.' },
+  { name: 'Gold Belt',   color: '#c9a84c', min: 10000, sub: 'Transcendent. You moved beyond the system itself.' },
+];
+
+let profile = { xp: 0, sessions: 0 };
+
+function beltIndexFor(xp) {
+  let idx = 0;
+  for (let i = 0; i < BELTS.length; i++) if (xp >= BELTS[i].min) idx = i;
+  return idx;
+}
+
+function loadProfile() {
+  try { profile = Object.assign({ xp: 0, sessions: 0 }, JSON.parse(localStorage.getItem('ss_profile') || '{}')); }
+  catch (e) { profile = { xp: 0, sessions: 0 }; }
+}
+
+function persistProfile() {
+  localStorage.setItem('ss_profile', JSON.stringify(profile));
+  scheduleSync();
+}
+
+// haptic feedback — Android Chrome supports vibrate; iOS no-ops gracefully
+function haptic(pattern) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
+
+let xpToastTimer = null;
+
+function addXP(amount, opts) {
+  const before = beltIndexFor(profile.xp);
+  profile.xp += amount;
+  const after = beltIndexFor(profile.xp);
+  persistProfile();
+  renderMastery();
+
+  const toast = document.getElementById('xp-toast');
+  if (toast) {
+    toast.textContent = (opts && opts.label) ? `+${amount} XP · ${opts.label}` : `+${amount} XP`;
+    toast.classList.remove('show');
+    void toast.offsetWidth; // restart animation
+    toast.classList.add('show');
+    clearTimeout(xpToastTimer);
+    xpToastTimer = setTimeout(() => toast.classList.remove('show'), 1700);
+  }
+
+  haptic(amount >= 30 ? [20, 40, 20] : 12);
+
+  if (after > before) showLevelUp(after);
+}
+
+function showLevelUp(beltIdx) {
+  const belt = BELTS[beltIdx];
+  document.getElementById('levelup-belt').style.background =
+    `linear-gradient(135deg, ${belt.color}, ${shade(belt.color, 1.25)})`;
+  document.getElementById('levelup-title').textContent = belt.name;
+  document.getElementById('levelup-title').style.color = belt.color === '#1f1f22' ? '#f5f0e8' : belt.color;
+  document.getElementById('levelup-sub').textContent = belt.sub;
+  document.getElementById('levelup').classList.remove('gone');
+  haptic([60, 80, 60, 80, 160]);
+}
+
+function closeLevelUp() {
+  document.getElementById('levelup').classList.add('gone');
+  haptic(15);
+  renderMastery();
+}
+
+function shade(hex, factor) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = Math.min(255, Math.round(((n >> 16) & 255) * factor));
+  const g = Math.min(255, Math.round(((n >> 8) & 255) * factor));
+  const b = Math.min(255, Math.round((n & 255) * factor));
+  return `rgb(${r},${g},${b})`;
+}
+
+function renderMastery() {
+  const idx = beltIndexFor(profile.xp);
+  const belt = BELTS[idx];
+  const next = BELTS[idx + 1];
+
+  const band = document.getElementById('mastery-band');
+  if (band) band.style.background = `linear-gradient(135deg, ${belt.color}, ${shade(belt.color, 1.2)})`;
+
+  const label = document.getElementById('mastery-belt-label');
+  if (label) label.textContent = belt.name;
+
+  const xpEl = document.getElementById('mastery-xp');
+  if (xpEl) xpEl.textContent = `${profile.xp} XP`;
+
+  const prog = document.getElementById('mastery-progress');
+  if (prog) {
+    const pct = next
+      ? Math.min(100, Math.round(((profile.xp - belt.min) / (next.min - belt.min)) * 100))
+      : 100;
+    prog.style.width = pct + '%';
+  }
+
+  const sess = document.getElementById('mastery-sessions');
+  if (sess) sess.textContent = `${profile.sessions} training${profile.sessions !== 1 ? 's' : ''} completed`;
+
+  const nextEl = document.getElementById('mastery-next');
+  if (nextEl) nextEl.textContent = next ? `${next.min - profile.xp} XP to ${next.name}` : 'Gold reached — now the Crown';
+
+  document.querySelectorAll('#home-belt-chip .belt-dot, #chat-belt-dot').forEach(d => {
+    d.style.background = belt.color;
+    d.style.boxShadow = `0 0 6px ${belt.color}`;
+  });
+  const chipLabel = document.querySelector('#home-belt-chip .belt-chip-label');
+  if (chipLabel) chipLabel.textContent = belt.name;
+  const chatXp = document.getElementById('chat-xp-label');
+  if (chatXp) chatXp.textContent = `${profile.xp} XP`;
+}
+
+// ═══════════════════════════════════════════════
+//  MEMBER SYNC (GHL-backed via Netlify function)
+// ═══════════════════════════════════════════════
+let syncTimer = null;
+
+function scheduleSync() {
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncProfileToServer, 2500);
+}
+
+// Honest badge: only claims "SYNCED" when a save actually succeeds.
+function setSyncStatus(state) {
+  const el = document.getElementById('tier-badge');
+  if (!el || !currentUser) return;
+  if (currentUser.tier !== 'paid') {
+    el.textContent = 'FREE · THIS DEVICE';
+    el.className = 'tier-badge tier-free';
+    return;
+  }
+  const label = state === 'synced' ? 'MEMBER · SYNCED'
+    : state === 'saving' ? 'MEMBER · SAVING…'
+    : 'MEMBER · UNSAVED';
+  el.textContent = label;
+  el.className = 'tier-badge ' + (state === 'synced' ? 'tier-paid' : 'tier-pending');
+}
+
+async function syncProfileToServer() {
+  if (!currentUser || !currentUser.email) return;
+  if (currentUser.tier !== 'paid') return; // free tier = device-only, no server memory
+  setSyncStatus('saving');
+  try {
+    const res = await fetch('/.netlify/functions/sales-samurai-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-ss-token': SS_TOKEN },
+      body: JSON.stringify({
+        action: 'save',
+        email: currentUser.email,
+        name: currentUser.name,
+        profile: { xp: profile.xp, sessions: profile.sessions, updated: Date.now() },
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setSyncStatus(res.ok && data.saved ? 'synced' : 'offline'); // never claim synced unless the server confirmed it
+  } catch (e) {
+    setSyncStatus('offline'); // save genuinely failed — badge tells the truth
+  }
+}
+
+async function loadProfileFromServer() {
+  if (!currentUser || !currentUser.email) return;
+  if (currentUser.tier !== 'paid') return; // free tier = device-only
+  try {
+    const res = await fetch('/.netlify/functions/sales-samurai-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-ss-token': SS_TOKEN },
+      body: JSON.stringify({ action: 'load', email: currentUser.email }),
+    });
+    const data = await res.json();
+    if (data && data.found && data.profile) {
+      // Server wins only when it has more progress (protects local-first play)
+      if ((data.profile.xp || 0) > profile.xp) {
+        profile.xp = data.profile.xp || 0;
+        profile.sessions = Math.max(profile.sessions, data.profile.sessions || 0);
+        localStorage.setItem('ss_profile', JSON.stringify(profile));
+        renderMastery();
+      }
+    }
+  } catch (e) { /* offline is fine */ }
+}
+
+// ═══════════════════════════════════════════════
+//  SIGN-IN
+// ═══════════════════════════════════════════════
+// Personal invite code, derived from email (members share it to refer others)
+function inviteCode(email) {
+  let h = 0;
+  for (const c of (email || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return 'SENSEI-' + h.toString(36).toUpperCase().slice(0, 5);
+}
+
+// Onboard persona picker
+function pickPersona(p) {
+  if (!PERSONAS[p]) return;
+  selectedPersona = p;
+  document.querySelectorAll('.persona-choice').forEach(el => el.classList.remove('selected'));
+  const btn = document.getElementById('pc-' + p);
+  if (btn) btn.classList.add('selected');
+  haptic(12);
+}
+
+// Switch sensei from the home screen (keeps XP/belts/membership — only voice + face change)
+function switchPersona() {
+  if (!currentUser) return;
+  currentUser.persona = activePersona() === 'onna' ? 'samurai' : 'onna';
+  localStorage.setItem('ss_user', JSON.stringify(currentUser));
+  haptic(15);
+  showHomeScreen();
+}
+
+function initApp() {
+  loadProfile();
+  const stored = localStorage.getItem('ss_user');
+  if (stored) {
+    try { currentUser = JSON.parse(stored); } catch (e) {}
+  }
+  // Require an email to skip onboarding. Older sessions created before the
+  // sign-in gate had a name but NO email — those could never sync (no account
+  // to sync to). Send them through sign-in so their progress attaches to a real
+  // email and syncs from then on.
+  if (currentUser && currentUser.name && currentUser.email) {
+    // Grandfather early testers who signed in before persona existed
+    if (!currentUser.tier || !currentUser.persona) {
+      if (!currentUser.tier) currentUser.tier = 'paid';
+      if (!currentUser.persona) currentUser.persona = 'samurai';
+      localStorage.setItem('ss_user', JSON.stringify(currentUser));
+    }
+    showHomeScreen();
+    loadProfileFromServer();
+  } else {
+    showScreen('onboard');
+  }
+}
+
+async function onboardSubmit() {
+  const nameInput = document.getElementById('onboard-name');
+  const emailInput = document.getElementById('onboard-email');
+  const codeInput = document.getElementById('onboard-code');
+  const refInput = document.getElementById('onboard-referrer');
+  const errEl = document.getElementById('onboard-error');
+  const cta = document.getElementById('onboard-cta');
+
+  const name = nameInput.value.trim();
+  const email = emailInput.value.trim().toLowerCase();
+  const code = codeInput.value.trim();
+  const referrer = refInput.value.trim();
+
+  const showErr = (msg) => { errEl.textContent = msg; errEl.classList.remove('hidden'); haptic([30, 40, 30]); };
+  errEl.classList.add('hidden');
+
+  let valid = true;
+  if (!name) { nameInput.classList.add('invalid'); valid = false; } else nameInput.classList.remove('invalid');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailInput.classList.add('invalid'); valid = false; } else emailInput.classList.remove('invalid');
+  if (!code) { codeInput.classList.add('invalid'); valid = false; } else codeInput.classList.remove('invalid');
+  if (!valid) { showErr('Please fill in your name, email, and access code.'); return; }
+
+  cta.disabled = true;
+  cta.textContent = 'Verifying…';
+
+  let tier;
+  try {
+    const res = await fetch('/.netlify/functions/sales-samurai-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-ss-token': SS_TOKEN },
+      body: JSON.stringify({ action: 'access', email, name, code, referrer }),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) {
+      cta.disabled = false; cta.textContent = 'Begin Training';
+      codeInput.classList.add('invalid');
+      showErr(data.error || 'That code was not recognized. Check with Miro.');
+      return;
+    }
+    tier = data.tier;
+  } catch (e) {
+    cta.disabled = false; cta.textContent = 'Begin Training';
+    showErr('Connection issue — try again in a moment.');
+    return;
+  }
+
+  const initials = name.split(' ').map(w => w[0] || '').join('').toUpperCase().slice(0, 2) || '?';
+  currentUser = { name, email, initials, tier, persona: selectedPersona };
+  localStorage.setItem('ss_user', JSON.stringify(currentUser));
+  cta.disabled = false; cta.textContent = 'Begin Training';
+  haptic(20);
+  showHomeScreen();
+  loadProfileFromServer(); // paid only (gated inside)
+}
+
+function signOut() {
+  if (!confirm('Sign out? Your progress is saved to your member profile and will restore when you sign back in.')) return;
+  localStorage.removeItem('ss_user');
+  localStorage.removeItem('ss_sessions');
+  localStorage.removeItem('ss_profile');
+  currentUser = null;
+  profile = { xp: 0, sessions: 0 };
+  showScreen('onboard');
+}
+
+// ═══════════════════════════════════════════════
+//  SESSIONS
+// ═══════════════════════════════════════════════
+function newSessionId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function saveCurrentSession() {
+  if (!history.length || !currentUser) return;
+  const sessions = JSON.parse(localStorage.getItem('ss_sessions') || '[]');
+  const session = {
+    id: sessionId,
+    flow: currentFlow,
+    label: currentFlowLabel,
+    icon: currentFlowIcon,
+    date: Date.now(),
+    history: history.slice(),
+  };
+  const idx = sessions.findIndex(s => s.id === sessionId);
+  if (idx >= 0) sessions[idx] = session;
+  else sessions.unshift(session);
+  localStorage.setItem('ss_sessions', JSON.stringify(sessions.slice(0, 10)));
+}
+
+function loadRecentSessions() {
+  const sessions = JSON.parse(localStorage.getItem('ss_sessions') || '[]');
+  const wrap = document.getElementById('recent-wrap');
+  const container = document.getElementById('recent-sessions');
+  if (!sessions.length || !wrap || !container) { if (wrap) wrap.classList.add('hidden'); return; }
+  wrap.classList.remove('hidden');
+  const recent = sessions.slice(0, 3);
+  container.innerHTML = recent.map(s => {
+    const d = new Date(s.date);
+    const today = new Date();
+    let label;
+    if (d.toDateString() === today.toDateString()) label = 'Today';
+    else if (d.toDateString() === new Date(today - 86400000).toDateString()) label = 'Yesterday';
+    else label = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const turns = s.history.filter(m => m.role === 'user').length;
+    const iconId = (s.icon && s.icon.indexOf('sg-') === 0) ? s.icon : 'sg-enso';
+    return `<div class="session-card" onclick="resumeSession('${s.id}')">
+      <span class="session-icon"><svg class="sg-icon" viewBox="0 0 32 32"><use href="#${iconId}"/></svg></span>
+      <div class="session-info">
+        <div class="session-name">${escHtml(s.label)}</div>
+        <div class="session-meta">${label} · ${turns} message${turns !== 1 ? 's' : ''}</div>
+      </div>
+      <span class="session-arrow">→</span>
+    </div>`;
+  }).join('');
+}
+
+function resumeSession(id) {
+  const sessions = JSON.parse(localStorage.getItem('ss_sessions') || '[]');
+  const session = sessions.find(s => s.id === id);
+  if (!session) return;
+  sessionId = session.id;
+  currentFlow = session.flow;
+  currentFlowLabel = session.label;
+  currentFlowIcon = session.icon || 'sg-enso';
+  sessionCompleted = session.history.filter(m => m.role === 'user').length >= 5;
+  history = session.history.slice();
+  document.getElementById('chat-title').textContent = session.label;
+  const msgs = document.getElementById('messages');
+  msgs.innerHTML = '';
+  history.forEach(m => {
+    if (m.role === 'user') appendUserMsg(m.content, true);
+    else appendAssistantMsg(m.content, true);
+  });
+  haptic(10);
+  showScreen('chat');
+  setTimeout(scrollToBottom, 50);
+}
+
+// ═══════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  if (id === 'chat') {
+    setTimeout(() => { const el = document.getElementById('chat-input'); if (el) el.focus(); }, 280);
+  }
+}
+
+function showHomeScreen() {
+  if (currentUser) {
+    const bar = document.getElementById('welcome-bar');
+    const nameEl = document.getElementById('welcome-name-text');
+    if (bar && nameEl) { nameEl.textContent = currentUser.name; bar.style.display = 'flex'; }
+
+    // Tier badge — honest: paid starts "SAVING…" then a real save flips it to
+    // SYNCED (or UNSAVED if the server didn't confirm). Never claims synced blindly.
+    if (currentUser.tier === 'paid') {
+      setSyncStatus('saving');
+      syncProfileToServer(); // establishes true sync status on every home visit
+    } else {
+      setSyncStatus('free');
+    }
+
+    // Personal invite code (the referral hook that feeds the Crown)
+    const inviteEl = document.getElementById('invite-code');
+    if (inviteEl) inviteEl.textContent = inviteCode(currentUser.email);
+
+    // Persona: avatar, name line, switch label
+    const p = PERSONAS[activePersona()];
+    const img = document.getElementById('ss-avatar-img');
+    const fb = document.getElementById('ss-fallback');
+    if (img) { img.style.display = ''; img.src = p.img; }
+    if (fb) fb.style.display = 'none';
+    const nameLine = document.getElementById('persona-name-line');
+    if (nameLine) nameLine.textContent = p.name;
+    const seal = document.getElementById('creed-seal');
+    if (seal) seal.textContent = p.creedSeal;
+    const creedText = document.getElementById('creed-text');
+    if (creedText) creedText.textContent = p.creed;
+    const switchBtn = document.getElementById('switch-sensei-btn');
+    if (switchBtn) {
+      const other = activePersona() === 'onna' ? PERSONAS.samurai : PERSONAS.onna;
+      switchBtn.textContent = `⇄ Switch to ${other.name}`;
+    }
+  }
+  renderMastery();
+  loadRecentSessions();
+  loadDojoBoard();
+  showScreen('home');
+}
+
+// ═══════════════════════════════════════════════
+//  THE DOJO BOARD (leaderboard)
+// ═══════════════════════════════════════════════
+// Feature flag: OFF on master (production) so the board stays hidden until it's
+// been previewed on the develop/staging branch. Flipped to true on develop.
+const DOJO_BOARD_ENABLED = false;
+let dojoData = null;
+let dojoView = 'belt';
+
+async function loadDojoBoard() {
+  const board = document.getElementById('dojo-board');
+  if (!board || !currentUser || !currentUser.email) return;
+  if (!DOJO_BOARD_ENABLED) { board.classList.add('hidden'); return; }
+  try {
+    const res = await fetch('/.netlify/functions/sales-samurai-leaderboard', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-ss-token': SS_TOKEN },
+      body: JSON.stringify({ email: currentUser.email }),
+    });
+    dojoData = await res.json();
+    board.classList.remove('hidden');
+    renderDojoBoard();
+  } catch (e) { board.classList.add('hidden'); }
+}
+
+function setDojoView(v) {
+  dojoView = v;
+  document.querySelectorAll('.db-chip').forEach(c => c.classList.toggle('active', c.dataset.view === v));
+  haptic(8);
+  renderDojoBoard();
+}
+
+// A belt bar with up to 4 stripe ticks (matches the mastery visual language)
+function beltBarHTML(color, stripes) {
+  const isGold = color === '#c9a84c';
+  const isWhite = color === '#ECE9E2';
+  const isBlack = color === '#1f1f22';
+  const bg = isGold ? 'linear-gradient(135deg,#9a7a2e,#e4c97e)' : color;
+  const tickOn = isWhite ? '#c3bfb4' : (isGold ? '#fff3d0' : '#ffffff');
+  const border = isBlack ? 'border:1px solid #3a3a42;' : '';
+  let ticks = '';
+  for (let i = 0; i < 4; i++) {
+    const on = i < stripes;
+    ticks += `<span class="db-stripe" style="left:${7 + i * 7}px;background:${on ? tickOn : 'rgba(255,255,255,.16)'}"></span>`;
+  }
+  return `<div class="db-belt-wrap" style="background:${bg};${border}">${ticks}</div>`;
+}
+
+function nextBeltName(xp) {
+  const i = beltIndexFor(xp);
+  return BELTS[i + 1] ? BELTS[i + 1].name : null;
+}
+
+function renderDojoBoard() {
+  const body = document.getElementById('db-body');
+  if (!body || !dojoData) return;
+  const view = dojoData[dojoView];
+  if (!view) { body.innerHTML = ''; return; }
+
+  let html = '';
+
+  // ── Hero (You) ──
+  if (view.you) {
+    const y = view.you;
+    if (dojoView === 'belt') {
+      const next = nextBeltName(y.xp);
+      html += `<div class="db-hero">
+        <div class="db-hero-top">
+          <div>
+            <div class="db-hero-label">You · Abundant Closer in training</div>
+            <div class="db-hero-belt">${escHtml(y.belt)}</div>
+          </div>
+          <div><div class="db-hero-xp">${y.xp} XP</div><div class="db-hero-label" style="text-align:right">#${y.rank} of ${view.total}</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:9px">
+          <div style="flex:1">${beltBarHTML(y.beltColor, y.stripes)}</div>
+          <span style="font-size:.58rem;color:var(--muted-l);white-space:nowrap">${next ? `${y.stripes} of 4 → ${next.replace(' Belt','')}` : 'Highest belt'}</span>
+        </div>
+      </div>`;
+    } else {
+      const gain = dojoView === 'week' ? y.weekGain : y.sprintGain;
+      const period = dojoView === 'week' ? 'this week' : 'this sprint';
+      html += `<div class="db-hero">
+        <div class="db-hero-top">
+          <div><div class="db-hero-label">You · ${period}</div><div class="db-hero-belt">+${gain} XP</div></div>
+          <div><div class="db-hero-xp">#${y.rank}</div><div class="db-hero-label" style="text-align:right">of ${view.total}</div></div>
+        </div>
+        ${dojoView === 'week' ? `<div class="db-hero-you"><b>You vs. You:</b> ${gain > 0 ? `+${gain} XP — keep the streak 🔥` : 'a fresh week — take one step'}</div>` : ''}
+      </div>`;
+    }
+  } else {
+    html += `<div class="db-hero"><div class="db-hero-nudge">You're not ranked yet — <a onclick="goHome()">earn XP to join the board</a></div></div>`;
+  }
+
+  // ── The climb ──
+  const label = dojoView === 'belt' ? 'The climb · by belt rank' : (dojoView === 'week' ? 'Biggest movers · this week' : 'Sprint leaders');
+  html += `<div class="db-section-label">${label}</div>`;
+
+  const rowHTML = (r) => {
+    const master = r.isMaster ? ` <span class="db-master">MASTER CLOSER</span>` : '';
+    const up = (dojoView !== 'belt' && (dojoView === 'week' ? r.weekGain : r.sprintGain) > 0) ? ` <span class="db-up">▲</span>` : '';
+    const right = dojoView === 'belt'
+      ? `<span class="db-tag">${r.belt.replace(' Belt', '')}</span>`
+      : `<span class="db-gain">+${dojoView === 'week' ? r.weekGain : r.sprintGain}</span>`;
+    return `<div class="db-row${r.you ? ' you' : ''}">
+      <span class="db-rank">${r.rank}</span>
+      <div class="db-info">
+        <div class="db-name">${r.you ? 'You' : escHtml(r.name)}${master}${up}</div>
+        ${beltBarHTML(r.beltColor, r.stripes)}
+      </div>
+      ${right}
+    </div>`;
+  };
+
+  const top = view.top || [];
+  const circle = view.circle || [];
+  const topEmails = new Set(top.map(t => t.rank));
+  html += top.map(rowHTML).join('');
+  // If your circle is below the top 3, show a divider + your neighborhood
+  const circleBelowTop = circle.filter(c => !topEmails.has(c.rank));
+  if (circleBelowTop.length && view.you && view.you.rank > 3) {
+    html += `<div class="db-dots">· · ·</div>` + circleBelowTop.map(rowHTML).join('');
+  }
+
+  // ── Collective (sprint only) ──
+  if (dojoView === 'sprint' && view.collective) {
+    const c = view.collective;
+    const pct = Math.min(100, Math.round((c.total / c.goal) * 100));
+    html += `<div class="db-collective">
+      <div class="db-col-top"><span>🌊 THE DOJO · SPRINT ${escHtml(c.label)}</span><span>${c.endsInDays} days left</span></div>
+      <div class="db-col-bar"><div class="db-col-fill" style="width:${pct}%"></div></div>
+      <div class="db-col-bot"><span class="db-col-xp">${c.total.toLocaleString()} / ${c.goal.toLocaleString()} XP</span><span style="color:var(--muted-l)">the bigger all of us get</span></div>
+    </div>`;
+  }
+
+  html += `<div class="db-foot">Every belt you earn sharpens the whole dojo.<br>Make your training partner better — that's how you get better.</div>`;
+
+  body.innerHTML = html;
+}
+
+function goHome() { showHomeScreen(); }
+
+function newChat() {
+  history = [];
+  currentFlow = null;
+  currentFlowLabel = 'Open Session';
+  currentFlowIcon = 'sg-enso';
+  sessionId = null;
+  sessionCompleted = false;
+  document.getElementById('messages').innerHTML = '';
+  document.getElementById('chat-input').value = '';
+  showHomeScreen();
+}
+
+// ═══════════════════════════════════════════════
+//  FLOWS
+// ═══════════════════════════════════════════════
+const FLOW_OPENERS = {
+  'debrief':           'Walk me through your last call. Start at the beginning — what happened?',
+  'pre-call':          'Who are you speaking with today, and what do you know about them so far?',
+  'unblock':           "What's showing up for you around sales or enrollment calls right now? Don't filter it.",
+  'objection-aikido':  "What's the objection? Give it to me exactly as they said it — word for word.",
+  'know-your-person':  "You have a call coming up. Let's build your intel so you walk in as someone who already knows them — not someone hoping they say yes.\n\nWho are you speaking with? Tell me about them — what do you already know about their situation?",
+  'roleplay':          "I'm Jordan. I've been checking out your work and I'm curious about your offer. I'll be honest — I've invested in programs before and didn't see the results I wanted. So I have some questions. What exactly do you do, and why would this be different?",
+};
+
+function startFlow(flow, icon, label) {
+  currentFlow = flow;
+  currentFlowLabel = label;
+  currentFlowIcon = icon || 'sg-enso';
+  sessionId = newSessionId();
+  sessionCompleted = false;
+  history = [];
+  document.getElementById('chat-title').textContent = label;
+  document.getElementById('messages').innerHTML = '';
+  haptic(12);
+  showScreen('chat');
+
+  if (flow === null && label === 'Upload Review') {
+    appendAssistantMsg("Drop your transcript, script, screenshot, or voice note — or just describe the situation in detail. What do you want reviewed today?");
+    return;
+  }
+
+  if (FLOW_OPENERS[flow]) {
+    appendAssistantMsg(FLOW_OPENERS[flow]);
+  } else {
+    appendAssistantMsg("I'm here. What's on your mind?");
+  }
+}
+
+function sendFromHome() {
+  const input = document.getElementById('home-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  currentFlow = null;
+  currentFlowLabel = 'Open Session';
+  currentFlowIcon = 'sg-enso';
+  sessionId = newSessionId();
+  sessionCompleted = false;
+  history = [];
+  document.getElementById('chat-title').textContent = 'Open Session';
+  document.getElementById('messages').innerHTML = '';
+  showScreen('chat');
+  sendToAPI(msg);
+}
+
+// ═══════════════════════════════════════════════
+//  MESSAGING
+// ═══════════════════════════════════════════════
+function handleKey(event) {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg || isWaiting) return;
+  input.value = '';
+  input.style.height = 'auto';
+  sendToAPI(msg);
+}
+
+async function sendToAPI(msg) {
+  isWaiting = true;
+  document.getElementById('send-btn').disabled = true;
+  haptic(10);
+
+  appendUserMsg(msg);
+  const typingEl = appendTyping();
+
+  // Auto-retry: a slow model moment or transient hiccup self-heals instead of
+  // showing an error. 3 attempts with backoff; don't retry genuine bad-input.
+  const MAX_ATTEMPTS = 3;
+  let reply = null;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch('/.netlify/functions/sales-samurai-chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-ss-token': SS_TOKEN },
+        body: JSON.stringify({ message: msg, history, flow: currentFlow, persona: activePersona() }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.reply) { reply = data.reply; break; }
+      if (res.status === 400 || res.status === 413) break; // bad input — retry won't help
+    } catch (e) {
+      console.error('chat attempt', attempt, 'failed:', e);
+    }
+    if (attempt < MAX_ATTEMPTS) await new Promise(r => setTimeout(r, 1200 * attempt));
+  }
+
+  typingEl.remove();
+
+  if (!reply) {
+    appendAssistantMsg('The dojo went quiet for a moment. Send that again and I’ll pick it right up.');
+    document.getElementById('chat-input').value = msg; // restore their words so a resend is one tap
+    isWaiting = false;
+    document.getElementById('send-btn').disabled = false;
+    return;
+  }
+
+  history.push({ role: 'user', content: msg });
+  history.push({ role: 'assistant', content: reply });
+  appendAssistantMsg(reply);
+  saveCurrentSession();
+
+  // XP: every exchange earns; completing a training (5 user turns) earns a bonus
+  addXP(10);
+  const userTurns = history.filter(m => m.role === 'user').length;
+  if (userTurns >= 5 && !sessionCompleted) {
+    sessionCompleted = true;
+    profile.sessions += 1;
+    setTimeout(() => addXP(30, { label: 'Training Complete' }), 900);
+  }
+
+  isWaiting = false;
+  document.getElementById('send-btn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════
+//  RENDER HELPERS
+// ═══════════════════════════════════════════════
+function userInitials() {
+  return currentUser ? currentUser.initials : 'YOU';
+}
+
+function appendUserMsg(text, noScroll) {
+  const el = document.createElement('div');
+  el.className = 'msg user';
+  el.innerHTML = `
+    <div class="msg-avatar user-avatar">${escHtml(userInitials())}</div>
+    <div class="msg-bubble">${escHtml(text)}</div>
+  `;
+  document.getElementById('messages').appendChild(el);
+  if (!noScroll) scrollToBottom();
+}
+
+function ssAvatar() {
+  const p = PERSONAS[activePersona()];
+  return `<div class="msg-avatar">
+    <img src="${p.img}" alt="SS"
+      onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<svg class=\\'sg-icon\\' width=\\'17\\' height=\\'17\\' viewBox=\\'0 0 32 32\\'><use href=\\'#${p.fallback}\\'/></svg>')">
+  </div>`;
+}
+
+function appendAssistantMsg(text, noScroll) {
+  const el = document.createElement('div');
+  el.className = 'msg assistant';
+  el.innerHTML = `${ssAvatar()}<div class="msg-bubble">${formatMsg(text)}</div>`;
+  document.getElementById('messages').appendChild(el);
+  if (!noScroll) scrollToBottom();
+  return el;
+}
+
+function appendTyping() {
+  const el = document.createElement('div');
+  el.className = 'typing';
+  el.innerHTML = `${ssAvatar()}<div class="typing-dots"><span></span><span></span><span></span></div>`;
+  document.getElementById('messages').appendChild(el);
+  scrollToBottom();
+  return el;
+}
+
+function scrollToBottom() {
+  const el = document.getElementById('messages');
+  el.scrollTop = el.scrollHeight;
+}
+
+function escHtml(t) {
+  return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function formatMsg(text) {
+  let t = text
+    .replace(/^#{1,3}\s+.*/gm, '')
+    .replace(/^---+$/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/^[\s*\-]+ACKNOWLEDGE[:\s]*/gim, '')
+    .replace(/^[\s*\-]+ADD VALUE[:\s]*/gim, '')
+    .replace(/^[\s*\-]+OPEN QUESTION[:\s]*/gim, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  let formatted = escHtml(t);
+  const matterBlocks = [
+    'MONEY block','AUTHORITY block','TIME block','TRUST block','EGO block','RELATIONSHIP block',
+    'Money block','Authority block','Time block','Trust block','Ego block','Relationship block',
+  ];
+  matterBlocks.forEach(b => {
+    const safe = b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    formatted = formatted.replace(new RegExp(safe, 'gi'), `<span class="matter-tag">${b.toUpperCase()}</span>`);
+  });
+
+  formatted = formatted.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>');
+  return `<p>${formatted}</p>`;
+}
+
+// ═══════════════════════════════════════════════
+//  VOICE INPUT
+// ═══════════════════════════════════════════════
+function toggleVoice() {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    alert('Voice input is not supported in this browser. Try Chrome on Android or Safari on iOS.');
+    return;
+  }
+  if (isListening) { stopListening(); return; }
+  startListening();
+}
+
+function startListening() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'en-US';
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+  recognition.onstart = () => {
+    isListening = true;
+    document.getElementById('voice-btn').classList.add('listening');
+    haptic(15);
+  };
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    const input = document.getElementById('chat-input');
+    input.value = (input.value + ' ' + transcript).trim();
+    autoResize(input);
+  };
+  recognition.onerror = () => stopListening();
+  recognition.onend = () => stopListening();
+  recognition.start();
+}
+
+function stopListening() {
+  isListening = false;
+  document.getElementById('voice-btn').classList.remove('listening');
+  if (recognition) { try { recognition.stop(); } catch(e) {} }
+}
+
+// ─── INIT ───
+initApp();
+</script>
+</body>
+</html>

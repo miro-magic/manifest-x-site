@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>GHL Community Assets — Screenshot Each Box</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #1a1a2e;
+      font-family: 'Inter', sans-serif;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      align-items: center;
+    }
+    .guide {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 20px 28px;
+      max-width: 900px;
+      width: 100%;
+      color: #a89dbf;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+    .guide strong { color: #c9a84c; }
+    .guide h2 { color: #f5f0ff; font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 8px; }
+    .asset-wrap { display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; }
+    .asset-label {
+      color: #a89dbf; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.16em; text-transform: uppercase;
+      background: rgba(0,0,0,0.3); padding: 6px 16px; border-radius: 999px;
+    }
+    .screenshot-hint {
+      font-size: 0.68rem; color: rgba(201,168,76,0.6);
+      font-family: monospace; letter-spacing: 0.05em;
+    }
+
+    /* ══════════════════════════════════════
+       1. COVER IMAGE — 1920 × 480
+       Screenshot at: Window width 960px, element height 240px (2x)
+       Or use DevTools → Custom 960×240
+    ══════════════════════════════════════ */
+    .cover {
+      width: 960px;
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+      background: #0d0d14;
+      flex-shrink: 0;
+    }
+    .cover-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 70% 120% at 15% 50%, rgba(201,168,76,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 100% at 85% 50%, rgba(124,58,237,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 80% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+    }
+    /* Subtle grid texture */
+    .cover-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    /* Left gold vertical bar accent */
+    .cover-bar {
+      position: absolute; left: 80px; top: 32px; bottom: 32px;
+      width: 3px;
+      background: linear-gradient(180deg, transparent, #c9a84c 30%, #e4c97e 50%, #c9a84c 70%, transparent);
+    }
+    .cover-content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      padding: 0 110px;
+    }
+    .cover-eyebrow {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.22em;
+      text-transform: uppercase; color: #c9a84c;
+      margin-bottom: 12px;
+    }
+    .cover-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900; font-size: 42px; line-height: 1.08;
+      color: #f5f0ff; margin-bottom: 10px;
+    }
+    .cover-title .gold {
+      background: linear-gradient(135deg, #c9a84c, #e4c97e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .cover-tagline {
+      font-size: 13px; font-weight: 400; color: #a89dbf;
+      letter-spacing: 0.04em; margin-bottom: 20px;
+    }
+    .cover-pills { display: flex; gap: 8px; }
+    .cover-pill {
+      font-size: 8px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+      color: #c9a84c; border: 1px solid rgba(201,168,76,0.35);
+      background: rgba(201,168,76,0.07); padding: 4px 12px; border-radius: 999px;
+    }
+    /* Right side MX monogram */
+    .cover-mx {
+      position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: 120px; line-height: 1;
+      background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(228,201,126,0.06));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      letter-spacing: -6px;
+      user-select: none;
+    }
+    /* Bottom rule */
+    .cover-rule {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #c9a84c 30%, #e4c97e 50%, #c9a84c 70%, transparent);
+    }
+    /* Top rule (thinner) */
+    .cover-rule-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.4) 30%, rgba(228,201,126,0.4) 50%, rgba(201,168,76,0.4) 70%, transparent);
+    }
+
+    /* ══════════════════════════════════════
+       2. COMMUNITY LOGO — 400 × 400
+       Screenshot at: 400×400 exactly
+    ══════════════════════════════════════ */
+    .logo-sq {
+      width: 400px; height: 400px;
+      position: relative; overflow: hidden;
+      background: #0d0d14;
+      border-radius: 32px;
+      flex-shrink: 0;
+    }
+    .logo-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 80% at 50% 50%, rgba(201,168,76,0.12) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 60% at 75% 75%, rgba(124,58,237,0.1) 0%, transparent 60%);
+    }
+    .logo-border {
+      position: absolute; inset: 0; border-radius: 32px;
+      border: 2px solid rgba(201,168,76,0.45);
+    }
+    /* Corner accents */
+    .logo-corner {
+      position: absolute; width: 24px; height: 24px;
+    }
+    .logo-corner.tl { top: 16px; left: 16px; border-top: 2px solid #c9a84c; border-left: 2px solid #c9a84c; }
+    .logo-corner.tr { top: 16px; right: 16px; border-top: 2px solid #c9a84c; border-right: 2px solid #c9a84c; }
+    .logo-corner.bl { bottom: 16px; left: 16px; border-bottom: 2px solid #c9a84c; border-left: 2px solid #c9a84c; }
+    .logo-corner.br { bottom: 16px; right: 16px; border-bottom: 2px solid #c9a84c; border-right: 2px solid #c9a84c; }
+
+    .logo-content {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 12px;
+    }
+    .logo-mx {
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: 110px; line-height: 1; letter-spacing: -6px;
+      background: linear-gradient(135deg, #c9a84c 0%, #e4c97e 40%, #c9a84c 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .logo-divider {
+      width: 60px; height: 1.5px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+    }
+    .logo-wordmark {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(201,168,76,0.7);
+    }
+    .logo-sub {
+      font-size: 9px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
+      color: rgba(168,157,191,0.5);
+    }
+    /* Orbiting dot decorations */
+    .logo-dot {
+      position: absolute; width: 6px; height: 6px; border-radius: 50%;
+      background: linear-gradient(135deg, #c9a84c, #e4c97e);
+      opacity: 0.7;
+    }
+    .logo-dot.d1 { top: 36px; left: 50%; transform: translateX(-50%); }
+    .logo-dot.d2 { bottom: 36px; left: 50%; transform: translateX(-50%); }
+    .logo-dot.d3 { left: 36px; top: 50%; transform: translateY(-50%); }
+    .logo-dot.d4 { right: 36px; top: 50%; transform: translateY(-50%); }
+
+    /* ══════════════════════════════════════
+       3. FAVICON — 64 × 64 (shown at 128px for visibility, screenshot at 64×64)
+       GHL uploads a small square icon — use 64×64 or 128×128 PNG
+    ══════════════════════════════════════ */
+    .favicon-wrap { display: flex; gap: 24px; align-items: center; justify-content: center; }
+    .favicon-actual {
+      width: 64px; height: 64px;
+      position: relative; overflow: hidden;
+      background: #0d0d14;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .favicon-preview {
+      width: 128px; height: 128px;
+      position: relative; overflow: hidden;
+      background: #0d0d14;
+      border-radius: 24px;
+      flex-shrink: 0;
+    }
+    .fav-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(201,168,76,0.18) 0%, transparent 70%);
+    }
+    .fav-border-outer {
+      position: absolute; inset: 1.5px; border-radius: inherit;
+      border: 1.5px solid rgba(201,168,76,0.6);
+    }
+    .fav-mx {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #c9a84c, #e4c97e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .fav-actual-mx { font-size: 28px; }
+    .fav-preview-mx { font-size: 56px; }
+    .favicon-note {
+      color: #a89dbf; font-size: 0.75rem; line-height: 1.7; max-width: 200px;
+    }
+    .favicon-note strong { color: #c9a84c; display: block; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+
+<!-- GUIDE -->
+<div class="guide">
+  <h2>📸 GHL Community Assets — Screenshot Guide</h2>
+  <p>
+    <strong>How to capture each asset:</strong> Open Chrome DevTools (F12) → Toggle Device Toolbar (Ctrl+Shift+M) →
+    set custom dimensions as shown → position the element to fill the viewport → Ctrl+Shift+P → "Capture screenshot".<br><br>
+    <strong>Where to upload in GHL:</strong> Communities → Your Group → Settings (gear icon) →
+    Community Image = Cover · Group Icon = Logo · Browser tab icon = Favicon (may be location-level in GHL → Settings → Business Profile → Favicon)
+  </p>
+</div>
+
+<!-- ══ COVER IMAGE ══ -->
+<div class="asset-wrap">
+  <div class="asset-label">1 — Cover Image (1920 × 480) · Screenshot at 960 × 240</div>
+  <div class="cover">
+    <div class="cover-bg"></div>
+    <div class="cover-grid"></div>
+    <div class="cover-bar"></div>
+    <div class="cover-rule-top"></div>
+    <div class="cover-rule"></div>
+    <div class="cover-content">
+      <div class="cover-eyebrow">Manifest X Mastermind · Members Community</div>
+      <div class="cover-title">Where <span class="gold">Soul</span> Meets<br><span class="gold">Strategy.</span></div>
+      <div class="cover-tagline">The inner circle for conscious entrepreneurs building legacy businesses.</div>
+      <div class="cover-pills">
+        <div class="cover-pill">🔑 Paid Members</div>
+        <div class="cover-pill">💎 Masterminds</div>
+        <div class="cover-pill">🌍 Global Community</div>
+      </div>
+    </div>
+    <div class="cover-mx">MX</div>
+  </div>
+  <div class="screenshot-hint">DevTools → Custom: 960 × 240 → Capture screenshot → saves at 1920×480 (2× retina)</div>
+</div>
+
+<!-- ══ LOGO ══ -->
+<div class="asset-wrap">
+  <div class="asset-label">2 — Community Logo (400 × 400) · Screenshot at exactly 400 × 400</div>
+  <div class="logo-sq">
+    <div class="logo-bg"></div>
+    <div class="logo-border"></div>
+    <div class="logo-corner tl"></div>
+    <div class="logo-corner tr"></div>
+    <div class="logo-corner bl"></div>
+    <div class="logo-corner br"></div>
+    <div class="logo-dot d1"></div>
+    <div class="logo-dot d2"></div>
+    <div class="logo-dot d3"></div>
+    <div class="logo-dot d4"></div>
+    <div class="logo-content">
+      <div class="logo-mx">MX</div>
+      <div class="logo-divider"></div>
+      <div class="logo-wordmark">Manifest X</div>
+      <div class="logo-sub">Mastermind</div>
+    </div>
+  </div>
+  <div class="screenshot-hint">DevTools → Custom: 400 × 400 → zoom to fill → Capture screenshot</div>
+</div>
+
+<!-- ══ FAVICON ══ -->
+<div class="asset-wrap">
+  <div class="asset-label">3 — Favicon (64 × 64) · Upload the 64px version</div>
+  <div class="favicon-wrap">
+    <!-- Actual 64px size -->
+    <div class="favicon-actual">
+      <div class="fav-bg"></div>
+      <div class="fav-border-outer"></div>
+      <div class="fav-mx fav-actual-mx">MX</div>
+    </div>
+    <!-- Preview at 2× for visibility -->
+    <div class="favicon-preview">
+      <div class="fav-bg"></div>
+      <div class="fav-border-outer"></div>
+      <div class="fav-mx fav-preview-mx">MX</div>
+    </div>
+    <div class="favicon-note">
+      <strong>Two sizes shown</strong>
+      Left = actual 64×64 (screenshot at exactly 64×64)<br>
+      Right = 2× preview so you can see detail<br><br>
+      GHL Favicon: Settings → Business Profile → Favicon → upload PNG
+    </div>
+  </div>
+  <div class="screenshot-hint">DevTools → Custom: 64 × 64 → Capture screenshot (left box only)</div>
+</div>
+
+<!-- UPLOAD GUIDE -->
+<div class="guide" style="margin-bottom:20px">
+  <h2>📤 Upload Locations in GHL</h2>
+  <p>
+    <strong>Cover Image:</strong> Communities → [Your Group] → click ✏️ Edit → Community Cover Image → Upload (1920×480 PNG)<br>
+    <strong>Logo / Group Icon:</strong> Communities → [Your Group] → click ✏️ Edit → Group Image / Icon → Upload (400×400 PNG)<br>
+    <strong>Favicon:</strong> GHL → Settings → Business Profile → Favicon → Upload (64×64 PNG) · applies site-wide across members portal
+  </p>
+</div>
+
+</body>
+</html>

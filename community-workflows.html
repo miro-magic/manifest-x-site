@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MXM Community Workflows — GHL Build Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    :root {
+      --bg:#0d0d14; --bg2:#11111f; --gold:#c9a84c; --gold-light:#e4c97e;
+      --violet:#7c3aed; --white:#f5f0ff; --muted:#a89dbf;
+      --glass:rgba(255,255,255,0.04); --glass-b:rgba(201,168,76,0.2);
+      --green:#22c55e; --blue:#60a5fa; --pink:#f472b6;
+    }
+    body { background:var(--bg); color:var(--white); font-family:'Inter',sans-serif; font-weight:300; line-height:1.75; padding:48px 32px; max-width:960px; margin:0 auto; }
+    h1 { font-family:'Playfair Display',serif; font-size:2rem; font-weight:900; background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:6px; }
+    .intro { color:var(--muted); font-size:0.88rem; margin-bottom:48px; }
+    h2 { font-family:'Playfair Display',serif; font-size:1.35rem; font-weight:700; color:var(--white); margin:48px 0 16px; display:flex; align-items:center; gap:12px; }
+    h3 { font-size:0.82rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold); margin:24px 0 10px; }
+    p { color:var(--muted); font-size:0.9rem; margin-bottom:10px; }
+    strong { color:var(--white); font-weight:600; }
+    .divider { height:1px; background:linear-gradient(90deg,transparent,rgba(201,168,76,0.25),transparent); margin:40px 0; }
+    .step-num { width:32px; height:32px; border-radius:50%; background:rgba(201,168,76,0.12); border:1px solid rgba(201,168,76,0.35); display:inline-flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:700; color:var(--gold); flex-shrink:0; }
+
+    /* ── WORKFLOW CARD ── */
+    .workflow { background:var(--glass); border:1px solid var(--glass-b); border-radius:20px; padding:28px 32px; margin-bottom:20px; }
+    .wf-header { display:flex; align-items:flex-start; gap:16px; margin-bottom:20px; }
+    .wf-badge { padding:4px 14px; border-radius:999px; font-size:0.65rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; white-space:nowrap; }
+    .badge-green { background:rgba(34,197,94,0.12); border:1px solid rgba(34,197,94,0.3); color:var(--green); }
+    .badge-gold { background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.3); color:var(--gold); }
+    .badge-violet { background:rgba(124,58,237,0.12); border:1px solid rgba(124,58,237,0.3); color:#a78bfa; }
+    .badge-blue { background:rgba(96,165,250,0.1); border:1px solid rgba(96,165,250,0.3); color:var(--blue); }
+    .badge-pink { background:rgba(244,114,182,0.1); border:1px solid rgba(244,114,182,0.3); color:var(--pink); }
+    .wf-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--white); }
+    .wf-trigger { font-size:0.78rem; color:var(--muted); margin-top:3px; }
+
+    /* ── ACTION CHAIN ── */
+    .actions { display:flex; flex-direction:column; gap:0; }
+    .action { display:flex; gap:0; }
+    .action-line { display:flex; flex-direction:column; align-items:center; width:32px; flex-shrink:0; }
+    .action-dot { width:12px; height:12px; border-radius:50%; background:var(--gold); border:2px solid var(--bg); flex-shrink:0; margin-top:4px; }
+    .action-connector { width:2px; flex:1; background:rgba(201,168,76,0.2); min-height:24px; }
+    .action-content { padding:0 0 20px 16px; flex:1; }
+    .action-type { font-size:0.65rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+    .action-body { background:rgba(0,0,0,0.25); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:16px 20px; }
+    .action-label { font-size:0.72rem; font-weight:600; color:var(--muted); margin-bottom:4px; }
+    .copy-text { font-size:0.88rem; color:var(--white); line-height:1.75; white-space:pre-wrap; }
+    .wait-badge { display:inline-flex; align-items:center; gap:6px; padding:6px 14px; border-radius:999px; background:rgba(96,165,250,0.08); border:1px solid rgba(96,165,250,0.2); font-size:0.72rem; font-weight:600; color:var(--blue); }
+
+    /* ── COPY BOX ── */
+    .copy-box { background:#08080f; border:1px solid rgba(201,168,76,0.2); border-radius:12px; padding:16px 20px; font-family:'JetBrains Mono',monospace; font-size:0.8rem; color:var(--gold); line-height:1.8; white-space:pre-wrap; overflow-x:auto; margin:8px 0; }
+
+    /* ── TABLE ── */
+    table { width:100%; border-collapse:collapse; font-size:0.86rem; margin:12px 0 24px; }
+    th { text-align:left; font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); padding:10px 14px; border-bottom:1px solid rgba(201,168,76,0.2); }
+    td { padding:10px 14px; color:var(--muted); border-bottom:1px solid rgba(255,255,255,0.05); vertical-align:top; }
+    td strong { color:var(--white); }
+
+    /* ── STEPS LIST ── */
+    .steps { display:flex; flex-direction:column; gap:10px; margin:12px 0; }
+    .step { display:flex; gap:14px; align-items:flex-start; background:var(--glass); border:1px solid rgba(255,255,255,0.06); border-radius:12px; padding:14px 18px; }
+    .step-body { flex:1; }
+    .step-action { font-size:0.88rem; font-weight:600; color:var(--white); margin-bottom:2px; }
+    .step-path { font-size:0.78rem; color:var(--muted); }
+
+    /* ── GAMIFICATION LEVELS ── */
+    .level-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:12px 0; }
+    .level-card { background:var(--glass); border:1px solid var(--glass-b); border-radius:16px; padding:18px; text-align:center; }
+    .level-icon { font-size:1.8rem; margin-bottom:8px; }
+    .level-name { font-family:'Playfair Display',serif; font-size:0.95rem; font-weight:700; color:var(--white); margin-bottom:4px; }
+    .level-pts { font-size:0.72rem; color:var(--gold); font-weight:700; letter-spacing:0.08em; margin-bottom:8px; }
+    .level-reward { font-size:0.75rem; color:var(--muted); line-height:1.5; }
+
+    .callout { background:rgba(201,168,76,0.06); border:1px solid rgba(201,168,76,0.25); border-left:3px solid var(--gold); border-radius:0 12px 12px 0; padding:14px 18px; margin:16px 0; }
+    .callout strong { color:var(--gold); display:block; font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:4px; }
+  </style>
+</head>
+<body>
+
+<h1>MXM Community Workflows</h1>
+<p class="intro">Complete GHL build guide. Every workflow, all the copy, gamification config, Slack setup, and the webhook URL. Do these in order — takes about 30 minutes total.</p>
+
+<!-- ══ WEBHOOK URL ══ -->
+<div class="callout">
+  <strong>📌 Webhook URL — paste into every GHL workflow</strong>
+  <code style="color:var(--white);font-family:'JetBrains Mono',monospace;font-size:0.85rem">https://manifestxmastermind.com/.netlify/functions/community-notify</code>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ SLACK SETUP ══ -->
+<h2><span>⚡</span> Step 0 — Connect Slack First</h2>
+<p>Do this before building workflows so Slack actions are available inside the workflow builder.</p>
+
+<div class="steps">
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      <div class="step-action">Create a Slack Incoming Webhook</div>
+      <div class="step-path">Go to api.slack.com/apps → Create New App → From Scratch → name it "MXM Community" → select your workspace → Incoming Webhooks → toggle ON → Add New Webhook → select channel #mxm-internal (or create it) → Copy the webhook URL</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      <div class="step-action">Add SLACK_WEBHOOK_URL to Netlify</div>
+      <div class="step-path">Netlify → Site Settings → Environment Variables → Add: SLACK_WEBHOOK_URL = [paste the webhook URL] → Save → Trigger redeploy</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      <div class="step-action">Connect Slack in GHL (native integration)</div>
+      <div class="step-path">GHL → Settings → Integrations → Slack → Connect → Authorize → select workspace → Done. This enables the "Send Slack Message" action in workflows.</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ GAMIFICATION ══ -->
+<h2><span>🏆</span> Step 1 — Gamification (Rewards)</h2>
+<p>GHL → Communities → your group → Settings → Rewards → configure levels and point actions.</p>
+
+<h3>Reward Levels</h3>
+<div class="level-grid">
+  <div class="level-card">
+    <div class="level-icon">⛓️</div>
+    <div class="level-name">Chain Breaker</div>
+    <div class="level-pts">0 – 99 pts · Entry</div>
+    <div class="level-reward">Access badge. The beginning of everything.</div>
+  </div>
+  <div class="level-card">
+    <div class="level-icon">👑</div>
+    <div class="level-name">Sovereign</div>
+    <div class="level-pts">100 – 499 pts · Level 2</div>
+    <div class="level-reward">Unlock exclusive ARC private channel access</div>
+  </div>
+  <div class="level-card">
+    <div class="level-icon">🧠</div>
+    <div class="level-name">Mastermind</div>
+    <div class="level-pts">500 – 1,499 pts · Level 3</div>
+    <div class="level-reward">Monthly 1:1 hot seat with Miro (30 min)</div>
+  </div>
+  <div class="level-card">
+    <div class="level-icon">🏆</div>
+    <div class="level-name">Empire Builder</div>
+    <div class="level-pts">1,500+ pts · Level 4</div>
+    <div class="level-reward">Co-creation opportunity + featured spotlight</div>
+  </div>
+</div>
+
+<h3>Point Triggers to Configure</h3>
+<table>
+  <tr><th>Action</th><th>Points</th><th>Why</th></tr>
+  <tr><td><strong>Post created</strong></td><td>5 pts</td><td>Drives content volume in channels</td></tr>
+  <tr><td><strong>Comment posted</strong></td><td>2 pts</td><td>Rewards engagement, not just broadcasting</td></tr>
+  <tr><td><strong>Course lesson completed</strong></td><td>20 pts</td><td>Highest value action — rewards learning</td></tr>
+  <tr><td><strong>Win shared</strong> (tag: win-spotlight)</td><td>10 pts</td><td>Incentivises sharing results</td></tr>
+  <tr><td><strong>Referral joins</strong></td><td>50 pts</td><td>The flywheel accelerator</td></tr>
+</table>
+
+<div class="divider"></div>
+
+<!-- ══ WORKFLOW 1 ══ -->
+<h2><span>🔑</span> Workflow 1 — New Member Flywheel</h2>
+<p style="margin-bottom:20px"><strong>Trigger:</strong> Community Group Access Granted</p>
+
+<div class="workflow">
+  <div class="wf-header">
+    <div>
+      <div class="wf-title">New Member Welcome — All Channels</div>
+      <div class="wf-trigger">Fires immediately when a member is granted access to the community group</div>
+    </div>
+    <div class="wf-badge badge-green">Most Important</div>
+  </div>
+
+  <div class="actions">
+
+    <!-- Email -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send Email</div>
+        <div class="action-body">
+          <div class="action-label">Subject</div>
+          <div class="copy-text">You're in. Here's your first move. 🔑</div>
+          <div class="action-label" style="margin-top:12px">Body</div>
+          <div class="copy-text">Hey {{contact.first_name}},
+
+Welcome to Manifest X Mastermind.
+
+Not "welcome to the platform." Welcome to the <strong>room</strong>.
+
+Here's your first move — do this in the next 60 minutes:
+
+→ Step 1: Watch Part 1 of the Manifest X Masterclass
+members.manifestxmastermind.com → Masterclass
+
+→ Step 2: Download the Generational Worth Workbook
+members.manifestxmastermind.com → Workbook
+
+→ Step 3: Introduce yourself in #start-here
+Drop your name, what you do, and what you're here to manifest.
+
+I'll be in there. Come find me.
+
+To your highest level,
+Miro Heyink
+Manifest X Mastermind
+
+P.S. — The fastest ROI is the belief work in the workbook. Don't skip it.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wait -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:var(--blue)"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Wait</div>
+        <div class="action-body"><span class="wait-badge">⏱ 2 minutes</span></div>
+      </div>
+    </div>
+
+    <!-- SMS -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send SMS</div>
+        <div class="action-body">
+          <div class="copy-text">Hey {{contact.first_name}} 👋 Welcome to Manifest X Mastermind.
+
+3 steps to start:
+1️⃣ Watch Masterclass Part 1
+2️⃣ Download the Workbook
+3️⃣ Introduce yourself in #start-here
+
+→ members.manifestxmastermind.com
+
+— Miro</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wait -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:var(--blue)"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Wait</div>
+        <div class="action-body"><span class="wait-badge">⏱ 2 minutes</span></div>
+      </div>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:var(--green)"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send WhatsApp</div>
+        <div class="action-body">
+          <div class="copy-text">🔑 *Welcome to Manifest X Mastermind, {{contact.first_name}}.*
+
+You just entered the room where conscious entrepreneurs scale without selling their soul.
+
+Your first move 👇
+→ members.manifestxmastermind.com
+
+Start with the Masterclass. Then download the Workbook. Then introduce yourself.
+
+Can't wait to see what you create.
+
+— Miro 🌟</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wait -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:var(--blue)"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Wait</div>
+        <div class="action-body"><span class="wait-badge">⏱ 2 minutes</span></div>
+      </div>
+    </div>
+
+    <!-- Webhook → Slack -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:#a78bfa"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Webhook (→ Slack)</div>
+        <div class="action-body">
+          <div class="action-label">URL</div>
+          <div class="copy-text" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">https://manifestxmastermind.com/.netlify/functions/community-notify</div>
+          <div class="action-label" style="margin-top:10px">Method: POST · Body (JSON)</div>
+          <div class="copy-text" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">{"event":"new_member","member":{"name":"{{contact.full_name}}","email":"{{contact.email}}","phone":"{{contact.phone}}","level":"{{contact.tags}}","contactId":"{{contact.id}}"}}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tag -->
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div></div>
+      <div class="action-content">
+        <div class="action-type">Add Tag</div>
+        <div class="action-body"><div class="copy-text">mxm-member-active</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ WORKFLOW 2 ══ -->
+<h2><span>✅</span> Workflow 2 — Course Lesson Completed</h2>
+<p style="margin-bottom:20px"><strong>Trigger:</strong> Course Lesson Completed (any lesson)</p>
+
+<div class="workflow">
+  <div class="wf-header">
+    <div>
+      <div class="wf-title">Lesson Complete → Momentum SMS</div>
+      <div class="wf-trigger">Fires when any course lesson is marked complete</div>
+    </div>
+    <div class="wf-badge badge-gold">Retention</div>
+  </div>
+
+  <div class="actions">
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Add Points (Automation)</div>
+        <div class="action-body"><div class="copy-text">Award 20 points to contact</div></div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:var(--blue)"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Wait</div>
+        <div class="action-body"><span class="wait-badge">⏱ 5 minutes</span></div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send SMS</div>
+        <div class="action-body">
+          <div class="copy-text">✅ Lesson complete, {{contact.first_name}}. That's 20 points added.
+
+Keep the momentum — the next session is where it really lands.
+
+→ members.manifestxmastermind.com
+
+— MXM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WORKFLOW 3 ══ -->
+<h2><span>👑</span> Workflow 3 — Leaderboard Level Up</h2>
+<p style="margin-bottom:20px"><strong>Trigger:</strong> Community Group Member Leaderboard Level Changed</p>
+
+<div class="workflow">
+  <div class="wf-header">
+    <div>
+      <div class="wf-title">Level Up → Celebration Email + SMS</div>
+      <div class="wf-trigger">Fires when a member crosses a points threshold into a new level</div>
+    </div>
+    <div class="wf-badge badge-violet">Gamification</div>
+  </div>
+
+  <div class="actions">
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send Email</div>
+        <div class="action-body">
+          <div class="action-label">Subject</div>
+          <div class="copy-text">👑 You just levelled up in the MXM community</div>
+          <div class="action-label" style="margin-top:12px">Body</div>
+          <div class="copy-text">Hey {{contact.first_name}},
+
+You just hit a new level in the Manifest X Mastermind community.
+
+This isn't just a badge. It's evidence that you're doing the work — showing up, engaging, growing.
+
+Log in and check your leaderboard position:
+→ members.manifestxmastermind.com
+
+Keep going. Empire Builders are made one rep at a time.
+
+— Miro</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:var(--blue)"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Wait</div>
+        <div class="action-body"><span class="wait-badge">⏱ 5 minutes</span></div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send SMS</div>
+        <div class="action-body">
+          <div class="copy-text">👑 {{contact.first_name}} — you just levelled up in the MXM community. That's what consistent action looks like.
+
+→ members.manifestxmastermind.com
+
+— Miro</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:#a78bfa)"></div></div>
+      <div class="action-content">
+        <div class="action-type">Webhook (→ Slack)</div>
+        <div class="action-body">
+          <div class="copy-text" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">{"event":"level_up","member":{"name":"{{contact.full_name}}","email":"{{contact.email}}","level":"{{contact.reward_level}}"}}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WORKFLOW 4 ══ -->
+<h2><span>🔴</span> Workflow 4 — Miro Going Live</h2>
+<p style="margin-bottom:20px"><strong>Trigger:</strong> Manual (Contact Tag Added: <code style="color:var(--gold);font-family:monospace">miro-going-live</code>) — Miro adds this tag to himself in GHL right before any live session</p>
+
+<div class="workflow">
+  <div class="wf-header">
+    <div>
+      <div class="wf-title">Live Alert — All Channels Simultaneous Blast</div>
+      <div class="wf-trigger">Fires when tag "miro-going-live" is added to any contact (filter to Miro's contact)</div>
+    </div>
+    <div class="wf-badge badge-pink">Live Events</div>
+  </div>
+
+  <div class="actions">
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send SMS — Blast to ALL members (tag: mxm-member-active)</div>
+        <div class="action-body">
+          <div class="copy-text">🔴 LIVE NOW — Miro is in the community.
+
+Drop in right now 👇
+→ members.manifestxmastermind.com
+
+Don't miss it — MXM</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send Email — Blast to ALL members</div>
+        <div class="action-body">
+          <div class="action-label">Subject</div>
+          <div class="copy-text">🔴 Miro is live right now</div>
+          <div class="action-label" style="margin-top:10px">Body</div>
+          <div class="copy-text">Hey {{contact.first_name}} —
+
+Miro is live in the community right now.
+
+This is unscheduled, raw, and the room is small. Get in.
+
+→ members.manifestxmastermind.com
+
+— MXM Team</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:var(--green)"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send WhatsApp — Blast to ALL members</div>
+        <div class="action-body">
+          <div class="copy-text">🔴 *Miro is LIVE right now in the MXM community.*
+
+Get in the room 👇
+members.manifestxmastermind.com
+
+Don't scroll past this one. — MXM</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:#a78bfa"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Webhook (→ Slack)</div>
+        <div class="action-body">
+          <div class="copy-text" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">{"event":"miro_live","member":{"name":"Miro Heyink","message":"🔴 Miro just went live. SMS + Email + WhatsApp blast sent to all members."}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div></div>
+      <div class="action-content">
+        <div class="action-type">Remove Tag (auto-reset)</div>
+        <div class="action-body"><div class="copy-text">miro-going-live</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ WORKFLOW 5 ══ -->
+<h2><span>🔥</span> Workflow 5 — Win Spotlight</h2>
+<p style="margin-bottom:20px"><strong>Trigger:</strong> Contact Tag Added: <code style="color:var(--gold);font-family:monospace">win-spotlight</code> — Miro adds this to a member when he sees a win worth amplifying</p>
+
+<div class="workflow">
+  <div class="wf-header">
+    <div>
+      <div class="wf-title">Win → Member Celebration + Slack Alert</div>
+      <div class="wf-trigger">Manual — Miro tags the contact "win-spotlight" from GHL mobile app</div>
+    </div>
+    <div class="wf-badge badge-gold">Flywheel</div>
+  </div>
+
+  <div class="actions">
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Add Points</div>
+        <div class="action-body"><div class="copy-text">Award 10 points to contact</div></div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Send SMS — to the member</div>
+        <div class="action-body">
+          <div class="copy-text">🔥 {{contact.first_name}} — Miro just spotted your win and it's being featured in the community.
+
+Your story matters. Thank you for sharing it.
+
+Keep going — MXM</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot" style="background:#a78bfa"></div><div class="action-connector"></div></div>
+      <div class="action-content">
+        <div class="action-type">Webhook (→ Slack) — alerts Miro</div>
+        <div class="action-body">
+          <div class="copy-text" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem">{"event":"win_spotlight","member":{"name":"{{contact.full_name}}","email":"{{contact.email}}","contactId":"{{contact.id}}","message":"Win spotted. Check the community post and screenshot for Instagram."}}</div>
+        </div>
+      </div>
+    </div>
+    <div class="action">
+      <div class="action-line"><div class="action-dot"></div></div>
+      <div class="action-content">
+        <div class="action-type">Add Tag</div>
+        <div class="action-body"><div class="copy-text">win-featured</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ 7-DAY ONBOARDING ══ -->
+<h2><span>📅</span> 7-Day Onboarding Sequence</h2>
+<p style="margin-bottom:4px">Create this as a <strong>separate workflow</strong> triggered alongside Workflow 1. These are the day-1, day-3, and day-7 follow-ups after the initial welcome.</p>
+<p style="margin-bottom:20px">Add after Workflow 1's tag action: continue into a Wait → SMS chain in the same workflow, OR create a separate "MXM 7-Day Onboarding" workflow with trigger: Tag Added = <code style="color:var(--gold);font-family:monospace">mxm-member-active</code></p>
+
+<table>
+  <tr><th>Day</th><th>Channel</th><th>Message</th></tr>
+  <tr>
+    <td><strong>Day 1</strong><br><span style="color:var(--muted);font-size:0.75rem">Wait 24h</span></td>
+    <td>SMS</td>
+    <td>Hey {{contact.first_name}} — 24 hours in. Have you downloaded the workbook yet? One exercise. 10 minutes. It changes things. → manifestxmastermind.com/workbook/awareness — Miro</td>
+  </tr>
+  <tr>
+    <td><strong>Day 3</strong><br><span style="color:var(--muted);font-size:0.75rem">Wait 72h</span></td>
+    <td>Email</td>
+    <td>Subject: What came up for you? / Body: The workbook exercise on generational patterns — what did you notice? Hit reply and tell me. I read everything. No agenda. Just curious what shifted. — Miro</td>
+  </tr>
+  <tr>
+    <td><strong>Day 7</strong><br><span style="color:var(--muted);font-size:0.75rem">Wait 7 days</span></td>
+    <td>Email + SMS</td>
+    <td>Subject: You've been here a week. / SMS: 7 days in the MXM community, {{contact.first_name}}. What's shifted? Hit reply — I want to know. → members.manifestxmastermind.com — Miro</td>
+  </tr>
+</table>
+
+<div class="divider"></div>
+
+<!-- ══ VERIFICATION ══ -->
+<h2><span>✅</span> Verification Checklist</h2>
+<div class="steps">
+  <div class="step">
+    <div class="step-num">☐</div>
+    <div class="step-body">
+      <div class="step-action">New member joins → Email arrives within 2 min</div>
+      <div class="step-path">Test by granting access to a test contact in GHL → Communities → Manage Members</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">☐</div>
+    <div class="step-body">
+      <div class="step-action">New member joins → SMS arrives within 5 min</div>
+      <div class="step-path">Use a phone number on the test contact — should arrive as iMessage on iPhone</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">☐</div>
+    <div class="step-body">
+      <div class="step-action">Webhook fires → Slack message appears in #mxm-internal</div>
+      <div class="step-path">POST to https://manifestxmastermind.com/.netlify/functions/community-notify with {"event":"new_member","member":{"name":"Test User","email":"test@test.com"}}</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">☐</div>
+    <div class="step-body">
+      <div class="step-action">Add tag "miro-going-live" to Miro's contact → all 3 channels fire</div>
+      <div class="step-path">GHL → Contacts → Miro Heyink → Add tag → confirm SMS + Email + WhatsApp + Slack all trigger</div>
+    </div>
+  </div>
+  <div class="step">
+    <div class="step-num">☐</div>
+    <div class="step-body">
+      <div class="step-action">Complete a course lesson as test member → SMS momentum message arrives</div>
+      <div class="step-path">Log into members portal as test user → mark lesson complete → wait 5 min</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

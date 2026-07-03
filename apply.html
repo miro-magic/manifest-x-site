@@ -133,14 +133,14 @@
   </div>
   <p class="hero-eyebrow">Soul Aligned Strategy Session</p>
   <h1>Your Next Level<br/><span>Starts in Alignment</span></h1>
-  <p class="hero-sub">A complimentary 60-minute session with Miro valued at $1,000. We'll access the highest version of you, identify what's actually in the way, and build the strategy from that place.</p>
+  <p class="hero-sub">A private 60-minute deep dive with Miro. We'll access the highest version of you, identify what's actually in the way, and build the strategy from that place.</p>
   <div class="value-note">✦ Limited spots available each month ✦</div>
 </section>
 
 <section class="form-section">
   <div class="form-wrap">
     <h2>Apply Now</h2>
-    <p>Takes 2 minutes. Serious applicants only. This is a real session, not a sales call.</p>
+    <p>Takes 2 minutes. Every application is reviewed personally — come ready to share where you are and where you're going.</p>
     <div class="gold-line"></div>
 
     <div id="apply-form-container">
@@ -191,6 +191,14 @@
           <div class="form-group full">
             <label for="challenge">Biggest challenge or block right now *</label>
             <textarea id="challenge" name="challenge" placeholder="What's the one thing holding you back from your next level?" required></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="talkTopic">If you could speak on stage in front of a curated group of entrepreneurs — what would be the topic of your talk? *</label>
+            <textarea id="talkTopic" name="talkTopic" placeholder="What wisdom, expertise, or story would you bring to the room?" required style="min-height:110px"></textarea>
+          </div>
+          <div class="form-group full">
+            <label for="whyNow">Why are you seeking us out at this particular time in your life? *</label>
+            <textarea id="whyNow" name="whyNow" placeholder="What's shifted, what's calling you, what brought you here right now?" required style="min-height:110px"></textarea>
           </div>
           <div class="form-group full">
             <label for="source">How did you hear about Miro?</label>
@@ -270,8 +278,10 @@
       business:  document.getElementById('business').value,
       revenue:   document.getElementById('revenue').value,
       goal:      document.getElementById('goal').value,
-      challenge: document.getElementById('challenge').value,
-      source:    document.getElementById('source').value,
+      challenge:  document.getElementById('challenge').value,
+      talkTopic:  document.getElementById('talkTopic').value,
+      whyNow:     document.getElementById('whyNow').value,
+      source:     document.getElementById('source').value,
     };
 
     try {

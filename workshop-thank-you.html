@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Application Received — Generational Worth Workshop | Manifest X Mastermind</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Meta Pixel Code — Lead conversion event -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1862905224416450');
+  fbq('track', 'PageView');
+  fbq('track', 'Lead');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1862905224416450&ev=Lead&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg:          #0d0d14;
+      --bg2:         #11111f;
+      --gold:        #c9a84c;
+      --gold-light:  #e4c97e;
+      --gold-dark:   #9a7a2e;
+      --violet:      #7c3aed;
+      --white:       #f5f0ff;
+      --muted:       #a89dbf;
+      --glass:       rgba(255,255,255,0.04);
+      --glass-border:rgba(201,168,76,0.25);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(13,13,20,0.82);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    nav img { height: 28px; width: auto; display: block; }
+    @media(max-width:768px) { nav { padding: 1rem 1.5rem; } }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 8rem 2rem 5rem;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(124,58,237,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 50% 80%, rgba(201,168,76,0.07) 0%, transparent 60%);
+    }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 4rem 3.5rem;
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+    }
+    @media(max-width:600px) { .card { padding: 2.5rem 1.75rem; } }
+
+    .check {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.75rem; margin: 0 auto 2rem;
+    }
+    .label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 800; line-height: 1.15;
+      margin-bottom: 1.25rem; color: var(--white);
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .subtext {
+      color: var(--muted); font-size: 1rem; line-height: 1.75;
+      max-width: 480px; margin: 0 auto 2.5rem;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--glass-border), transparent);
+      margin: 2rem 0;
+    }
+
+    .unlocks-label {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 1.25rem;
+    }
+    .unlocks {
+      list-style: none; padding: 0;
+      display: flex; flex-direction: column; gap: 0.85rem;
+      text-align: left; margin-bottom: 2.5rem;
+    }
+    .unlocks li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.95rem; color: var(--white); line-height: 1.55;
+    }
+    .unlocks li .icon {
+      color: var(--gold); font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem;
+    }
+
+    .ig-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--gold); font-size: 0.9rem; font-weight: 600;
+      text-decoration: none; transition: color 0.2s;
+    }
+    .ig-link:hover { color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem;
+      font-size: 0.72rem; color: rgba(168,157,191,0.35); letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" style="text-decoration:none">
+    <img src="manifest-logo.png" alt="Manifest X Mastermind" />
+  </a>
+</nav>
+
+<main>
+  <div class="card">
+    <div class="check">✦</div>
+    <div class="label">Saturday · May 2 · Topanga, CA</div>
+    <h1>Application <span>Received.</span></h1>
+    <p class="subtext">If approved, Miro will personally call you or send a message to schedule a quick 30-minute call within 48 hours — to learn more about where you are, what you're building, and whether this room is the right fit for you.</p>
+    <p class="subtext" style="margin-top:1rem;font-size:0.9rem">In the meantime, watch your inbox. And real talk — check your spam folder too. Emails from our system occasionally land there, and you don't want to miss a thing.</p>
+
+    <div class="divider"></div>
+
+    <p class="unlocks-label">What you unlock right now</p>
+    <ul class="unlocks">
+      <li>
+        <span class="icon">✦</span>
+        <span><strong>5-Part Generational Worth Masterclass</strong> — online, instant access. Miro will send the link on your call.</span>
+      </li>
+      <li>
+        <span class="icon">✦</span>
+        <span><strong>Private WhatsApp Community</strong> — conscious entrepreneurs building legacy businesses. You'll get the invite once approved.</span>
+      </li>
+      <li>
+        <span class="icon">✦</span>
+        <span><strong>Founding Member Consideration</strong> — priority access to the new Manifest X Mastermind community launch.</span>
+      </li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <p style="color:var(--muted);font-size:0.875rem;margin-bottom:1rem">Follow along in the meantime:</p>
+    <a href="https://www.instagram.com/themiroheyink/" target="_blank" class="ig-link">
+      @themiroheyink on Instagram →
+    </a>
+  </div>
+</main>
+
+<footer>© 2026 Manifest X Mastermind · All Rights Reserved</footer>
+
+</body>
+</html>

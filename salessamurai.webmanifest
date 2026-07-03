@@ -1,0 +1,22 @@
+{
+  "name": "Sales Samurai",
+  "short_name": "Sales Samurai",
+  "description": "Your enrollment mastery coach — powered by the MATTER Model",
+  "start_url": "/salessamurai",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/sales-samurai-character.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/sales-samurai-character.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

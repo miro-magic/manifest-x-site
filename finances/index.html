@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Flow Dashboard — Manifest X Mastermind</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0d14;--gold:#c9a84c;--gold-l:#e4c97e;--gold-d:#9a7a2e;--violet:#7c3aed;--text:#f5f0ff;--muted:#a89dbf;--surf:rgba(255,255,255,0.04);--bdr:rgba(201,168,76,0.2);--green:#4ade80;--yellow:#facc15;--red:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;padding:48px 64px}
+.top-bar{height:3px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold-l) 50%,var(--gold) 70%,transparent);margin-bottom:48px}
+.header{margin-bottom:40px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+h1{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;line-height:1.08;margin-bottom:6px}
+.updated{font-size:13px;color:var(--muted)}
+
+/* Pending state */
+.pending{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;text-align:center;gap:20px}
+.pending-icon{font-size:64px;opacity:.4}
+.pending h2{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--gold)}
+.pending p{font-size:16px;line-height:1.7;color:var(--muted);max-width:480px}
+.pending .detail{background:var(--surf);border:1px solid var(--bdr);border-radius:12px;padding:20px 28px;text-align:left;max-width:520px;width:100%}
+.pending .detail .lbl{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.pending .detail li{font-size:14px;color:var(--muted);line-height:1.8;list-style:none;display:flex;gap:10px;align-items:baseline}
+.pending .detail li::before{content:'→';color:var(--gold);flex-shrink:0}
+
+.footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--bdr);font-size:12px;color:rgba(168,157,191,.4);letter-spacing:.12em;text-transform:uppercase}
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+
+<div class="header">
+  <div class="eyebrow">Manifest X Mastermind</div>
+  <h1>Cash Flow Dashboard</h1>
+  <div class="updated">Pending first report — auto-generates on the 1st of each month</div>
+</div>
+
+<div class="pending">
+  <div class="pending-icon">📊</div>
+  <h2>First Report Pending</h2>
+  <p>This dashboard populates automatically on the 1st of each month once bank data is loaded. Check back after the next scheduled run.</p>
+  <div class="detail">
+    <div class="lbl">To trigger the first report</div>
+    <ul>
+      <li>Export your bank statement as CSV</li>
+      <li>Drop it in <code style="color:var(--gold-l);font-size:13px">C:\Users\miroh\finances\YYYY-MM-bank.csv</code></li>
+      <li>Fire the Monthly Cash Flow Agent trigger manually</li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer">manifestxmastermind.com &nbsp;·&nbsp; Where Soul Meets Strategy &nbsp;·&nbsp; Auto-updates monthly</div>
+</body>
+</html>

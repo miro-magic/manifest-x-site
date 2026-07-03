@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generational Worth Workshop — August 1 | Manifest X Mastermind</title>
+  <meta name="description" content="One day. One room. One shift that changes everything. The Generational Worth Workshop — August 1, 2026 in Topanga, CA. For coaches, healers, speakers, authors & conscious entrepreneurs." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1862905224416450');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1862905224416450&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:          #0d0d14;
+      --bg2:         #11111f;
+      --gold:        #c9a84c;
+      --gold-light:  #e4c97e;
+      --gold-dark:   #9a7a2e;
+      --violet:      #7c3aed;
+      --violet2:     #5b21b6;
+      --white:       #f5f0ff;
+      --muted:       #a89dbf;
+      --glass:       rgba(255,255,255,0.04);
+      --glass-border:rgba(201,168,76,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+    /* ── PARTICLES ── */
+    #particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(13,13,20,0.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .nav-logo { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo img { height: 38px; width: auto; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.875rem; font-weight: 500; letter-spacing: 0.04em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      padding: 0.6rem 1.6rem; font-size: 0.875rem; font-weight: 600;
+      letter-spacing: 0.04em; cursor: pointer; transition: opacity 0.2s, transform 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-gold:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    .btn-gold-lg {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      padding: 1rem 2.5rem; font-size: 1rem; font-weight: 700;
+      letter-spacing: 0.05em; cursor: pointer; transition: all 0.25s;
+      display: inline-block; text-decoration: none;
+    }
+    .btn-gold-lg:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.4); }
+
+    /* ── HAMBURGER ── */
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; cursor: pointer; padding: 6px;
+      background: none; border: none; z-index: 1001;
+    }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s ease; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── MOBILE DRAWER ── */
+    .drawer-overlay {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(4px);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .drawer-overlay.open { opacity: 1; }
+    .mobile-drawer {
+      display: none; position: fixed; top: 0; right: 0; bottom: 0;
+      width: 80%; max-width: 300px; z-index: 201;
+      background: rgba(17,17,31,0.97); backdrop-filter: blur(24px);
+      border-left: 1px solid var(--glass-border);
+      flex-direction: column; padding: 5rem 2rem 3rem;
+      transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.23,1,0.32,1);
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer a { display: block; padding: 1rem 0; font-size: 1rem; font-weight: 500; color: var(--white); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.06); transition: color 0.2s; }
+    .mobile-drawer a:hover { color: var(--gold-light); }
+    .mobile-drawer .btn-gold-drawer {
+      display: block; margin-top: 1.5rem; text-align: center;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0d0d14; padding: 0.9rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.9rem; border-bottom: none;
+    }
+
+    /* ── STICKY MOBILE CTA ── */
+    .sticky-apply-cta { display: none; position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 998; white-space: nowrap; }
+    .sticky-apply-cta a {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; padding: 0.75rem 1.75rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.85rem; text-decoration: none;
+      box-shadow: 0 8px 32px rgba(201,168,76,0.45);
+      animation: pulse-cta 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse-cta { 0%,100%{box-shadow:0 8px 32px rgba(201,168,76,0.45)} 50%{box-shadow:0 8px 48px rgba(201,168,76,0.75)} }
+
+    @media(max-width:768px) {
+      nav { padding: 1rem 1.5rem; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-drawer { display: flex; backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .drawer-overlay { backdrop-filter: none; -webkit-backdrop-filter: none; }
+      .sticky-apply-cta { display: block; }
+      #particles { display: none; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh; min-height: -webkit-fill-available; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 8rem 2rem 6rem;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to bottom, rgba(13,13,20,0.45) 0%, rgba(13,13,20,0.35) 50%, rgba(13,13,20,0.82) 100%),
+        radial-gradient(ellipse 80% 60% at 50% 40%, rgba(124,58,237,0.2) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(201,168,76,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero > *:not(.hero-video-bg) { position: relative; z-index: 2; }
+    .hero-video-bg {
+      position: absolute; inset: 0; z-index: 0;
+      overflow: hidden; pointer-events: none;
+    }
+    .hero-video-bg iframe {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 177.78vh; height: 100vh;
+      min-width: 100%; min-height: 56.25vw;
+      border: 0;
+    }
+    @media (max-width: 768px) { .hero-video-bg { display: none; } }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 999px; padding: 0.4rem 1.2rem;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 1.75rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; line-height: 1.08; max-width: 820px; margin-bottom: 0.5rem;
+      color: var(--white);
+      text-shadow: 0 2px 32px rgba(0,0,0,0.6);
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); color: rgba(245,240,255,0.85);
+      max-width: 540px; line-height: 1.7; margin: 1.25rem auto 2rem;
+    }
+
+    /* ── COUNTDOWN ── */
+    .countdown {
+      display: flex; gap: 1.5rem; justify-content: center; align-items: flex-start;
+      margin-bottom: 2.5rem; flex-wrap: wrap;
+    }
+    .cd-unit { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; }
+    .cd-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      min-width: 2.5ch; text-align: center;
+    }
+    .cd-label { font-size: 0.6rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+    .cd-sep { font-size: 2rem; color: var(--gold); opacity: 0.5; padding-top: 0.2rem; }
+
+    .hero-seats { font-size: 0.78rem; color: var(--muted); margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: var(--muted); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .scroll-line { width: 1px; height: 48px; background: linear-gradient(to bottom, var(--gold), transparent); animation: scrollPulse 2s ease-in-out infinite; }
+    @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+    /* ── TRUST TICKER ── */
+    .ticker-wrap {
+      position: relative; z-index: 1; overflow: hidden; padding: 1rem 0;
+      border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border);
+      background: rgba(201,168,76,0.04);
+    }
+    .ticker { display: flex; gap: 4rem; width: max-content; animation: ticker 30s linear infinite; }
+    .ticker-wrap:hover .ticker { animation-play-state: paused; }
+    @keyframes ticker { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+    .ticker-item { white-space: nowrap; font-size: 0.82rem; font-weight: 500; color: var(--muted); display: flex; align-items: center; gap: 0.75rem; }
+    .ticker-item span.hi { color: var(--gold); font-weight: 600; }
+    .ticker-dot { color: var(--gold); font-size: 1rem; }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      text-transform: uppercase; letter-spacing: 0.14em;
+      font-size: 0.7rem; font-weight: 600; color: var(--gold); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 2.9rem); font-weight: 700; line-height: 1.15; margin-bottom: 1rem;
+    }
+    .gold-line {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--violet));
+      border-radius: 2px; margin: 0.75rem 0 2.5rem;
+    }
+
+    /* ── HOOK CARDS ── */
+    .hook-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin: 2.5rem 0; }
+    @media(max-width:860px){ .hook-grid{ grid-template-columns:1fr; } }
+    .hook-card {
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: 20px;
+      padding: 2rem 1.75rem; transition: border-color 0.2s, transform 0.2s;
+    }
+    .hook-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .hook-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .hook-card p { color: var(--muted); line-height: 1.7; font-size: 0.975rem; }
+    .hook-tagline {
+      text-align: center; font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.4rem); color: var(--white); margin-top: 2rem;
+      padding: 1.5rem 2rem; border: 1px solid var(--glass-border); border-radius: 16px;
+      background: linear-gradient(135deg, rgba(201,168,76,0.06), rgba(124,58,237,0.06));
+    }
+
+    /* ── PILLAR CARDS ── */
+    .pillar-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.75rem; margin-top: 3rem; }
+    @media(max-width:860px){ .pillar-grid{ grid-template-columns:1fr; } }
+    .pillar-card {
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: 24px;
+      padding: 2.5rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .pillar-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+    }
+    .pillar-card:hover { transform: translateY(-6px); box-shadow: 0 24px 60px rgba(201,168,76,0.12); }
+    .pillar-icon { font-size: 2.5rem; margin-bottom: 1.25rem; display: block; }
+    .pillar-card h3 { font-family: 'Playfair Display', serif; font-size: 1.35rem; font-weight: 700; color: var(--gold); margin-bottom: 0.75rem; }
+    .pillar-card p { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+
+    /* ── WHO IT'S FOR ── */
+    .who-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem 3rem; margin: 2.5rem 0; }
+    @media(max-width:600px){ .who-grid{ grid-template-columns:1fr; } }
+    .who-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .who-check { color: var(--gold); font-size: 1rem; flex-shrink: 0; }
+    .who-item span { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+    .who-note { margin-top: 2rem; font-style: italic; color: var(--muted); border-left: 3px solid var(--gold); padding-left: 1.25rem; line-height: 1.6; }
+
+    /* ── WHO IS COMING ── */
+    .wic-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:2rem; max-width:900px; margin:0 auto; }
+    .wic-card { display:flex; flex-direction:column; align-items:center; gap:0.75rem; width:150px; }
+    .wic-avatar {
+      position:relative;
+      width:110px; height:110px; border-radius:50%;
+      border:2px solid var(--gold);
+      overflow:hidden;
+      background:var(--glass);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .wic-avatar::after {
+      content: attr(data-initial);
+      font-size:2.5rem; color:var(--gold); font-family:'Playfair Display',serif;
+      position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+      pointer-events:none;
+    }
+    .wic-avatar img { width:100%; height:100%; object-fit:cover; position:relative; z-index:1; }
+    .wic-name { font-weight:600; color:var(--white); font-size:0.9rem; text-align:center; }
+    .wic-title { color:var(--muted); font-size:0.75rem; line-height:1.4; text-align:center; }
+    .wic-handle { color:var(--gold); font-size:0.72rem; text-decoration:none; }
+    .wic-handle:hover { text-decoration:underline; }
+    @media(max-width:480px) { .wic-card { width: calc(50% - 1rem); } }
+
+    /* ── OUTCOMES ── */
+    .outcomes-list { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2.5rem; }
+    .outcome-item { display: flex; align-items: flex-start; gap: 1.25rem; padding: 1.5rem; background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; }
+    .outcome-num {
+      font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; line-height: 1; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .outcome-text h4 { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.3rem; }
+    .outcome-text p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── ABOUT ── */
+    .about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    @media(max-width:800px){ .about-layout{ grid-template-columns:1fr; gap:2.5rem; } }
+    .about-img {
+      width: 100%; aspect-ratio: 4/5; max-width: 480px;
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--glass-border);
+      position: relative;
+    }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .about-glow { position: absolute; top: 20%; left: -10%; width: 200px; height: 200px; background: radial-gradient(circle, rgba(124,58,237,0.3), transparent); filter: blur(40px); pointer-events: none; }
+    .about-content { display: flex; flex-direction: column; gap: 1.25rem; }
+    .about-content p { color: var(--muted); line-height: 1.8; font-size: 0.975rem; }
+    .credentials { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 0.5rem 0; }
+    .cred-badge { border: 1px solid var(--glass-border); border-radius: 999px; padding: 0.3rem 1rem; font-size: 0.75rem; font-weight: 500; color: var(--gold); background: rgba(201,168,76,0.06); }
+    .pull-quote {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 1.05rem; line-height: 1.7; color: var(--white);
+      border-left: 3px solid var(--gold); padding-left: 1.25rem; margin-top: 0.5rem;
+    }
+
+    /* ── WALL OF LOVE ── */
+    .wol-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+    .wol-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.18); border-radius: 20px; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+    .wol-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-4px); }
+    .wol-card.featured { border-color: rgba(201,168,76,0.45); background: linear-gradient(145deg, rgba(201,168,76,0.06), rgba(124,58,237,0.04)); }
+    .wol-card.featured .wol-body { position: relative; }
+    .wol-card.featured .wol-body::before { content: '⭐ FEATURED'; position: absolute; top: 1rem; right: 1rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); background: rgba(201,168,76,0.12); border: 1px solid var(--glass-border); border-radius: 999px; padding: 0.2rem 0.6rem; }
+    .wol-video { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+    .wol-video iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+    .wol-body { padding: 1.75rem; display: flex; flex-direction: column; gap: 1rem; }
+    .wol-quote { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; color: var(--white); line-height: 1.7; position: relative; padding-left: 1.25rem; border-left: 3px solid var(--gold); margin: 0; }
+    .wol-person { display: flex; flex-direction: column; gap: 0.5rem; padding-top: 0.85rem; border-top: 1px solid rgba(201,168,76,0.12); }
+    .wol-name { font-weight: 700; font-size: 0.95rem; color: var(--white); letter-spacing: 0.02em; }
+    .wol-title { display: inline-block; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.25); border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 0.75rem; font-weight: 500; color: var(--gold); width: fit-content; letter-spacing: 0.02em; }
+
+    /* ── REGISTRATION ── */
+    .reg-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    @media(max-width:860px){ .reg-layout{ grid-template-columns:1fr; } }
+    .reg-details { display: flex; flex-direction: column; gap: 2rem; }
+    .price-display { display: flex; align-items: baseline; gap: 0.5rem; }
+    .price-amount {
+      font-family: 'Playfair Display', serif; font-size: 4rem; font-weight: 900; line-height: 1;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .price-label { font-size: 0.85rem; color: var(--muted); font-weight: 500; }
+    .includes-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .includes-list li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; color: var(--muted); }
+    .includes-list li::before { content: '✦'; color: var(--gold); font-size: 0.7rem; flex-shrink: 0; }
+
+    .reg-form-wrap {
+      background: var(--glass); border: 1px solid var(--glass-border);
+      border-radius: 24px; padding: 2.5rem;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .reg-form-wrap h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .reg-form-wrap p { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.75rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:500px){ .form-grid{ grid-template-columns:1fr; } }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; color: var(--muted); text-transform: uppercase; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--glass-border);
+      border-radius: 10px; padding: 0.85rem 1rem;
+      color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s; width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select { -webkit-appearance: none; appearance: none; }
+    .form-group select option { background: #11111f; color: var(--white); }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+    .submit-btn {
+      width: 100%; margin-top: 1.25rem; padding: 1.1rem;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+      color: #0d0d14; border: none; border-radius: 999px;
+      font-size: 1rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+      letter-spacing: 0.04em;
+    }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(201,168,76,0.4); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .form-success {
+      display: none; text-align: center; padding: 2rem 1rem;
+      flex-direction: column; align-items: center; gap: 1rem;
+    }
+    .form-success .check-icon { font-size: 3rem; }
+    .form-success h4 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+    .form-success p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ── FAQ ── */
+    .faq-list { display: flex; flex-direction: column; gap: 0; max-width: 760px; margin: 2.5rem auto 0; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .faq-q {
+      width: 100%; background: none; border: none; text-align: left; padding: 1.4rem 0;
+      font-size: 1rem; font-weight: 600; color: var(--white); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      font-family: 'Inter', sans-serif;
+    }
+    .faq-q:hover { color: var(--gold); }
+    .faq-chevron { color: var(--gold); font-size: 1.2rem; flex-shrink: 0; transition: transform 0.3s; }
+    .faq-item.open .faq-chevron { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-a p { padding-bottom: 1.25rem; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
+
+    /* ── FINAL CTA ── */
+    .final-cta {
+      text-align: center; padding: 6rem 2rem;
+      background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(201,168,76,0.06));
+      border-top: 1px solid var(--glass-border);
+      position: relative; overflow: hidden;
+    }
+    .final-cta::before {
+      content: ''; position: absolute; top: -50%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.1), transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; margin-bottom: 1rem;
+    }
+    .final-cta p { color: var(--muted); margin-bottom: 2.5rem; font-size: 1.05rem; }
+    .final-countdown { display: flex; gap: 1.25rem; justify-content: center; margin-bottom: 2.5rem; flex-wrap: wrap; }
+    .fc-unit { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+    .fc-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+    .fc-lbl { font-size: 0.55rem; letter-spacing: 0.15em; color: var(--muted); text-transform: uppercase; font-weight: 600; }
+
+    /* ── FOOTER ── */
+    .footer-cta {
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(201,168,76,0.04));
+      border-top: 1px solid var(--glass-border);
+      text-align: center; padding: 5rem 2rem;
+    }
+    .footer-cta h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.5rem); font-weight: 700; margin-bottom: 1rem;
+      background: linear-gradient(135deg, var(--white), var(--gold-light));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .footer-cta p { color: var(--muted); margin-bottom: 2rem; font-size: 0.975rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 2.5rem; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { margin-top: 2rem; font-size: 0.72rem; color: rgba(168,157,191,0.4); letter-spacing: 0.06em; }
+  </style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<!-- ── NAV ── -->
+<nav id="mainNav">
+  <a href="index.html" class="nav-logo">
+    <img src="manifest-logo.png" alt="Manifest X Mastermind" />
+  </a>
+  <div class="nav-links">
+    <a href="#register" class="btn-gold">Apply Now</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#register" style="color:var(--gold-light)!important;font-weight:700!important">Apply Now — Limited Seats</a>
+  <a href="index.html">Home</a>
+  <a href="events.html">Events</a>
+  <a href="arc.html">ARC Members</a>
+  <a href="apply.html">Apply for a Strategy Session</a>
+  <a href="#register" class="btn-gold-drawer">Secure Your Spot →</a>
+</div>
+<div class="sticky-apply-cta">
+  <a href="#register">Apply Now — Limited Seats →</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <!-- Background video (muted autoplay, desktop only — static image fallback on mobile) -->
+  <div class="hero-video-bg">
+    <iframe
+      src="https://www.youtube.com/embed/2fYqO6q_eWU?autoplay=1&mute=1&loop=1&controls=0&showinfo=0&modestbranding=1&playsinline=1&iv_load_policy=3&rel=0&playlist=2fYqO6q_eWU"
+      title="Manifest X Mastermind"
+      allow="autoplay; encrypted-media"
+      loading="eager">
+    </iframe>
+  </div>
+  <div class="hero-badge">✦ &nbsp;SATURDAY · AUGUST 1, 2026 · TOPANGA, CA&nbsp; ✦</div>
+  <h1>Generational Worth<br/><span>Workshop</span></h1>
+  <p class="hero-sub">Master the proven framework. How conscious entrepreneurs break cycles, become abundant, and build a lasting legacy — in 1 day.</p>
+
+  <div class="countdown" id="heroCountdown">
+    <div class="cd-unit"><span class="cd-num" id="cd-days">00</span><span class="cd-label">Days</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">Hours</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">Minutes</span></div>
+    <span class="cd-sep">:</span>
+    <div class="cd-unit"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">Seconds</span></div>
+  </div>
+
+  <a href="#register" class="btn-gold-lg">Apply to See If You Qualify &rarr;</a>
+  <p class="hero-seats">🔒 &nbsp;Limited seats — application required</p>
+
+  <div class="scroll-hint">
+    <span>Scroll to explore</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── INSTAGRAM VIDEO — right under hero ── -->
+<div style="background:var(--bg);padding:2.5rem 1.5rem 0;display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
+  <p style="font-size:0.68rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold);margin:0">From the room</p>
+  <div style="display:flex;justify-content:center;width:100%;max-width:540px;">
+    <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DaJ2H-tsn2i/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;max-width:540px;min-width:326px;padding:0;width:100%;"></blockquote>
+  </div>
+  <script async src="//www.instagram.com/embed.js"></script>
+</div>
+
+<!-- ── TRUST TICKER ── -->
+<div class="ticker-wrap" role="marquee" aria-label="Trust signals">
+  <div class="ticker">
+    <div class="ticker-item"><span class="hi">🏆 Fluxx Award Winner 2025</span></div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item"><span class="hi">127+</span> Conscious Entrepreneurs Transformed</div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item">Topanga Canyon, California</div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item"><span class="hi">Where Soul Meets Strategy</span></div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item"><span class="hi">August 1, 2026</span> — One Day Only</div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item">Theta Healing · Money Mindset · Legacy</div>
+    <div class="ticker-dot">✦</div>
+    <!-- repeat -->
+    <div class="ticker-item"><span class="hi">🏆 Fluxx Award Winner 2025</span></div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item"><span class="hi">127+</span> Conscious Entrepreneurs Transformed</div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item">Topanga Canyon, California</div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item"><span class="hi">Where Soul Meets Strategy</span></div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item"><span class="hi">August 1, 2026</span> — One Day Only</div>
+    <div class="ticker-dot">✦</div>
+    <div class="ticker-item">Theta Healing · Money Mindset · Legacy</div>
+    <div class="ticker-dot">✦</div>
+  </div>
+</div>
+
+<!-- ── HOOK SECTION ── -->
+<section style="padding:6rem 2rem; background:linear-gradient(to bottom, var(--bg), var(--bg2));">
+  <div class="container" style="text-align:center">
+    <div class="section-label">This Is For You If…</div>
+    <h2 class="section-title">You're Earning — But Something Still Feels Off.</h2>
+    <div class="gold-line" style="margin:0 auto 2.5rem"></div>
+
+    <div class="hook-grid">
+      <div class="hook-card">
+        <span class="hook-icon">💸</span>
+        <p>You've mastered the strategy — the funnels, the offers, the content — but your income still plateaus and you can't figure out why.</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-icon">🔄</span>
+        <p>You're working harder than ever but feeling emptier than before. The success looks right on the outside, but something inside is misaligned.</p>
+      </div>
+      <div class="hook-card">
+        <span class="hook-icon">⚡</span>
+        <p>You KNOW there's a next level waiting for you — more income, more impact, more freedom — but you can't seem to break through to get there.</p>
+      </div>
+    </div>
+
+    <div class="hook-tagline">
+      "The gap between where you are and where you want to be<br/>isn't a strategy problem. <em>It's a frequency problem.</em>"
+    </div>
+  </div>
+</section>
+
+<!-- ── EXPERIENCE (3 PILLARS) ── -->
+<section style="padding:6rem 2rem; background:var(--bg2);">
+  <div class="container" style="text-align:center">
+    <div class="section-label">The Generational Worth Workshop</div>
+    <h2 class="section-title">One Day That Rewires Everything</h2>
+    <div class="gold-line" style="margin:0 auto 0.5rem"></div>
+    <p style="color:var(--muted);max-width:540px;margin:0 auto 1rem;font-size:0.975rem;line-height:1.7">August 1 · Topanga Canyon · An intimate, powerful one-day intensive designed for conscious leaders who are ready to stop playing small.</p>
+
+    <div class="pillar-grid">
+      <div class="pillar-card">
+        <span class="pillar-icon">🧬</span>
+        <h3>Soul</h3>
+        <p>Live Theta Healing activations that go directly to the subconscious beliefs keeping you stuck — so you can break through blocks money, identity, and worthiness.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">📈</span>
+        <h3>Strategy</h3>
+        <p>Money mindset frameworks and business alignment tools you can implement immediately. Not theory — real shifts you can monetize the following week.</p>
+      </div>
+      <div class="pillar-card">
+        <span class="pillar-icon">🔥</span>
+        <h3>Community</h3>
+        <p>Get in the room with other coaches, healers, speakers, and authors who are building legacy — not just income. Your next collaborator, client, or referral partner is in this room.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── VENUE ── -->
+<section style="padding:6rem 2rem; background:linear-gradient(to bottom, var(--bg2), #0e0e1a);">
+  <div class="container" style="text-align:center">
+    <div class="section-label">The Venue</div>
+    <h2 class="section-title">Picture Yourself Here.</h2>
+    <div class="gold-line" style="margin:0 auto 1.25rem"></div>
+    <p style="color:var(--muted);max-width:580px;margin:0 auto 0.75rem;font-size:0.975rem;line-height:1.8">
+      Casa Topanga. Canyon air. A room full of people who came to go all the way.
+    </p>
+    <p style="color:var(--muted);max-width:580px;margin:0 auto 3rem;font-size:0.975rem;line-height:1.8">
+      This is what it feels like when you stop playing small — arms open, breath full, surrounded by others who are done shrinking too. You belong in this room.
+    </p>
+
+    <!-- Instagram embeds — side by side on desktop -->
+    <!-- Instagram carousel — Generational Worth Workshop May 2 -->
+    <div style="display:flex;justify-content:center;margin:0 auto 2.5rem;">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DYDapSqCGlf/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;max-width:540px;min-width:326px;padding:0;width:100%;"></blockquote>
+    </div>
+
+    <!-- Venue vibes -->
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;max-width:760px;margin:0 auto">
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--white)">
+        <span style="font-size:1.4rem">🌿</span> Canyon retreat setting
+      </div>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--white)">
+        <span style="font-size:1.4rem">🏡</span> Intimate private space
+      </div>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--white)">
+        <span style="font-size:1.4rem">☀️</span> Natural light & open air
+      </div>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.25rem 1.75rem;display:flex;align-items:center;gap:0.75rem;font-size:0.9rem;color:var(--white)">
+        <span style="font-size:1.4rem">🍽️</span> Community lunch included
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IT'S FOR ── -->
+<section style="padding:6rem 2rem; background:linear-gradient(to bottom, var(--bg2), var(--bg));">
+  <div class="container">
+    <div style="max-width:760px;margin:0 auto">
+      <div class="section-label">Who Belongs in This Room</div>
+      <h2 class="section-title">Built for Conscious Entrepreneurs Ready to Do the Work</h2>
+      <div class="gold-line"></div>
+
+      <div class="who-grid">
+        <div class="who-item"><span class="who-check">✦</span><span>Coaches & Life Coaches</span></div>
+        <div class="who-item"><span class="who-check">✦</span><span>Healers & Energy Practitioners</span></div>
+        <div class="who-item"><span class="who-check">✦</span><span>Speakers & Keynote Artists</span></div>
+        <div class="who-item"><span class="who-check">✦</span><span>Authors & Thought Leaders</span></div>
+        <div class="who-item"><span class="who-check">✦</span><span>Conscious Entrepreneurs</span></div>
+        <div class="who-item"><span class="who-check">✦</span><span>Service-Based Business Owners</span></div>
+        <div class="who-item"><span class="who-check">✦</span><span>Therapists & Wellness Professionals</span></div>
+        <div class="who-item"><span class="who-check">✦</span><span>Mission-Driven Founders</span></div>
+      </div>
+
+      <p class="who-note">This is <strong style="color:var(--white)">NOT</strong> for people who want another notebook full of theory. This is for people who are ready to feel the shift — and build from that place.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WHO IS COMING ── -->
+<section style="padding:6rem 2rem; background:var(--bg);">
+  <div class="container" style="text-align:center">
+    <div class="section-label">The Community</div>
+    <h2 class="section-title">Who's In The Room With You.</h2>
+    <p style="color:var(--muted);max-width:600px;margin:0 auto 1rem;font-size:0.975rem;line-height:1.8">
+      Manifest X attracts coaches, healers, strategists, speakers, and sovereign entrepreneurs
+      who are serious about building generational wealth — in their lives, their businesses,
+      and their families. This is the caliber of your next room.
+    </p>
+    <div class="gold-line" style="margin:0 auto 3rem"></div>
+
+    <div class="wic-grid">
+
+      <!-- Sonia Ramirez / Empress -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="S">
+          <img src="sonia.jpg" alt="Sonia Ramirez" onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Sonia Ramirez</div>
+        <div class="wic-title">Multi-Unit Queen</div>
+        <a class="wic-handle" href="https://instagram.com/multiunitqueen" target="_blank" rel="noopener">@multiunitqueen</a>
+      </div>
+
+      <!-- King Richard the Lion Hart -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="R">
+          <img src="https://unavatar.io/facebook/richard.lonsbury"
+               alt="King Richard the Lion Hart"
+               onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">King Richard the Lion Hart</div>
+        <div class="wic-title">Embodied Leadership Coach</div>
+        <a class="wic-handle" href="https://instagram.com/richardlonsburymusic" target="_blank" rel="noopener">@richardlonsburymusic</a>
+      </div>
+
+      <!-- Evan Galeano -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="E">
+          <img src="evangaleano.jpg" alt="Evan Galeano" onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Evan Galeano</div>
+        <div class="wic-title">Brand Strategist</div>
+        <a class="wic-handle" href="https://instagram.com/evan_galeano" target="_blank" rel="noopener">@evan_galeano</a>
+      </div>
+
+      <!-- Alicia -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="A">
+          <img src="alicia.jpg" alt="Alicia" onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Alicia</div>
+        <div class="wic-title">Heels y Deals</div>
+        <a class="wic-handle" href="https://instagram.com/heelsydeals" target="_blank" rel="noopener">@heelsydeals</a>
+      </div>
+
+      <!-- Empress Gipson -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="E">
+          <img src="empress-gipson.jpg" alt="Empress Gipson" onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Empress Gipson</div>
+        <div class="wic-title">Divine Wealth Alchemist</div>
+      </div>
+
+      <!-- Nathan Wildes -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="N">
+          <img src="nathan-wildes.jpg"
+               alt="Nathan Wildes"
+               onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Nathan Wildes</div>
+        <div class="wic-title">Institute for Inner Peace</div>
+      </div>
+
+      <!-- Saleha -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="S">
+          <img src="saleha.jpg" alt="Saleha" onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Saleha</div>
+        <div class="wic-title">Spiritual, Somatic &amp; Womb Healer</div>
+        <a class="wic-handle" href="https://instagram.com/saleha111" target="_blank" rel="noopener">@saleha111</a>
+      </div>
+
+      <!-- Gina -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="G">
+          <img src="soul%20fam%20gina%20for%20website.jpeg" alt="Gina" onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Gina</div>
+        <div class="wic-title">Captain of Operations · Mortgage Expert</div>
+      </div>
+
+      <!-- Chad Aroo Anderson / DJ -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="C">
+          <img src="DJ%20chad.jpg" alt="Chad Aroo Anderson" onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Chad Aroo Anderson</div>
+        <div class="wic-title">DJ · Coachella 2026</div>
+        <a class="wic-handle" href="https://instagram.com/chadaroola" target="_blank" rel="noopener">@chadaroola</a>
+      </div>
+
+      <!-- Harry "DJ honeybun" Bui -->
+      <div class="wic-card">
+        <div class="wic-avatar" data-initial="H">
+          <img src="honeybun-2021.jpg" alt='Harry "DJ honeybun" Bui' onerror="this.style.display='none'" />
+        </div>
+        <div class="wic-name">Harry &ldquo;DJ honeybun&rdquo; Bui</div>
+        <div class="wic-title">Wellness &amp; Sound Healer · DJ · Brand Strategist</div>
+        <a class="wic-handle" href="https://instagram.com/harrysangbui" target="_blank" rel="noopener">@harrysangbui</a>
+      </div>
+
+    </div>
+
+    <p style="color:var(--muted); margin-top:2.5rem; font-size:0.875rem">
+      &#10022; &nbsp;Seats are application-only. Your future peers are already confirmed.
+    </p>
+  </div>
+</section>
+
+<!-- ── OUTCOMES ── -->
+<section style="padding:6rem 2rem; background:var(--bg);">
+  <div class="container" style="max-width:780px">
+    <div class="section-label">Your Transformation</div>
+    <h2 class="section-title">What You'll Walk Away With</h2>
+    <div class="gold-line"></div>
+
+    <ul class="outcomes-list">
+      <li class="outcome-item">
+        <span class="outcome-num">01</span>
+        <div class="outcome-text">
+          <h4>A Clear Identity Upgrade</h4>
+          <p>Know exactly who you need to BE — not just what you need to do — to unlock your next income level and live your f*ck yes life.</p>
+        </div>
+      </li>
+      <li class="outcome-item">
+        <span class="outcome-num">02</span>
+        <div class="outcome-text">
+          <h4>Subconscious Blocks Cleared (Live)</h4>
+          <p>Experience a live Theta Healing activation. Decades of limiting beliefs cleared in a single session — you will feel it in the room.</p>
+        </div>
+      </li>
+      <li class="outcome-item">
+        <span class="outcome-num">03</span>
+        <div class="outcome-text">
+          <h4>A 90-Day Soul-Aligned Action Plan</h4>
+          <p>Leave with a concrete roadmap mapped to your genius zone, your values, and your next revenue milestone.</p>
+        </div>
+      </li>
+      <li class="outcome-item">
+        <span class="outcome-num">04</span>
+        <div class="outcome-text">
+          <h4>High-Level Conscious Connections</h4>
+          <p>Build relationships with coaches, healers, speakers and authors who become your referral network, collaboration partners, and community.</p>
+        </div>
+      </li>
+      <li class="outcome-item">
+        <span class="outcome-num">05</span>
+        <div class="outcome-text">
+          <h4>A Signed Copy of <em>Generational Worth</em></h4>
+          <p>Receive a signed advance copy of Miro's upcoming book — the blueprint for building abundance from the inside out.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── ABOUT MIRO ── -->
+<section style="padding:6rem 2rem; background:linear-gradient(to bottom, var(--bg), var(--bg2));" id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-img-wrap">
+        <div class="about-img">
+          <img src="workshop-hero.jpg" alt="Miro Heyink — Fluxx Awards USA 2025, Las Vegas" />
+        </div>
+        <div class="about-glow"></div>
+      </div>
+      <div class="about-content">
+        <div class="section-label">Your Facilitator</div>
+        <h2 class="section-title" style="margin-bottom:0.25rem">Miro Heyink</h2>
+        <p style="font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-top:0">Retreat Facilitator · ThetaHealer · Keynote Speaker · Author</p>
+
+        <div class="credentials">
+          <span class="cred-badge">🏆 Fluxx Award Winner 2025</span>
+          <span class="cred-badge">1,000+ Entrepreneurs Transformed</span>
+          <span class="cred-badge">Author, Generational Worth</span>
+          <span class="cred-badge">Manifest X Mastermind Founder</span>
+        </div>
+
+        <p>Born in Germany, immigrated to America at 18 after a near-death experience, Miro has walked the path of transformation firsthand — from burnout and bankruptcy to building a movement of conscious entrepreneurs.</p>
+
+        <p>As a certified ThetaHealer and business strategist, he bridges the inner work with outer strategy in a way that most coaches can't — because he's lived it. His community spans coaches, healers, speakers, Super Bowl champions, Broadway performers, and 7-figure founders.</p>
+
+        <blockquote class="pull-quote">
+          "Generational Worth is an inside job. Even though I may not come from a healthy &amp; wealthy family — a healthy &amp; wealthy family comes from me."
+        </blockquote>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WALL OF LOVE ── -->
+<section id="testimonials" style="padding:6rem 0; background:linear-gradient(to bottom, var(--bg2), var(--bg));">
+  <div style="text-align:center;margin-bottom:3.5rem;padding:0 2rem">
+    <div style="display:inline-block;background:rgba(201,168,76,0.12);border:1px solid rgba(201,168,76,0.3);border-radius:999px;padding:0.35rem 1.1rem;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem">Wall of Love</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--white);margin-bottom:0.75rem">Real Results. Real Transformations.</h2>
+    <p style="color:var(--muted);font-size:0.975rem;max-width:520px;margin:0 auto">These are the people who showed up, did the work, and changed everything.</p>
+  </div>
+
+  <div class="wol-grid">
+
+    <!-- TOMMY SOBEL — FEATURED FIRST -->
+    <div class="wol-card featured">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/a4vqc99jqRs?rel=0&modestbranding=1"
+          title="How Coach Tommy 10X'd from $200 to $2000 per client"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Went from $200 per client to $2,000 — 10X'd monthly recurring revenue in 4 weeks. Now at $20K/month recurring."</p>
+        <div class="wol-person">
+          <div class="wol-name">Tommy Sobel</div>
+          <div class="wol-title">Founder, Super Conscious Therapy</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scottie O -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/CnihI1Lkfjg?rel=0&modestbranding=1"
+          title="Scottie O — Sold out Tantra Fest with flow and ease"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Sold out a 300-person event with flow and ease — and shortly after, generated $95K in sales in one day."</p>
+        <div class="wol-person">
+          <div class="wol-name">Scottie O</div>
+          <div class="wol-title">Tantra Coach · Speaker · Event Organizer</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chucky Okobi -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/YCfqah13dJM?rel=0&modestbranding=1"
+          title="NFL Champ — Money Breakthrough with Miro"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Miro The Hero — hands down the one to call for a money breakthrough."</p>
+        <div class="wol-person">
+          <div class="wol-name">Chucky Okobi</div>
+          <div class="wol-title">Super Bowl Champion &amp; Mindsight Coach</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- J Nycole -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/EBOuh7cmx8Q?rel=0&modestbranding=1"
+          title="J Nycole — This is how you manifest your dream life"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"This has been an amazing retreat — the best I've ever been to. Used Theta to break through fear and self-doubt and 10x'd my income."</p>
+        <div class="wol-person">
+          <div class="wol-name">J Nycole</div>
+          <div class="wol-title">Broadway Actor &amp; Manifestation Coach</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dr. Mansi Shah -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/lX44JJtpiDI?rel=0&modestbranding=1"
+          title="Mansi — From $20K to $200K with retreats and masterminds"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Went from $20K to $200K building retreats and masterminds. The vision became real."</p>
+        <div class="wol-person">
+          <div class="wol-name">Dr. Mansi Shah</div>
+          <div class="wol-title">Co-Founder, Abundant Tribe Leaders · Mastermind &amp; Retreat Leader</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Marianne Daugherty -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/d4ng53rsNVE?rel=0&modestbranding=1"
+          title="Marianne Daugherty — 6-week sales slump to $27K in 3 weeks"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"From a 6-week sales slump to $27K in 3 weeks — from anxious and scared to abundant and aligned."</p>
+        <div class="wol-person">
+          <div class="wol-name">Marianne Daugherty</div>
+          <div class="wol-title">Therapist &amp; Coach</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- James Whittet -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/jRb-CJPZxSQ?rel=0&modestbranding=1"
+          title="James — It's another level than anything I've ever experienced"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"It's another level than anything I've ever experienced with another coach before."</p>
+        <div class="wol-person">
+          <div class="wol-name">James Whittet</div>
+          <div class="wol-title">Digital CEO &amp; High-Performance Poker Coach</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Louis -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/SmVkT2fRtKA?rel=0&modestbranding=1"
+          title="Louis — Speaker Coach hits consistent $10K months"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Made my deposit back in 3 days. First $5K sale in 3 weeks. First $10K week in 3 months — and I've been hitting consistent $10K months ever since."</p>
+        <div class="wol-person">
+          <div class="wol-name">Louis</div>
+          <div class="wol-title">Speaker Coach &amp; CEO, Speak Powerfully Now</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scott Rowley -->
+    <div class="wol-card">
+      <div class="wol-video">
+        <iframe src="https://www.youtube.com/embed/bo7EWfbNSdw?rel=0&modestbranding=1"
+          title="Scott Rowley — 2x'd sales from $3K to $6K in 3 weeks"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="wol-body">
+        <p class="wol-quote">"Adopted the 7-figure CEO mindset and 2x'd my sales from $3K to $6K in just 3 weeks — ROI in no time."</p>
+        <div class="wol-person">
+          <div class="wol-name">Scott Rowley</div>
+          <div class="wol-title">Author · Speaker · Relationship Coach</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── SOCIAL PROOF + COMMUNITY ── -->
+<section style="padding:5rem 2rem; background:linear-gradient(to bottom, var(--bg), var(--bg2));">
+  <div class="container">
+
+    <!-- Group photos -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:960px;margin:0 auto 3.5rem;">
+      <img src="gww-room-02.jpg" alt="Generational Worth Workshop — the room, the people, the energy" loading="lazy"
+        style="width:100%;height:320px;object-fit:cover;object-position:center 20%;border-radius:16px;border:1px solid var(--glass-border);display:block;transition:transform 0.3s ease;"/>
+      <img src="gww-outdoor-03.jpg" alt="Casa Topanga — where conscious entrepreneurs gather" loading="lazy"
+        style="width:100%;height:320px;object-fit:cover;object-position:center 35%;border-radius:16px;border:1px solid var(--glass-border);display:block;transition:transform 0.3s ease;"/>
+    </div>
+
+    <!-- 92% stat strip -->
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:3rem;padding:2.5rem;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;max-width:960px;margin:0 auto 3.5rem;">
+      <div style="text-align:center">
+        <div style="font-family:'Playfair Display',serif;font-size:3rem;font-weight:800;color:var(--gold);line-height:1">92%</div>
+        <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-top:0.4rem">Five-Star Attendee Reviews</div>
+      </div>
+      <div style="width:1px;height:52px;background:var(--glass-border);flex-shrink:0"></div>
+      <div style="text-align:center">
+        <div style="font-size:1.75rem;line-height:1;margin-bottom:0.4rem">⭐⭐⭐⭐⭐</div>
+        <div style="font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)">Generational Worth Workshop</div>
+      </div>
+      <div style="width:1px;height:52px;background:var(--glass-border);flex-shrink:0"></div>
+      <div style="max-width:280px;text-align:center;font-size:0.875rem;color:var(--muted);font-style:italic;line-height:1.65">
+        "Among the highest-rated workshops in conscious entrepreneurship."
+      </div>
+    </div>
+
+    <!-- Pull quotes from attendees -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:960px;margin:0 auto;">
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.75rem;">
+        <p style="font-family:'Playfair Display',serif;font-size:0.975rem;font-style:italic;color:var(--white);line-height:1.75;border-left:3px solid var(--gold);padding-left:1rem;margin:0 0 1.25rem">"Went from $200 per client to $2,000 — 10X'd monthly recurring revenue in 4 weeks. Now at $20K/month recurring."</p>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--gold)">Tommy Sobel</div>
+        <div style="font-size:0.75rem;color:var(--muted)">Founder, Super Conscious Therapy</div>
+      </div>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.75rem;">
+        <p style="font-family:'Playfair Display',serif;font-size:0.975rem;font-style:italic;color:var(--white);line-height:1.75;border-left:3px solid var(--gold);padding-left:1rem;margin:0 0 1.25rem">"From a 6-week sales slump to $27K in 3 weeks — from anxious and scared to abundant and aligned."</p>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--gold)">MXM Member</div>
+        <div style="font-size:0.75rem;color:var(--muted)">Manifest X Mastermind</div>
+      </div>
+      <div style="background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;padding:1.75rem;">
+        <p style="font-family:'Playfair Display',serif;font-size:0.975rem;font-style:italic;color:var(--white);line-height:1.75;border-left:3px solid var(--gold);padding-left:1rem;margin:0 0 1.25rem">"Made my deposit back in 3 days. First $5K sale in 3 weeks. First $10K week in 3 months — hitting consistent $10K months ever since."</p>
+        <div style="font-size:0.8rem;font-weight:600;color:var(--gold)">MXM Member</div>
+        <div style="font-size:0.75rem;color:var(--muted)">Manifest X Mastermind</div>
+      </div>
+    </div>
+
+    <!-- Mobile: stack quote cards -->
+    <style>
+      @media(max-width:640px) {
+        .proof-grid { grid-template-columns: 1fr !important; }
+        .proof-photos { grid-template-columns: 1fr !important; }
+        .proof-photos img { height: 240px !important; }
+        .proof-stat-divider { display: none !important; }
+      }
+    </style>
+
+  </div>
+</section>
+
+<!-- ── REGISTRATION ── -->
+<section id="register" style="padding:6rem 2rem; background:var(--bg);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3.5rem">
+      <div class="section-label">Saturday · August 1 · Topanga, CA</div>
+      <h2 class="section-title">Your Seat Is Waiting.</h2>
+      <div class="gold-line" style="margin:0 auto"></div>
+    </div>
+
+    <div class="reg-layout">
+      <div class="reg-details">
+        <div>
+          <div class="price-display">
+            <span class="price-label" style="font-size:1rem;color:var(--gold);font-weight:700;letter-spacing:0.04em">Application-Only Access</span>
+          </div>
+          <p style="color:var(--muted);font-size:0.85rem;margin-top:0.5rem">Investment discussed on your qualification call.</p>
+        </div>
+
+        <div>
+          <p style="font-size:0.75rem;font-weight:600;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:1rem">What's Included</p>
+          <ul class="includes-list">
+            <li>Workshop intensive (2pm–9pm) — dinner à la carte</li>
+            <li>Community lunch included</li>
+            <li>Live Theta Healing group activation</li>
+            <li>Generational Worth workbook</li>
+            <li>Signed advance copy of <em>Generational Worth</em></li>
+            <li>Instant access to the 5-part Generational Worth Masterclass</li>
+            <li>Private WhatsApp group of like-minded conscious entrepreneurs</li>
+            <li>Opportunity to become a founding member of the new Manifest X Mastermind community launch</li>
+            <li>90-day soul-aligned action plan template</li>
+          </ul>
+        </div>
+
+        <div style="background:rgba(201,168,76,0.06);border:1px solid var(--glass-border);border-radius:16px;padding:1.5rem">
+          <p style="font-size:0.85rem;color:var(--muted);line-height:1.7"><strong style="color:var(--white)">🔒 Application Required.</strong> Seats are intentionally limited to protect the energy and quality of the room. We review every application to ensure a strong fit for you and the group.</p>
+        </div>
+      </div>
+
+      <div class="reg-form-wrap">
+        <div id="regForm">
+          <h3>Apply to See If You Qualify</h3>
+          <p>Takes 2 minutes. Miro will personally reach out within 48 hours.</p>
+          <form id="workshopForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" name="firstName" required placeholder="First name" />
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" name="lastName" required placeholder="Last name" />
+              </div>
+              <div class="form-group full">
+                <label>Email *</label>
+                <input type="email" name="email" required placeholder="your@email.com" />
+              </div>
+              <div class="form-group full">
+                <label>Phone</label>
+                <input type="tel" name="phone" placeholder="+1 (555) 000-0000" />
+              </div>
+              <div class="form-group full">
+                <label>What best describes you? *</label>
+                <select name="roles" required>
+                  <option value="" disabled selected>Select your primary focus…</option>
+                  <option value="Coach">Coach / Life Coach</option>
+                  <option value="Healer">Healer / Energy Practitioner</option>
+                  <option value="Speaker">Speaker / Keynote Artist</option>
+                  <option value="Author">Author / Writer</option>
+                  <option value="Entrepreneur">Entrepreneur / Founder</option>
+                  <option value="Therapist">Therapist / Wellness Professional</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Current Monthly Revenue</label>
+                <select name="revenue">
+                  <option value="" disabled selected>Select range…</option>
+                  <option value="Under $3K">Under $3K / month</option>
+                  <option value="$3K–$10K">$3K – $10K / month</option>
+                  <option value="$10K–$30K">$10K – $30K / month</option>
+                  <option value="$30K+">$30K+ / month</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Why do you want to attend?</label>
+                <textarea name="goals" placeholder="What are you hoping to shift, unlock, or transform at this workshop?"></textarea>
+              </div>
+              <div class="form-group full">
+                <label>How did you hear about this?</label>
+                <select name="source">
+                  <option value="" disabled selected>Select one…</option>
+                  <option value="Instagram">Instagram</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="Referral">Friend / Referral</option>
+                  <option value="Email">Email List</option>
+                  <option value="Google">Google Search</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="submit-btn" id="submitBtn">Apply to See If You Qualify &rarr;</button>
+            <p style="font-size:0.72rem;color:var(--muted);text-align:center;margin-top:1rem">🔒 Your info is private. No spam, ever.</p>
+          </form>
+        </div>
+
+        <div class="form-success" id="formSuccess">
+          <span class="check-icon">✦</span>
+          <h4>Application Received!</h4>
+          <p>Miro will personally call you or send a message to schedule a quick 30-minute call within 48 hours — to learn more about where you are, what you're building, and whether this room is the right fit for you right now.</p>
+          <p style="margin-top:1rem;color:var(--white);font-weight:600;font-size:0.9rem">While you wait, here's what you unlock immediately:</p>
+          <ul style="list-style:none;padding:0;margin:0.75rem 0 1rem;display:flex;flex-direction:column;gap:0.5rem;text-align:left">
+            <li style="font-size:0.875rem;color:var(--muted)">✦ &nbsp;5-Part Generational Worth Masterclass (online, instant access)</li>
+            <li style="font-size:0.875rem;color:var(--muted)">✦ &nbsp;Private WhatsApp community of conscious entrepreneurs</li>
+            <li style="font-size:0.875rem;color:var(--muted)">✦ &nbsp;Priority consideration as a founding Manifest X Mastermind member</li>
+          </ul>
+          <p style="margin-top:0.5rem;font-size:0.85rem">Follow <a href="https://www.instagram.com/themiroheyink/" target="_blank" style="color:var(--gold)">@themiroheyink</a> for updates in the meantime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FAQ ── -->
+<section style="padding:6rem 2rem; background:var(--bg2);">
+  <div class="container" style="text-align:center">
+    <div class="section-label">Got Questions?</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="gold-line" style="margin:0 auto"></div>
+
+    <div class="faq-list" style="text-align:left">
+      <div class="faq-item">
+        <button class="faq-q">Is this virtual or in-person? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><p>100% in-person only. The workshop takes place in Topanga Canyon, California on Saturday, August 1, 2026. The live, in-person experience IS the point — you cannot replicate this energy on Zoom.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What time does it start and end? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><p>Community lunch is included. The workshop intensive runs from 2:00pm to 9:00pm. Dinner is à la carte. Plan to stay for the full evening — the energy builds as the day goes on, and the deepest breakthroughs happen in the later sessions.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What's the refund policy? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><p>Your ticket is fully transferable — if something comes up, you can pass it to a friend or colleague. Refunds are not available within 7 days of the event. We hold this boundary to protect the integrity of the room.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is this right for me if I'm just starting out? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><p>Yes. This workshop is designed for all experience levels — from those just launching to established 6-figure entrepreneurs. The Theta Healing and identity work applies regardless of where you are. What matters most is your commitment to growth.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What should I bring? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><p>A journal, an open mind, and comfortable clothes — some of the Theta work involves movement and stillness. We provide the workbook, pens, and all materials. Leave the laptop at home.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Will there be a replay or recording? <span class="faq-chevron">+</span></button>
+        <div class="faq-a"><p>No replay. No recording. The live experience is the workshop. The breakthroughs happen in the room — in the energy, in the community, in the activation. You have to be there.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <div style="position:relative;z-index:1">
+    <div class="section-label" style="text-align:center">August 1, 2026 · Topanga, CA</div>
+    <h2>This Room Will Change You.<br/>Will You Be In It?</h2>
+    <p>Seats are limited by design. Applications close when the room is full.<br/>The next workshop won't be for months — this is your moment.</p>
+
+    <div class="final-countdown">
+      <div class="fc-unit"><span class="fc-num" id="fc-days">00</span><span class="fc-lbl">Days</span></div>
+      <span style="color:var(--gold);font-size:1.5rem;padding-top:0.1rem">:</span>
+      <div class="fc-unit"><span class="fc-num" id="fc-hours">00</span><span class="fc-lbl">Hours</span></div>
+      <span style="color:var(--gold);font-size:1.5rem;padding-top:0.1rem">:</span>
+      <div class="fc-unit"><span class="fc-num" id="fc-mins">00</span><span class="fc-lbl">Mins</span></div>
+    </div>
+
+    <a href="#register" class="btn-gold-lg">Reserve My Spot &rarr;</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<section class="footer-cta">
+  <div class="footer-links">
+    <a href="https://www.instagram.com/themiroheyink/" target="_blank">Instagram</a>
+    <a href="https://www.youtube.com/channel/UC9CLvfstjDG89mOkqOrtetw" target="_blank">YouTube</a>
+    <a href="https://www.linkedin.com/in/miroheyink/" target="_blank">LinkedIn</a>
+    <a href="index.html">Home</a>
+    <a href="events.html">Events</a>
+    <a href="press.html">Press &amp; Speaker Kit</a>
+  </div>
+  <div class="footer-bottom">© 2026 Manifest X Mastermind · All Rights Reserved</div>
+</section>
+
+<script>
+// ── PARTICLES ──
+const canvas = document.getElementById('particles');
+if (window.innerWidth > 768) {
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  resize(); window.addEventListener('resize', resize);
+  function mkP() {
+    return { x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: Math.random()*1.5+0.3, dx: (Math.random()-0.5)*0.3, dy: -Math.random()*0.4-0.1,
+      alpha: Math.random()*0.5+0.1, gold: Math.random()>0.6 };
+  }
+  for (let i=0;i<120;i++) particles.push(mkP());
+  (function tick() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach((p,i) => {
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle = p.gold ? `rgba(201,168,76,${p.alpha})` : `rgba(124,58,237,${p.alpha*0.6})`;
+      ctx.fill(); p.x+=p.dx; p.y+=p.dy;
+      if (p.y<-5) particles[i]={...mkP(),x:Math.random()*canvas.width,y:canvas.height+5};
+    });
+    requestAnimationFrame(tick);
+  })();
+}
+
+// ── NAV SCROLL SHADOW ──
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').style.boxShadow =
+    window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.5)' : 'none';
+});
+
+// ── COUNTDOWN ──
+function updateCountdown() {
+  const target = new Date('2026-08-01T14:00:00');
+  const now = new Date();
+  const diff = target - now;
+  if (diff <= 0) {
+    ['cd-days','cd-hours','cd-mins','cd-secs','fc-days','fc-hours','fc-mins'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.textContent = '00';
+    });
+    return;
+  }
+  const days  = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins  = Math.floor((diff % 3600000) / 60000);
+  const secs  = Math.floor((diff % 60000) / 1000);
+  const pad = n => String(n).padStart(2,'0');
+  document.getElementById('cd-days').textContent  = pad(days);
+  document.getElementById('cd-hours').textContent = pad(hours);
+  document.getElementById('cd-mins').textContent  = pad(mins);
+  document.getElementById('cd-secs').textContent  = pad(secs);
+  document.getElementById('fc-days').textContent  = pad(days);
+  document.getElementById('fc-hours').textContent = pad(hours);
+  document.getElementById('fc-mins').textContent  = pad(mins);
+}
+updateCountdown(); setInterval(updateCountdown, 1000);
+
+// ── HAMBURGER ──
+const hamburger = document.getElementById('hamburger');
+const mobileDrawer = document.getElementById('mobileDrawer');
+const drawerOverlay = document.getElementById('drawerOverlay');
+function openDrawer() { hamburger.classList.add('open'); mobileDrawer.classList.add('open'); drawerOverlay.classList.add('open'); document.body.style.overflow='hidden'; }
+function closeDrawer() { hamburger.classList.remove('open'); mobileDrawer.classList.remove('open'); drawerOverlay.classList.remove('open'); document.body.style.overflow=''; }
+hamburger.addEventListener('click', openDrawer);
+drawerOverlay.addEventListener('click', closeDrawer);
+mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ── FORM SUBMIT ──
+document.getElementById('workshopForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = 'Submitting…';
+
+  const fd = new FormData(e.target);
+  const data = {
+    firstName: fd.get('firstName'),
+    lastName:  fd.get('lastName'),
+    email:     fd.get('email'),
+    phone:     fd.get('phone') || '',
+    roles:     fd.get('roles') || '',
+    revenue:   fd.get('revenue') || '',
+    goals:     fd.get('goals') || '',
+    source:    fd.get('source') || 'Workshop Page',
+    level:     'connect',
+    tags:      ['workshop-may-2', 'generational-worth-workshop', 'website-lead'],
+  };
+
+  try {
+    const res = await fetch('/.netlify/functions/onboarding-submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    const json = await res.json();
+    if (json.success) {
+      window.location.href = '/workshop-thank-you';
+    } else {
+      throw new Error('Submission failed');
+    }
+  } catch {
+    btn.disabled = false;
+    btn.textContent = 'Apply to See If You Qualify →';
+    alert('Something went wrong — please try again or email us directly.');
+  }
+});
+</script>
+
+</body>
+</html>

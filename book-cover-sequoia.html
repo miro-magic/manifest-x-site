@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Generational Worth — Sequoia Edition</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Oswald:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      background:#060408;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      min-height:100vh;font-family:'Inter',sans-serif;overflow:hidden;
+    }
+    body::before{
+      content:'';position:fixed;inset:0;
+      background:radial-gradient(ellipse 80% 60% at 50% 80%, rgba(139,58,10,0.14) 0%, transparent 60%),
+                 radial-gradient(ellipse 50% 40% at 50% 0%, rgba(15,10,30,0.8) 0%, transparent 70%);
+      pointer-events:none;
+    }
+
+    /* ─── 3D SCENE ─── */
+    .scene{perspective:1400px;perspective-origin:50% 48%}
+
+    .book{
+      width:340px;height:500px;
+      position:relative;transform-style:preserve-3d;
+      transform:rotateY(-26deg) rotateX(3deg);
+      animation:float 7s ease-in-out infinite;
+      filter:
+        drop-shadow(0 80px 60px rgba(0,0,0,0.85))
+        drop-shadow(-8px 20px 40px rgba(0,0,0,0.7))
+        drop-shadow(0 0 50px rgba(201,122,46,0.1));
+    }
+    @keyframes float{
+      0%,100%{transform:rotateY(-26deg) rotateX(3deg) translateY(0)}
+      50%    {transform:rotateY(-26deg) rotateX(3deg) translateY(-16px)}
+    }
+
+    /* ─── FRONT COVER ─── */
+    .face{
+      position:absolute;width:340px;height:500px;
+      overflow:hidden;backface-visibility:hidden;
+      border-radius:2px 5px 5px 2px;
+      background:#030210;
+    }
+
+    /* Full-bleed sky gradient */
+    .sky{
+      position:absolute;inset:0;
+      background:linear-gradient(
+        180deg,
+        #030208  0%,
+        #0a0620  8%,
+        #130a35  18%,
+        #1c0e42  26%,
+        #1e1028  35%,
+        #2c1510  48%,
+        #5a2a0a  62%,
+        #8b3e08  72%,
+        #c97a2e  84%,
+        #e8a04a  92%,
+        #f5c060  100%
+      );
+    }
+
+    /* Stars top section */
+    .stars{position:absolute;top:0;left:0;right:0;height:45%;overflow:hidden;pointer-events:none;}
+    .stars::before{
+      content:'';position:absolute;inset:0;
+      background-image:
+        radial-gradient(1px 1px at 22% 12%, rgba(255,255,255,0.7) 0%, transparent 100%),
+        radial-gradient(1px 1px at 68% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 45% 20%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 15% 30%, rgba(255,255,255,0.8) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 22%, rgba(255,255,255,0.55) 0%, transparent 100%),
+        radial-gradient(1px 1px at 55% 35%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 32% 42%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(0.8px 0.8px at 88% 38%, rgba(255,255,255,0.45) 0%, transparent 100%),
+        radial-gradient(1px 1px at 10% 18%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(0.8px 0.8px at 72% 44%, rgba(255,255,255,0.4) 0%, transparent 100%);
+    }
+
+    /* Horizon glow */
+    .horizon{
+      position:absolute;bottom:0;left:0;right:0;height:40%;
+      background:radial-gradient(ellipse 90% 60% at 50% 100%, rgba(232,160,74,0.35) 0%, transparent 70%);
+    }
+
+    /* Atmospheric haze band */
+    .haze{
+      position:absolute;
+      top:52%;left:0;right:0;height:16%;
+      background:linear-gradient(180deg, transparent 0%, rgba(90,42,10,0.2) 50%, transparent 100%);
+    }
+
+    /* ─── SEQUOIA SILHOUETTE ─── */
+    .tree-wrap{
+      position:absolute;
+      bottom:154px;
+      left:50%;transform:translateX(-50%);
+      width:240px;
+      filter:
+        drop-shadow(0 0 22px rgba(201,122,46,0.28))
+        drop-shadow(3px 0 12px rgba(201,122,46,0.15));
+    }
+    .tree-wrap svg{width:100%;display:block}
+
+    /* Subtle ground fog at roots */
+    .ground-fog{
+      position:absolute;
+      bottom:150px;left:0;right:0;height:24px;
+      background:linear-gradient(180deg, transparent 0%, rgba(201,122,46,0.12) 60%, transparent 100%);
+    }
+
+    /* ─── TEXT LAYER ─── */
+    .cover-text{
+      position:absolute;bottom:0;left:0;right:0;
+      padding:0 22px 20px;
+      background:linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.6) 60%, transparent 100%);
+    }
+
+    .pub-line{
+      font-family:'Inter',sans-serif;font-size:0.45rem;
+      letter-spacing:0.28em;text-transform:uppercase;
+      color:rgba(201,122,46,0.5);margin-bottom:8px;
+    }
+
+    .rule-gold{
+      width:100%;height:1px;
+      background:linear-gradient(90deg,transparent,#c9a84c,rgba(201,168,76,0.3));
+      margin-bottom:8px;
+    }
+
+    .title-generational{
+      font-family:'Playfair Display',serif;
+      font-size:1.05rem;font-weight:700;
+      letter-spacing:0.22em;text-transform:uppercase;
+      background:linear-gradient(135deg,#e4c97e,#c9a84c,#9a7a2e);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+      display:block;margin-bottom:0;line-height:1;
+    }
+
+    .title-worth{
+      font-family:'Playfair Display',serif;
+      font-size:3.8rem;font-weight:900;
+      letter-spacing:-0.02em;line-height:0.9;
+      color:#faf5ff;display:block;
+      text-shadow:0 2px 30px rgba(0,0,0,0.8);
+      margin-bottom:9px;
+    }
+
+    .title-rule{
+      width:48px;height:2px;
+      background:linear-gradient(90deg,#c9a84c,rgba(201,168,76,0.2));
+      margin-bottom:8px;
+    }
+
+    .subtitle{
+      font-size:0.5rem;font-weight:400;
+      letter-spacing:0.1em;text-transform:uppercase;
+      color:rgba(228,201,126,0.6);line-height:1.6;
+      margin-bottom:10px;
+    }
+
+    .author{
+      font-family:'Oswald',sans-serif;
+      font-size:0.62rem;font-weight:400;
+      letter-spacing:0.3em;text-transform:uppercase;
+      color:rgba(245,240,255,0.55);
+    }
+
+    /* Top badge */
+    .top-badge{
+      position:absolute;top:18px;left:22px;right:22px;
+      display:flex;justify-content:space-between;align-items:center;
+    }
+    .badge-left{
+      font-size:0.4rem;letter-spacing:0.2em;text-transform:uppercase;
+      color:rgba(201,122,46,0.45);font-family:'Inter',sans-serif;
+    }
+    .badge-right{
+      font-size:0.4rem;letter-spacing:0.15em;text-transform:uppercase;
+      color:rgba(245,240,255,0.25);font-family:'Inter',sans-serif;
+    }
+
+    /* Grain texture overlay */
+    .grain{
+      position:absolute;inset:0;pointer-events:none;opacity:0.018;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size:128px 128px;
+    }
+
+    /* ─── SPINE ─── (thick — real book feel) */
+    .spine{
+      position:absolute;
+      width:56px;height:500px;
+      background:linear-gradient(90deg,#080408 0%,#120810 35%,#1c1014 70%,#100808 100%);
+      left:-56px;top:0;
+      transform-origin:right center;transform:rotateY(-90deg);
+      border-radius:6px 0 0 6px;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .spine::before{
+      content:'';position:absolute;top:0;bottom:0;right:0;width:2px;
+      background:linear-gradient(180deg,transparent 5%,#c9a84c 30%,#9a7a2e 70%,transparent 95%);
+    }
+    .spine::after{
+      content:'';position:absolute;top:0;bottom:0;left:0;width:1px;
+      background:rgba(255,255,255,0.04);
+    }
+    .spine-content{
+      writing-mode:vertical-rl;transform:rotate(180deg);
+      display:flex;flex-direction:row;align-items:center;gap:12px;
+      pointer-events:none;
+    }
+    .spine-title{
+      font-family:'Playfair Display',serif;font-size:0.72rem;font-weight:900;
+      letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.8);
+      white-space:nowrap;
+    }
+    .spine-dot{color:rgba(201,168,76,0.4);font-size:0.5rem;}
+    .spine-author{
+      font-family:'Oswald',sans-serif;font-size:0.55rem;font-weight:300;
+      letter-spacing:0.25em;text-transform:uppercase;color:rgba(245,240,255,0.4);
+      white-space:nowrap;
+    }
+    /* Spine book bands (decorative horizontal rules) */
+    .spine-band{
+      position:absolute;left:4px;right:4px;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(201,168,76,0.25),transparent);
+    }
+
+    /* ─── PAGE EDGES ─── (thick stack) */
+    .pages{
+      position:absolute;width:18px;height:494px;
+      background:linear-gradient(90deg,#f2e8d2 0%,#ede0c4 25%,#f5ecda 55%,#e8dfc8 80%,#ddd0b8 100%);
+      right:-18px;top:3px;
+      transform-origin:left center;transform:rotateY(90deg);
+      border-radius:0 3px 3px 0;
+    }
+    .pages::before{
+      content:'';position:absolute;inset:0;
+      background:repeating-linear-gradient(0deg,transparent 0px,transparent 2.5px,rgba(0,0,0,0.06) 2.5px,rgba(0,0,0,0.06) 3px);
+    }
+    .pages::after{
+      content:'';position:absolute;top:0;bottom:0;right:0;width:4px;
+      background:linear-gradient(90deg,transparent,rgba(0,0,0,0.15));
+    }
+
+    /* ─── BACK COVER ─── */
+    .back{
+      position:absolute;width:340px;height:500px;
+      background:linear-gradient(160deg,#0a0820,#060408);
+      transform:rotateY(180deg);backface-visibility:hidden;
+      border-radius:5px 2px 2px 5px;
+    }
+
+    /* Book edge bevel on front */
+    .face::after{
+      content:'';position:absolute;top:0;bottom:0;left:0;width:4px;
+      background:linear-gradient(90deg,rgba(0,0,0,0.5),transparent);
+      pointer-events:none;z-index:10;
+    }
+
+    /* ─── BELOW BOOK LABEL ─── */
+    .book-label{margin-top:52px;text-align:center;z-index:10;}
+    .label-eyebrow{font-size:0.55rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(201,122,46,0.4);margin-bottom:5px;}
+    .label-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:#f5f0ff;}
+    .label-sub{font-size:0.6rem;color:rgba(228,201,126,0.45);letter-spacing:0.06em;margin-top:3px;}
+
+    /* ─── BUTTONS ─── */
+    .actions{margin-top:26px;display:flex;gap:12px;z-index:10;}
+    .btn{
+      padding:0.65rem 1.5rem;border-radius:50px;
+      font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:600;
+      letter-spacing:0.1em;text-transform:uppercase;
+      cursor:pointer;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,#e4c97e,#c9a84c,#9a7a2e);
+      color:#060408;border:none;box-shadow:0 4px 24px rgba(201,168,76,0.3);
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(201,168,76,0.45);}
+    .btn-outline{
+      background:transparent;color:rgba(201,168,76,0.7);
+      border:1px solid rgba(201,168,76,0.3);
+    }
+    .btn-outline:hover{border-color:#c9a84c;color:#c9a84c;transform:translateY(-2px);}
+  </style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="book" id="book">
+
+    <!-- Pages stack (right face) -->
+    <div class="pages"></div>
+
+    <!-- Back -->
+    <div class="back"></div>
+
+    <!-- Spine -->
+    <div class="spine">
+      <div class="spine-band" style="top:60px;"></div>
+      <div class="spine-band" style="bottom:60px;"></div>
+      <div class="spine-content">
+        <span class="spine-title">Generational Worth</span>
+        <span class="spine-dot">◆</span>
+        <span class="spine-author">Miro Heyink</span>
+      </div>
+    </div>
+
+    <!-- FRONT COVER -->
+    <div class="face">
+      <div class="sky"></div>
+      <div class="stars"></div>
+      <div class="haze"></div>
+      <div class="horizon"></div>
+      <div class="grain"></div>
+
+      <!-- THE SEQUOIA -->
+      <div class="tree-wrap">
+        <svg viewBox="0 0 240 370" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax meet">
+          <defs>
+            <!-- Main tree gradient: dark at top (night sky reading), amber rim on right -->
+            <linearGradient id="treeMain" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="#060e04"/>
+              <stop offset="45%"  stop-color="#0d1a08"/>
+              <stop offset="80%"  stop-color="#1a2a0c"/>
+              <stop offset="100%" stop-color="#0d1a08"/>
+            </linearGradient>
+            <!-- Amber right-rim backlight -->
+            <linearGradient id="rimLight" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%"   stop-color="transparent"/>
+              <stop offset="60%"  stop-color="transparent"/>
+              <stop offset="85%"  stop-color="rgba(201,122,46,0.18)"/>
+              <stop offset="100%" stop-color="rgba(232,160,74,0.30)"/>
+            </linearGradient>
+            <!-- Vertical amber glow from roots -->
+            <linearGradient id="rootGlow" x1="0%" y1="100%" x2="0%" y2="0%">
+              <stop offset="0%"  stop-color="rgba(201,122,46,0.55)"/>
+              <stop offset="20%" stop-color="rgba(139,58,10,0.20)"/>
+              <stop offset="50%" stop-color="rgba(50,20,5,0.05)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </linearGradient>
+            <!-- Glow halo behind tree -->
+            <radialGradient id="treeHalo" cx="50%" cy="70%" r="55%">
+              <stop offset="0%"   stop-color="rgba(201,122,46,0.22)"/>
+              <stop offset="50%"  stop-color="rgba(139,58,10,0.08)"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+
+          <!-- Amber halo behind tree -->
+          <ellipse cx="120" cy="280" rx="100" ry="130" fill="url(#treeHalo)" opacity="0.9"/>
+
+          <!-- ROOT GLOW wash -->
+          <rect x="60" y="300" width="120" height="70" fill="url(#rootGlow)" opacity="0.8"/>
+
+          <!--
+            TRUE GIANT SEQUOIA SILHOUETTE
+            Profile: tall narrow cone with horizontal tiered branches
+            widest at ~55% height, tapers to spire at top
+            Lower branches shorter (natural die-off on old trees)
+          -->
+          <path d="
+            M 120,4
+            L 116,16  L 110,22  L 113,26
+            L 107,36  L 100,43  L 103,48
+            L  96,60  L  88,68  L  92,73
+            L  85,87  L  75,97  L  79,103
+            L  70,118 L  58,131 L  63,137
+            L  52,153 L  38,169 L  45,175
+            L  33,193 L  18,213 L  28,220
+            L  22,238 L   8,260 L  20,266
+            L  18,282 L   6,304 L  19,309
+            L  22,326 L  12,348 L  26,353
+            L  38,364 L  90,368
+            L  96,366 L  98,358
+            L 102,370
+            L 138,370
+            L 142,358 L 144,366
+            L 150,368 L 202,364
+            L 214,353 L 228,348 L 218,326
+            L 221,309 L 234,304 L 222,282
+            L 220,266 L 232,260 L 218,238
+            L 212,220 L 222,213 L 207,193
+            L 195,175 L 202,169 L 188,153
+            L 177,137 L 182,131 L 170,118
+            L 161,103 L 165,97  L 155,87
+            L 148,73  L 152,68  L 144,60
+            L 137,48  L 140,43  L 133,36
+            L 127,26  L 130,22  L 124,16
+            Z
+          " fill="url(#treeMain)" filter="url(#softGlow)"/>
+
+          <!-- Amber rim-light overlay (right side backlit) -->
+          <path d="
+            M 120,4
+            L 124,16 L 130,22 L 127,26
+            L 133,36 L 140,43 L 137,48
+            L 144,60 L 152,68 L 148,73
+            L 155,87 L 165,97  L 161,103
+            L 170,118 L 182,131 L 177,137
+            L 188,153 L 202,169 L 195,175
+            L 207,193 L 222,213 L 212,220
+            L 218,238 L 232,260 L 220,266
+            L 222,282 L 234,304 L 221,309
+            L 218,326 L 228,348 L 214,353
+            L 202,364 L 150,368 L 144,366 L 142,358 L 138,370
+            L 120,370
+            Z
+          " fill="url(#rimLight)"/>
+
+          <!-- Trunk highlight: subtle vertical amber strip down the center-right -->
+          <path d="M 124,360 L 122,200 L 126,200 L 128,360 Z" fill="rgba(201,122,46,0.08)"/>
+
+          <!-- Bark texture: subtle vertical striations on trunk -->
+          <g stroke="rgba(0,0,0,0.25)" stroke-width="0.6" fill="none">
+            <path d="M 117,368 C 116,320 115,260 116,200 C 117,150 118,100 119,50"/>
+            <path d="M 121,368 C 121,320 120,260 121,200 C 121,150 122,100 122,50"/>
+            <path d="M 125,368 C 125,320 125,260 125,200 C 125,150 125,100 124,50"/>
+          </g>
+
+          <!-- Root flare: gentle widening at the very base -->
+          <path d="M 90,368 C 80,365 60,368 40,372 L 38,368 L 90,364 Z" fill="rgba(10,20,6,0.6)"/>
+          <path d="M 150,368 C 160,365 180,368 200,372 L 202,368 L 150,364 Z" fill="rgba(10,20,6,0.6)"/>
+
+          <!-- Ground shadow -->
+          <ellipse cx="120" cy="370" rx="95" ry="8" fill="rgba(0,0,0,0.5)"/>
+        </svg>
+      </div>
+
+      <div class="ground-fog"></div>
+
+      <!-- Top badge -->
+      <div class="top-badge">
+        <span class="badge-left">Manifest X · Where Soul Meets Strategy</span>
+        <span class="badge-right">Coming 2026</span>
+      </div>
+
+      <!-- TEXT BLOCK -->
+      <div class="cover-text">
+        <div class="pub-line">A Manifest X Book</div>
+        <div class="rule-gold"></div>
+        <span class="title-generational">Generational</span>
+        <span class="title-worth">Worth</span>
+        <div class="title-rule"></div>
+        <div class="subtitle">The Soul-Aligned Strategy<br/>From Anxious &amp; Alone to Abundant &amp; Aligned</div>
+        <div class="author">Miro Heyink</div>
+      </div>
+    </div><!-- /face -->
+
+  </div><!-- /book -->
+</div><!-- /scene -->
+
+<div class="book-label">
+  <div class="label-eyebrow">Coming 2026</div>
+  <div class="label-title">Generational Worth</div>
+  <div class="label-sub">The Soul-Aligned Strategy · Miro Heyink</div>
+</div>
+
+<div class="actions">
+  <button class="btn btn-primary" onclick="captureBook()">Save as Image</button>
+  <a class="btn btn-outline" href="/arc">Join the ARC →</a>
+</div>
+
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script>
+  // Mouse parallax
+  document.addEventListener('mousemove', e => {
+    const cx = window.innerWidth/2, cy = window.innerHeight/2;
+    const dx = (e.clientX - cx)/cx, dy = (e.clientY - cy)/cy;
+    document.getElementById('book').style.transform =
+      `rotateY(${-26 + dx*9}deg) rotateX(${3 - dy*4}deg)`;
+  });
+
+  async function captureBook(){
+    try{
+      const scene = document.querySelector('.scene');
+      const canvas = await html2canvas(scene,{backgroundColor:'#060408',scale:2});
+      const a = document.createElement('a');
+      a.download = 'generational-worth-sequoia.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    }catch(e){ alert('Right-click → Save image'); }
+  }
+</script>
+</body>
+</html>

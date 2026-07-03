@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Featured — Miro Heyink | Manifest X Mastermind</title>
+  <meta name="description" content="Browse Miro Heyink's stage appearances, podcast features, keynote reviews, and media credentials. Everything a podcast host or event organizer needs to book him." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --obsidian: #0d0d14;
+      --gold: #c9a84c;
+      --gold-light: #e4c97e;
+      --gold-dark: #9a7a2e;
+      --violet: #7c3aed;
+      --white: #f5f0ff;
+      --muted: #a89dbf;
+      --glass: rgba(255,255,255,0.04);
+      --glass-b: rgba(201,168,76,0.2);
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--obsidian); color: var(--white); font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.75; min-height: 100vh; overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(13,13,20,0.92); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--glass-b);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; }
+    .nav-logo img { height: 36px; width: auto; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000 !important; font-weight: 700 !important; font-size: 0.82rem !important;
+      padding: 0.55rem 1.4rem; border-radius: 999px; transition: transform 0.2s, box-shadow 0.2s !important;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.3); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 140px 24px 100px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,0.1) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(124,58,237,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 10% 70%, rgba(124,58,237,0.07) 0%, transparent 55%);
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 780px; }
+    .eyebrow {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    }
+    .eyebrow span { opacity: 0.4; }
+    h1 {
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.07; margin-bottom: 1.25rem;
+    }
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.8;
+      max-width: 560px; margin: 0 auto 2.5rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000; padding: 0.9rem 2.2rem; border-radius: 999px;
+      font-weight: 700; font-size: 0.92rem; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(201,168,76,0.35); }
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1.5px solid rgba(201,168,76,0.5); color: var(--gold);
+      padding: 0.9rem 2.2rem; border-radius: 999px;
+      font-weight: 600; font-size: 0.92rem; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.08); transform: translateY(-2px); }
+
+    /* ── SECTION BASE ── */
+    .section { padding: 6rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; text-align: center;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif; font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.15; text-align: center; margin-bottom: 0.75rem;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 0.95rem; text-align: center;
+      max-width: 560px; margin: 0 auto 3.5rem; line-height: 1.8;
+    }
+    .gold-line {
+      width: 48px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      margin: 0 auto 1.5rem;
+    }
+
+    /* ── LOGO TICKER ── */
+    .ticker-section { padding: 4rem 0 3rem; background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04); }
+    .ticker-label { text-align: center; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 2rem; }
+    .partners-wrap {
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .partners-track {
+      display: flex; gap: 3.5rem; align-items: center; width: max-content;
+      animation: scroll-left 45s linear infinite;
+    }
+    .partners-track.reverse { animation-direction: reverse; animation-duration: 55s; margin-top: 2rem; }
+    @keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .partner-logo {
+      height: 48px; width: auto; object-fit: contain;
+      filter: grayscale(1) brightness(1.8) contrast(1.1); opacity: 0.7;
+      transition: opacity 0.3s, filter 0.3s; flex-shrink: 0;
+    }
+    .partner-logo:hover { filter: none; opacity: 1; }
+    /* Text-only partner badge for ones without logos */
+    .partner-text-badge {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: rgba(201,168,76,0.5); white-space: nowrap; flex-shrink: 0;
+      padding: 6px 16px; border: 1px solid rgba(201,168,76,0.2); border-radius: 999px;
+    }
+
+    /* ── FLUXX AWARD CARD ── */
+    .award-card {
+      max-width: 900px; margin: 0 auto;
+      background: var(--glass); border: 1px solid var(--glass-b); border-radius: 24px; overflow: hidden;
+      display: grid; grid-template-columns: 1fr 380px;
+    }
+    .award-content { padding: 3.5rem; }
+    .award-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.25rem; }
+    .award-title { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 900; line-height: 1.2; margin-bottom: 0.5rem; }
+    .award-meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.75rem; }
+    .award-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .chip {
+      padding: 5px 14px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); color: var(--gold);
+    }
+    .award-photo { position: relative; overflow: hidden; min-height: 280px; }
+    .award-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .award-photo-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(13,13,20,0.3), transparent); }
+
+    /* ── PODCAST SECTION ── */
+    .podcast-featured {
+      max-width: 900px; margin: 0 auto 3rem;
+      background: linear-gradient(135deg, rgba(201,168,76,0.07) 0%, rgba(124,58,237,0.05) 100%);
+      border: 1px solid rgba(201,168,76,0.3); border-radius: 24px; padding: 3rem 3.5rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+    }
+    .podcast-mic { font-size: 2.5rem; margin-bottom: 1rem; }
+    .podcast-tag { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
+    .podcast-show { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--white); margin-bottom: 0.25rem; }
+    .podcast-host-line { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+    .podcast-stat {
+      font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700;
+      color: var(--gold-light); line-height: 1.3; max-width: 400px;
+    }
+    .podcast-stat-attr { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
+    .podcast-cta { text-align: right; }
+
+    .podcast-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; max-width: 900px; margin: 0 auto; }
+    .podcast-card {
+      background: var(--glass); border: 1px solid rgba(255,255,255,0.07); border-radius: 16px;
+      padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .podcast-card-icon { font-size: 1.5rem; }
+    .podcast-card-show { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; color: var(--white); }
+    .podcast-card-host { font-size: 0.78rem; color: var(--muted); }
+    .podcast-card-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold); background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+      padding: 4px 10px; border-radius: 999px; width: fit-content;
+    }
+
+    /* ── STAGE APPEARANCES ── */
+    .stage-featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 900px; margin: 0 auto 2.5rem; }
+    .stage-card {
+      background: var(--glass); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px;
+      padding: 2rem 2.25rem; position: relative; overflow: hidden;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .stage-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-3px); }
+    .stage-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 90% 10%, rgba(201,168,76,0.04) 0%, transparent 70%);
+    }
+    .stage-emoji { font-size: 2rem; margin-bottom: 1rem; }
+    .stage-tag { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .stage-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; line-height: 1.3; }
+    .stage-location { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.9rem; }
+    .stage-desc { font-size: 0.86rem; color: var(--muted); line-height: 1.7; }
+
+    /* Also on stage compact tiles */
+    .also-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 900px; margin: 0 auto 2.5rem; justify-content: center; }
+    .also-tile {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 0.9rem 1.4rem; text-align: center; min-width: 160px;
+      transition: border-color 0.2s;
+    }
+    .also-tile:hover { border-color: rgba(201,168,76,0.25); }
+    .also-tile-name { font-size: 0.85rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+    .also-tile-loc { font-size: 0.72rem; color: var(--muted); }
+
+    /* Retreat pills */
+    .retreat-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; max-width: 900px; margin: 0 auto; }
+    .retreat-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 8px 20px; border-radius: 999px;
+      background: rgba(124,58,237,0.08); border: 1px solid rgba(124,58,237,0.25);
+      font-size: 0.82rem; font-weight: 600; color: var(--white);
+    }
+
+    /* ── QUOTES ── */
+    .quotes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 1000px; margin: 0 auto 2.5rem; }
+    .quote-card {
+      background: var(--glass); border: 1px solid rgba(255,255,255,0.07); border-radius: 20px;
+      padding: 2rem; display: flex; flex-direction: column;
+    }
+    .quote-stars { color: var(--gold); font-size: 0.8rem; letter-spacing: 0.15em; margin-bottom: 1rem; }
+    .quote-text {
+      font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem;
+      color: var(--white); line-height: 1.65; margin-bottom: 1.25rem; flex: 1;
+    }
+    .quote-author { font-size: 0.78rem; font-weight: 600; color: var(--gold); }
+    .quote-role { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+
+    .stat-badge {
+      max-width: 900px; margin: 0 auto;
+      background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+      border: 1px solid rgba(201,168,76,0.25); border-radius: 20px;
+      padding: 2rem 3rem; display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; justify-content: center;
+    }
+    .stat-item { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--gold-light); line-height: 1; margin-bottom: 0.25rem; }
+    .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em; }
+    .stat-divider { width: 1px; height: 60px; background: rgba(201,168,76,0.2); }
+
+    /* ── VIDEO ── */
+    .video-wrap { max-width: 840px; margin: 0 auto; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; background: #000; box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,168,76,0.2); }
+    .video-wrap iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    /* ── TOPICS ── */
+    .topics-row { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; max-width: 800px; margin: 0 auto 2rem; }
+    .topic-pill {
+      padding: 10px 22px; border-radius: 999px;
+      border: 1px solid rgba(201,168,76,0.35); background: rgba(201,168,76,0.06);
+      font-size: 0.85rem; font-weight: 500; color: var(--white); transition: all 0.2s;
+    }
+    .topic-pill:hover { background: rgba(201,168,76,0.12); border-color: rgba(201,168,76,0.6); }
+
+    /* ── CTA SECTION ── */
+    .cta-section {
+      text-align: center; padding: 7rem 2rem;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 60% at 20% 80%, rgba(124,58,237,0.07) 0%, transparent 60%);
+    }
+    .cta-contact { font-size: 0.82rem; color: var(--muted); margin-top: 1.75rem; }
+    .cta-contact a { color: var(--gold); text-decoration: none; }
+    .cta-contact a:hover { color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid rgba(255,255,255,0.06); padding: 2.5rem 2rem; text-align: center; }
+    footer p { font-size: 0.8rem; color: var(--muted); }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .award-card { grid-template-columns: 1fr; }
+      .award-photo { min-height: 220px; }
+      .podcast-featured { grid-template-columns: 1fr; }
+      .podcast-cta { text-align: left; }
+      .podcast-grid { grid-template-columns: 1fr; }
+      .stage-featured-grid { grid-template-columns: 1fr; }
+      .quotes-grid { grid-template-columns: 1fr; }
+      .stat-badge { flex-direction: column; gap: 1.5rem; padding: 2rem; }
+      .stat-divider { width: 60px; height: 1px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a href="/" class="nav-logo">
+    <img src="/manifest-logo.png" alt="Manifest X Mastermind" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="/press" class="active">Press</a></li>
+    <li><a href="/featured" style="color:var(--gold)">Featured</a></li>
+    <li><a href="/events">Events</a></li>
+    <li><a href="/meetmiro" class="nav-cta">Book Miro</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">In Demand <span>·</span> On Stage <span>·</span> In the Room</div>
+    <h1>Where the World<br>is <span class="gold-text">Watching Miro.</span></h1>
+    <p class="hero-sub">Browse stage appearances, podcast features, and audience reviews — everything a podcast host or event organizer needs to make the call.</p>
+    <div class="hero-btns">
+      <a href="/meetmiro" class="btn-gold">Book Miro →</a>
+      <a href="/press" class="btn-outline">Full Press Kit</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUSTED BY TICKER ══ -->
+<div class="ticker-section">
+  <div class="ticker-label">Trusted By &amp; Presented To</div>
+
+  <div class="partners-wrap">
+    <div class="partners-track">
+      <img class="partner-logo" src="partners/ford motors logo.png" alt="Ford Motors" />
+      <img class="partner-logo" src="partners/T-Mobile Logo..png" alt="T-Mobile" />
+      <img class="partner-logo" src="partners/University of Cambridge Logo.png" alt="University of Cambridge" />
+      <img class="partner-logo" src="partners/Theta Healing Logo.png" alt="Theta Healing" />
+      <img class="partner-logo" src="partners/RockYourGift logo.png" alt="Rock Your Gift" />
+      <img class="partner-logo" src="partners/Unconventional life. Logo.png" alt="Unconventional Life" />
+      <img class="partner-logo" src="partners/Austin Tantra Fest.webp" alt="Austin Tantra Fest" />
+      <img class="partner-logo" src="partners/vmlyr_logo.jpg" alt="VMLY&R" />
+      <img class="partner-logo" src="partners/cerner_corporation_logo.jpg" alt="Cerner" />
+      <img class="partner-logo" src="partners/oneday org logo.png" alt="One Day" />
+      <img class="partner-logo" src="partners/LBP logo.png" alt="LBP" />
+      <span class="partner-text-badge">🏆 Fluxx Awards USA</span>
+      <span class="partner-text-badge">🏈 NFL Champions</span>
+      <span class="partner-text-badge">Fortune 500</span>
+      <!-- duplicate for seamless loop -->
+      <img class="partner-logo" src="partners/ford motors logo.png" alt="Ford Motors" />
+      <img class="partner-logo" src="partners/T-Mobile Logo..png" alt="T-Mobile" />
+      <img class="partner-logo" src="partners/University of Cambridge Logo.png" alt="University of Cambridge" />
+      <img class="partner-logo" src="partners/Theta Healing Logo.png" alt="Theta Healing" />
+      <img class="partner-logo" src="partners/RockYourGift logo.png" alt="Rock Your Gift" />
+      <img class="partner-logo" src="partners/Unconventional life. Logo.png" alt="Unconventional Life" />
+      <img class="partner-logo" src="partners/Austin Tantra Fest.webp" alt="Austin Tantra Fest" />
+      <img class="partner-logo" src="partners/vmlyr_logo.jpg" alt="VMLY&R" />
+      <img class="partner-logo" src="partners/cerner_corporation_logo.jpg" alt="Cerner" />
+      <img class="partner-logo" src="partners/oneday org logo.png" alt="One Day" />
+      <img class="partner-logo" src="partners/LBP logo.png" alt="LBP" />
+      <span class="partner-text-badge">🏆 Fluxx Awards USA</span>
+      <span class="partner-text-badge">🏈 NFL Champions</span>
+      <span class="partner-text-badge">Fortune 500</span>
+    </div>
+  </div>
+
+  <div class="partners-wrap">
+    <div class="partners-track reverse">
+      <img class="partner-logo" src="partners/Gravel to Castle Logo.png" alt="Gravel to Castle" />
+      <img class="partner-logo" src="partners/Institute for Inner Peace logo.webp" alt="Institute for Inner Peace" />
+      <img class="partner-logo" src="partners/Children's Defense Fund Logo.png" alt="Children's Defense Fund" />
+      <img class="partner-logo" src="partners/download salvation army.png" alt="The Salvation Army" />
+      <img class="partner-logo" src="partners/Torch Foundation Logo.jpg" alt="Torch Foundation" />
+      <img class="partner-logo" src="partners/Concept Conference Logo PNG .png" alt="Concept Conference" />
+      <img class="partner-logo" src="partners/a21 logo.png" alt="A21" />
+      <img class="partner-logo" src="partners/UMKC logo.jpg" alt="UMKC" />
+      <img class="partner-logo" src="partners/The Journal of Lost Time Logo.png" alt="The Journal of Lost Time" />
+      <img class="partner-logo" src="partners/Storyteller Overland  logo.png" alt="Storyteller Overland" />
+      <!-- duplicate -->
+      <img class="partner-logo" src="partners/Gravel to Castle Logo.png" alt="Gravel to Castle" />
+      <img class="partner-logo" src="partners/Institute for Inner Peace logo.webp" alt="Institute for Inner Peace" />
+      <img class="partner-logo" src="partners/Children's Defense Fund Logo.png" alt="Children's Defense Fund" />
+      <img class="partner-logo" src="partners/download salvation army.png" alt="The Salvation Army" />
+      <img class="partner-logo" src="partners/Torch Foundation Logo.jpg" alt="Torch Foundation" />
+      <img class="partner-logo" src="partners/Concept Conference Logo PNG .png" alt="Concept Conference" />
+      <img class="partner-logo" src="partners/a21 logo.png" alt="A21" />
+      <img class="partner-logo" src="partners/UMKC logo.jpg" alt="UMKC" />
+      <img class="partner-logo" src="partners/The Journal of Lost Time Logo.png" alt="The Journal of Lost Time" />
+      <img class="partner-logo" src="partners/Storyteller Overland  logo.png" alt="Storyteller Overland" />
+    </div>
+  </div>
+</div>
+
+<!-- ══ FLUXX AWARDS ══ -->
+<section class="section" style="background: linear-gradient(to bottom, var(--obsidian), #0f0f1a)">
+  <div class="container">
+    <div class="section-label">🏆 Recognition</div>
+    <h2 class="section-title">Featured Credential</h2>
+    <div class="gold-line"></div>
+
+    <div class="award-card">
+      <div class="award-content">
+        <div class="award-tag">🏆 Award · 2025</div>
+        <div class="award-title">Fluxx Awards<br><span class="gold-text">USA 2025</span></div>
+        <div class="award-meta">Joshua Tree, California</div>
+        <p style="color:var(--muted);font-size:0.92rem;line-height:1.8;margin-bottom:1.75rem">
+          Recognized nationally for purpose-driven leadership at the intersection of entrepreneurship, education, and global impact. One of a select group honored at the Fluxx Awards USA ceremony.
+        </p>
+        <div class="award-chips">
+          <span class="chip">Purpose-Driven Leadership</span>
+          <span class="chip">Education</span>
+          <span class="chip">Global Platform</span>
+          <span class="chip">USA 2025</span>
+        </div>
+      </div>
+      <div class="award-photo">
+        <img src="https://lh3.googleusercontent.com/d/1SoqvkLOhTh4T6ux2MoGbXL_NtYcySTdB" alt="Miro Heyink at Fluxx Awards USA 2025" />
+        <div class="award-photo-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PODCAST APPEARANCES ══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">🎙️ Podcast &amp; Media</div>
+    <h2 class="section-title">On the Mic</h2>
+    <div class="gold-line"></div>
+    <p class="section-sub">From hosting high-profile guests to appearing as a featured expert across conscious entrepreneurship platforms.</p>
+
+    <!-- Featured Episode -->
+    <div class="podcast-featured">
+      <div>
+        <div class="podcast-mic">🎙️</div>
+        <div class="podcast-tag">The Conscious Entrepreneur Podcast · Host: Miro Heyink</div>
+        <div class="podcast-show">Featured Guest: Myron Golden</div>
+        <div class="podcast-host-line">Bestselling Author · Wealth Coach · Stage Legend</div>
+        <div class="podcast-stat">
+          "$3.2 million in 27 minutes —<br>speaking from stage."
+        </div>
+        <div class="podcast-stat-attr">— Myron Golden, on The Conscious Entrepreneur Podcast</div>
+      </div>
+      <div class="podcast-cta">
+        <a href="#" class="btn-outline" style="font-size:0.82rem;padding:0.75rem 1.5rem">Listen Now →</a>
+        <p style="font-size:0.7rem;color:var(--muted);margin-top:0.5rem;text-align:right">Episode link coming</p>
+      </div>
+    </div>
+
+    <!-- Guest Appearances -->
+    <div class="podcast-grid">
+      <div class="podcast-card">
+        <div class="podcast-card-icon">🎧</div>
+        <div class="podcast-card-show">Rock Your Gift</div>
+        <div class="podcast-card-host">with Sean Stewart</div>
+        <div class="podcast-card-badge">🎙️ Guest Feature</div>
+      </div>
+      <div class="podcast-card">
+        <div class="podcast-card-icon">🧠</div>
+        <div class="podcast-card-show">Super Conscious Therapy</div>
+        <div class="podcast-card-host">with Tommy Sobel</div>
+        <div class="podcast-card-badge">🎙️ Guest Feature</div>
+      </div>
+      <div class="podcast-card">
+        <div class="podcast-card-icon">🌍</div>
+        <div class="podcast-card-show">Unconventional Life</div>
+        <div class="podcast-card-host">with Jules Schroeder</div>
+        <div class="podcast-card-badge">🎙️ Guest Feature</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STAGE APPEARANCES ══ -->
+<section class="section" style="background: linear-gradient(to bottom, #0f0f1a, var(--obsidian))">
+  <div class="container">
+    <div class="section-label">🌍 On Stage</div>
+    <h2 class="section-title">The Rooms He's Been In</h2>
+    <div class="gold-line"></div>
+    <p class="section-sub">From super yacht decks in the Adriatic to sold-out workshops in Topanga Canyon — Miro brings the same energy to every room.</p>
+
+    <!-- Featured 4 cards -->
+    <div class="stage-featured-grid">
+      <div class="stage-card">
+        <div class="stage-emoji">🛥️</div>
+        <div class="stage-tag">International · Ohana Unconventional Life</div>
+        <div class="stage-name">Croatia Super Yacht Experience</div>
+        <div class="stage-location">Adriatic Sea, Croatia</div>
+        <div class="stage-desc">On stage during the Ohana Unconventional Life super yacht gathering — an intimate, invite-only event for visionary entrepreneurs from around the world.</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-emoji">🌍</div>
+        <div class="stage-tag">International · Unconventional Life</div>
+        <div class="stage-name">Egypt</div>
+        <div class="stage-location">Egypt</div>
+        <div class="stage-desc">Featured speaker alongside Jules Schroeder's Unconventional Life community — a global gathering of boundary-breaking entrepreneurs and thought leaders.</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-emoji">🌊</div>
+        <div class="stage-tag">International · Unconventional Life</div>
+        <div class="stage-name">Fiji</div>
+        <div class="stage-location">Fiji</div>
+        <div class="stage-desc">International conscious entrepreneur retreat experience with the Unconventional Life community in one of the world's most transformational settings.</div>
+      </div>
+      <div class="stage-card">
+        <div class="stage-emoji">🔥</div>
+        <div class="stage-tag">Keynote · Flagship Wellness Festival</div>
+        <div class="stage-name">Austin Tantra Fest</div>
+        <div class="stage-location">Austin, Texas</div>
+        <div class="stage-desc">On-stage keynote at one of Austin's premier conscious living and embodiment festivals — bringing the Generational Worth message to a community of seekers and leaders.</div>
+      </div>
+    </div>
+
+    <!-- Also on stage compact -->
+    <p style="text-align:center;font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem">Also On Stage At</p>
+    <div class="also-grid">
+      <div class="also-tile">
+        <div class="also-tile-name">Fluxx Awards USA</div>
+        <div class="also-tile-loc">Joshua Tree, CA · 2025</div>
+      </div>
+      <div class="also-tile">
+        <div class="also-tile-name">Generational Worth Workshop</div>
+        <div class="also-tile-loc">Topanga Canyon, CA · Sold Out</div>
+      </div>
+      <div class="also-tile">
+        <div class="also-tile-name">SpeakEasy Mastermind</div>
+        <div class="also-tile-loc">LA + 16 Global Chapters</div>
+      </div>
+      <div class="also-tile">
+        <div class="also-tile-name">Fortune 500 Companies</div>
+        <div class="also-tile-loc">Corporate Keynote</div>
+      </div>
+      <div class="also-tile">
+        <div class="also-tile-name">Theta Thursday</div>
+        <div class="also-tile-loc">Live · 1,000+ Community</div>
+      </div>
+    </div>
+
+    <!-- Retreats hosted -->
+    <p style="text-align:center;font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin:2.5rem 0 1.25rem">Retreats Hosted</p>
+    <div class="retreat-row">
+      <div class="retreat-pill">🏜️ Joshua Tree, CA</div>
+      <div class="retreat-pill">🌿 Oaxaca, Mexico</div>
+      <div class="retreat-pill">🌴 Tulum, Mexico</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHAT AUDIENCES SAY ══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">💬 Audience Reviews</div>
+    <h2 class="section-title">What They Say</h2>
+    <div class="gold-line"></div>
+    <p class="section-sub">Real results from real rooms. The transformation starts in the talk — and keeps going.</p>
+
+    <div class="quotes-grid">
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <div class="quote-text">"From a 6-week sales slump to $27K in 3 weeks — from anxious and scared to abundant and aligned."</div>
+        <div class="quote-author">Marianne Daugherty</div>
+        <div class="quote-role">Therapist &amp; Coach</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <div class="quote-text">"It's another level than anything I've ever experienced with another coach before. The inner work and the strategy together — nothing else comes close."</div>
+        <div class="quote-author">James Whittet</div>
+        <div class="quote-role">Digital CEO &amp; High-Performance Coach</div>
+      </div>
+      <div class="quote-card">
+        <div class="quote-stars">★★★★★</div>
+        <div class="quote-text">"Within the first hour I was able to identify the sharp contrast between who I was at my core and an identity that was an outdated version of me..."</div>
+        <div class="quote-author">E.F.</div>
+        <div class="quote-role">Mastermind Member</div>
+      </div>
+    </div>
+
+    <div class="stat-badge">
+      <div class="stat-item">
+        <div class="stat-num">92%</div>
+        <div class="stat-label">Five-Star Keynote Reviews</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">1,000+</div>
+        <div class="stat-label">Global Community Members</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <div class="stat-num">$27K</div>
+        <div class="stat-label">Client Result in 3 Weeks</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ KEYNOTE VIDEO ══ -->
+<section class="section" style="background: linear-gradient(to bottom, var(--obsidian), #0f0f1a); padding-bottom: 7rem">
+  <div class="container">
+    <div class="section-label">🎬 Watch</div>
+    <h2 class="section-title">The Keynote</h2>
+    <div class="gold-line"></div>
+    <p class="section-sub" style="margin-bottom:3rem">"The best I've ever been to." — See why audiences say that.</p>
+    <div class="video-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/L9SPt5R5sFQ"
+        title="Miro Heyink — Generational Worth Keynote"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SPEAKING TOPICS ══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label">🎤 Topics</div>
+    <h2 class="section-title">What Miro Speaks On</h2>
+    <div class="gold-line"></div>
+    <p class="section-sub">Four signature frameworks. Each is a full keynote, panel topic, or workshop — adaptable to your format and audience.</p>
+    <div class="topics-row">
+      <div class="topic-pill">Generational Worth: Abundance is an Inside Job</div>
+      <div class="topic-pill">The Manifest X Method: 10× Income, Impact &amp; Intuition</div>
+      <div class="topic-pill">Break the Cycle. Build the Legacy.</div>
+      <div class="topic-pill">From Anxious &amp; Alone to Abundant &amp; Aligned</div>
+    </div>
+    <p style="text-align:center;margin-top:1.5rem">
+      <a href="/press" style="font-size:0.85rem;color:var(--gold);text-decoration:none;font-weight:600">View full speaker kit with one-sheets and bios →</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══ CTA ══ -->
+<section class="cta-section">
+  <div class="section-label">📩 Let's Connect</div>
+  <h2 class="section-title" style="margin-bottom:1rem">Ready to Feature Miro?</h2>
+  <div class="gold-line"></div>
+  <p style="color:var(--muted);font-size:1rem;max-width:520px;margin:0 auto 2.5rem;line-height:1.8">
+    Podcast interviews, keynotes, panel appearances, retreat facilitation — let's find the right format for your platform and audience.
+  </p>
+  <div class="hero-btns">
+    <a href="/meetmiro" class="btn-gold">Book a Discovery Call →</a>
+    <a href="/press" class="btn-outline">View Full Press Kit</a>
+  </div>
+  <div class="cta-contact">
+    <a href="mailto:miro@mhdigital.org">miro@mhdigital.org</a> &nbsp;·&nbsp;
+    <a href="https://instagram.com/themiroheyink" target="_blank">@themiroheyink</a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2026 Manifest X Mastermind · Miro Heyink ·
+    <a href="/press">Press Kit</a> ·
+    <a href="/meetmiro">Book</a> ·
+    <a href="/privacy">Privacy</a>
+  </p>
+</footer>
+
+</body>
+</html>

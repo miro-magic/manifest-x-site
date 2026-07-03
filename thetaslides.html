@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intro to Theta Healing & Group Healing — Manifest X V2.0</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── VIEWPORT BASE ── */
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000;}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:#000;}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;}
+.slide.active{visibility:visible;opacity:1;pointer-events:auto;z-index:1;}
+img,video,canvas,svg{max-width:100%;max-height:100%;}
+@media print{html,body{width:1920px;height:auto;overflow:visible;}.deck-viewport{position:static;overflow:visible;}.deck-stage{position:static;width:auto;height:auto;transform:none!important;}.slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always;}.slide:last-child{break-after:auto;page-break-after:auto;}.deck-nav,.slide-counter{display:none!important;}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important;}}
+
+/* ── MXM THEME ── */
+:root {
+  --bg:     #0d0d14;
+  --bg2:    #111118;
+  --gold:   #c9a84c;
+  --gold-l: #e4c97e;
+  --gold-d: #9a7a2e;
+  --violet: #7c3aed;
+  --white:  #f5f0ff;
+  --muted:  #a89dbf;
+  --glass:  rgba(255,255,255,0.04);
+  --gbord:  rgba(201,168,76,0.25);
+}
+
+/* ── SHARED ── */
+.slide { background: var(--bg); font-family: 'Inter', sans-serif; color: var(--white); }
+
+.slide-header {
+  position: absolute; top: 0; left: 0; right: 0; height: 72px;
+  display: flex; align-items: center; padding: 0 80px;
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+.slide-header-label { font-size: 17px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.slide-num { margin-left: auto; font-size: 15px; font-weight: 400; color: rgba(168,157,191,0.35); letter-spacing: 0.08em; }
+
+.slide-body {
+  position: absolute; top: 72px; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; padding: 0 160px;
+}
+
+.gold-line { width: 80px; height: 3px; background: linear-gradient(90deg, var(--gold-d), var(--gold), var(--gold-l)); border-radius: 2px; }
+
+.section-label { font-size: 17px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 28px; }
+
+.h1 { font-family: 'Playfair Display', serif; font-size: 96px; font-weight: 900; line-height: 1.0; color: var(--white); }
+.h2 { font-family: 'Playfair Display', serif; font-size: 72px; font-weight: 700; line-height: 1.05; color: var(--white); }
+.h3 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 700; line-height: 1.1; color: var(--white); }
+.gold-text { background: linear-gradient(135deg, var(--gold), var(--gold-l)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+.body-text { font-size: 26px; font-weight: 300; line-height: 1.75; color: var(--muted); }
+
+/* Glows */
+.glow-gold { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%); pointer-events: none; }
+.glow-violet { position: absolute; border-radius: 50%; background: radial-gradient(ellipse, rgba(124,58,237,0.15) 0%, transparent 70%); pointer-events: none; }
+
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1); }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.08s; }
+.delay-2 { transition-delay: 0.16s; }
+.delay-3 { transition-delay: 0.24s; }
+.delay-4 { transition-delay: 0.32s; }
+.delay-5 { transition-delay: 0.40s; }
+.delay-6 { transition-delay: 0.48s; }
+.delay-7 { transition-delay: 0.56s; }
+.delay-8 { transition-delay: 0.64s; }
+
+/* ── DIVIDER SLIDES ── */
+.divider-slide { display: flex; align-items: center; justify-content: center; }
+.divider-slide .content { text-align: center; }
+
+/* ── BULLET LIST ── */
+.bullet-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
+.bullet-list li { font-size: 28px; font-weight: 300; color: var(--muted); line-height: 1.5; padding-left: 36px; position: relative; }
+.bullet-list li::before { content: ''; position: absolute; left: 0; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg, var(--gold), var(--gold-l)); }
+.bullet-list li strong { color: var(--white); font-weight: 600; }
+
+/* ── GROUND RULES ── */
+.rule-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; width: 100%; }
+.rule-card {
+  background: var(--glass); border: 1px solid var(--gbord);
+  border-radius: 20px; padding: 36px 40px; display: flex; align-items: flex-start; gap: 24px;
+}
+.rule-icon { font-size: 36px; flex-shrink: 0; margin-top: 4px; }
+.rule-text { font-size: 24px; font-weight: 400; color: var(--white); line-height: 1.4; }
+.rule-sub { font-size: 20px; font-weight: 300; color: var(--muted); margin-top: 6px; }
+
+/* ── HOST SLIDE ── */
+.host-split { display: flex; gap: 100px; align-items: center; width: 100%; }
+.host-photo-wrap { width: 380px; flex-shrink: 0; position: relative; }
+.host-photo-wrap img { width: 380px; height: 440px; object-fit: cover; border-radius: 24px; border: 2px solid var(--gbord); display: block; }
+.host-photo-glow { position: absolute; inset: -30px; border-radius: 50%; background: radial-gradient(ellipse, rgba(201,168,76,0.18) 0%, transparent 65%); pointer-events: none; }
+.host-info { flex: 1; }
+.host-role { font-size: 22px; font-weight: 400; color: var(--gold); letter-spacing: 0.04em; margin-bottom: 36px; }
+.host-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.host-bullets li { font-size: 26px; font-weight: 300; color: var(--muted); padding-left: 32px; position: relative; }
+.host-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--gold); font-weight: 600; }
+.host-bullets li strong { color: var(--white); }
+
+/* ── LEVELS SLIDE ── */
+.levels-layout { display: flex; gap: 60px; width: 100%; align-items: flex-start; }
+.levels-intro { flex: 1; }
+.levels-stack { width: 640px; flex-shrink: 0; display: flex; flex-direction: column; gap: 20px; }
+.level-block {
+  background: var(--glass); border: 1px solid rgba(201,168,76,0.18);
+  border-radius: 16px; padding: 28px 36px; display: flex; align-items: center; gap: 24px;
+  position: relative; overflow: hidden;
+}
+.level-block.soul { background: rgba(201,168,76,0.06); border-color: rgba(201,168,76,0.5); }
+.level-block.soul::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(201,168,76,0.06), transparent); pointer-events: none; }
+.level-num { font-size: 36px; font-weight: 900; color: rgba(201,168,76,0.3); font-family: 'Playfair Display', serif; width: 48px; flex-shrink: 0; }
+.level-block.soul .level-num { color: var(--gold); }
+.level-name { font-size: 28px; font-weight: 700; color: var(--white); }
+.level-desc { font-size: 19px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+.level-block.soul .level-name { color: var(--gold); }
+.reach-badge { font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.3); border-radius: 999px; padding: 6px 18px; margin-top: 28px; display: inline-block; }
+
+/* ── PLANES SLIDE ── */
+.planes-layout { display: flex; gap: 80px; align-items: flex-start; width: 100%; }
+.planes-list { width: 520px; flex-shrink: 0; display: flex; flex-direction: column; gap: 14px; }
+.plane-row { display: flex; align-items: center; gap: 22px; padding: 16px 24px; background: var(--glass); border: 1px solid rgba(201,168,76,0.12); border-radius: 14px; }
+.plane-num { font-size: 20px; font-weight: 700; color: var(--gold); width: 28px; flex-shrink: 0; }
+.plane-name { font-size: 22px; font-weight: 500; color: var(--white); }
+.plane-sub { font-size: 17px; font-weight: 300; color: var(--muted); margin-top: 2px; }
+
+/* ── WALL OF LOVE ── */
+.wol-grid-slide { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; width: 100%; }
+.wol-card-slide {
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 20px; padding: 40px; display: flex; flex-direction: column; gap: 20px;
+}
+.wol-quote-slide { font-family: 'Playfair Display', serif; font-size: 24px; font-style: italic; color: var(--white); line-height: 1.55; flex: 1; position: relative; padding-left: 24px; border-left: 3px solid var(--gold); }
+.wol-result { font-size: 32px; font-weight: 700; font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 8px; }
+.wol-person-slide { display: flex; flex-direction: column; gap: 6px; padding-top: 16px; border-top: 1px solid rgba(201,168,76,0.15); }
+.wol-name-slide { font-weight: 700; font-size: 20px; color: var(--white); }
+.wol-title-slide { font-size: 17px; font-weight: 300; color: var(--muted); }
+
+/* ── STORY CARD ── */
+.story-block { background: rgba(255,255,255,0.03); border: 1px solid var(--gbord); border-radius: 24px; padding: 52px 56px; max-width: 820px; }
+.story-result-big { font-size: 60px; font-weight: 900; font-family: 'Playfair Display', serif; color: var(--gold); line-height: 1.0; margin-bottom: 20px; }
+.story-quote-big { font-family: 'Playfair Display', serif; font-size: 30px; font-style: italic; color: var(--white); line-height: 1.55; border-left: 3px solid var(--gold); padding-left: 28px; }
+.story-name-big { font-size: 24px; font-weight: 700; color: var(--white); }
+.story-role-big { font-size: 20px; font-weight: 300; color: var(--gold); }
+
+/* ── BRIDGE / CLOSE SLIDES ── */
+.bridge-layout { display: flex; flex-direction: column; align-items: flex-start; max-width: 1200px; }
+
+/* ── VALUE STACK ── */
+.value-layout { display: flex; gap: 100px; align-items: flex-start; width: 100%; }
+.value-left { flex: 1; }
+.value-items { display: flex; flex-direction: column; gap: 24px; margin-top: 20px; }
+.value-item { display: flex; align-items: flex-start; gap: 20px; }
+.value-check { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--gold-d), var(--gold)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 4px; font-size: 18px; font-weight: 700; color: var(--bg); }
+.value-text { font-size: 26px; font-weight: 400; color: var(--white); line-height: 1.45; }
+.value-sub { font-size: 20px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+.value-right { width: 480px; flex-shrink: 0; display: flex; flex-direction: column; gap: 24px; }
+.apply-box { background: var(--glass); border: 1px solid rgba(201,168,76,0.4); border-radius: 24px; padding: 52px 48px; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+.apply-tag { font-size: 15px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.apply-title { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--white); line-height: 1.2; }
+.apply-btn { display: block; padding: 22px 52px; background: linear-gradient(135deg, var(--gold-d), var(--gold), var(--gold-l)); color: var(--bg); font-size: 22px; font-weight: 700; border-radius: 999px; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; text-align: center; width: 100%; box-sizing: border-box; }
+.apply-link { font-size: 19px; font-weight: 400; color: var(--muted); }
+
+/* ── DECISIVE ACTION SLIDE ── */
+.action-slide-content { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 36px; }
+.action-url { font-family: 'Playfair Display', serif; font-size: 52px; font-weight: 700; color: var(--gold); letter-spacing: 0.02em; background: linear-gradient(135deg, var(--gold), var(--gold-l)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.action-step { font-size: 28px; font-weight: 300; color: var(--muted); }
+.action-btn-big { padding: 28px 90px; background: linear-gradient(135deg, var(--gold-d), var(--gold), var(--gold-l)); color: var(--bg); font-size: 28px; font-weight: 700; border-radius: 999px; text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; display: inline-block; }
+
+/* ── WORKSHOP 444 SLIDE ── */
+.workshop-slide { background: linear-gradient(135deg, #080812 0%, #130820 40%, #0d1408 100%); }
+.workshop-content { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0; position: relative; z-index: 2; }
+.inv-label { font-size: 20px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+.inv-444 { font-family: 'Playfair Display', serif; font-size: 220px; font-weight: 900; line-height: 0.9; background: linear-gradient(135deg, var(--gold-d), var(--gold), var(--gold-l)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.inv-title { font-family: 'Playfair Display', serif; font-size: 56px; font-weight: 700; color: var(--white); margin-top: 16px; letter-spacing: 0.03em; }
+.inv-date { font-size: 28px; font-weight: 300; color: var(--muted); margin-top: 16px; margin-bottom: 32px; letter-spacing: 0.06em; }
+.inv-url { font-size: 30px; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; }
+.inv-sub { font-size: 24px; font-weight: 300; color: var(--muted); margin-top: 16px; font-style: italic; }
+
+/* ── NAV + COUNTER ── */
+.deck-nav {
+  position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 1000;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(201,168,76,0.25); cursor: pointer; transition: all 0.3s; }
+.dot.active { background: var(--gold); width: 24px; border-radius: 4px; }
+.slide-counter {
+  position: fixed; bottom: 24px; right: 36px;
+  font-size: 16px; color: rgba(168,157,191,0.4); letter-spacing: 0.08em;
+  font-family: 'Inter', sans-serif; z-index: 1000;
+}
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="stage">
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 1 — HOOK: THE PROVOCATION
+     Dan Henry: Drop them into the problem BEFORE you introduce yourself.
+     Rung 1: "This problem is serious enough to solve right now."
+     OBI Echo #1
+══════════════════════════════════════════════════════════ -->
+<div class="slide active" id="s1" data-slide="1">
+  <div class="glow-gold" style="width:1400px;height:1400px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="glow-violet" style="width:600px;height:600px;bottom:-100px;right:-100px;"></div>
+  <div class="divider-slide" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:0 180px;">
+    <div class="section-label reveal" style="text-align:center;">Theta Thursday · Manifest X Mastermind</div>
+    <div class="h1 reveal delay-1" style="text-align:center;font-size:88px;max-width:1400px;">You've done the work.<br>You're <span class="gold-text">still stuck.</span></div>
+    <div class="gold-line reveal delay-2" style="margin:48px auto;"></div>
+    <div class="body-text reveal delay-3" style="text-align:center;max-width:900px;font-size:30px;">Tonight we find out exactly why — and what's actually at the root.</div>
+    <div class="reveal delay-4" style="margin-top:52px;font-size:18px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(201,168,76,0.5);">Where Soul Meets Strategy</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 2 — GROUND RULES
+══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s2" data-slide="2">
+  <div class="glow-violet" style="width:800px;height:800px;top:-200px;right:-200px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">Before We Begin</span>
+    <span class="slide-num">2</span>
+  </div>
+  <div class="slide-body">
+    <div style="width:100%;">
+      <div class="h2 reveal" style="margin-bottom:52px;">Ground <span class="gold-text">Rules.</span></div>
+      <div class="rule-grid">
+        <div class="rule-card reveal delay-1">
+          <div class="rule-icon">📷</div>
+          <div><div class="rule-text">Camera on</div><div class="rule-sub">Energy is contagious. Show up fully.</div></div>
+        </div>
+        <div class="rule-card reveal delay-2">
+          <div class="rule-icon">🎙️</div>
+          <div><div class="rule-text">Mic on mute</div><div class="rule-sub">Until you're called on or it's your turn.</div></div>
+        </div>
+        <div class="rule-card reveal delay-3">
+          <div class="rule-icon">🧠</div>
+          <div><div class="rule-text">Open mind</div><div class="rule-sub">What you believe shapes what you receive.</div></div>
+        </div>
+        <div class="rule-card reveal delay-4">
+          <div class="rule-icon">🔒</div>
+          <div><div class="rule-text">Confidentiality</div><div class="rule-sub">What happens in this room stays here.</div></div>
+        </div>
+        <div class="rule-card reveal delay-5">
+          <div class="rule-icon">📓</div>
+          <div><div class="rule-text">Have a notebook</div><div class="rule-sub">The downloads come fast.</div></div>
+        </div>
+        <div class="rule-card reveal delay-6">
+          <div class="rule-icon">🔔</div>
+          <div><div class="rule-text">Subscribe on Luma</div><div class="rule-sub">So you never miss a Theta Thursday.</div><div style="margin-top:10px;font-size:19px;font-weight:600;color:var(--gold);letter-spacing:0.03em;">luma.com/manifestx</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 3 — THE HOST: MIRO HEYINK
+     Fast credibility. Not a bio — a reason to trust.
+     Rung 4: "This person understands me better than I understand myself."
+     OBI Echo #2
+══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s3" data-slide="3">
+  <div class="glow-gold" style="width:700px;height:700px;top:-100px;left:-100px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">Your Host Tonight</span>
+    <span class="slide-num">3</span>
+  </div>
+  <div class="slide-body">
+    <div class="host-split">
+      <div class="host-photo-wrap reveal">
+        <div class="host-photo-glow"></div>
+        <img src="https://lh3.googleusercontent.com/d/16IzsBtgHu1bHw5Y3gQ5jO2wAwntI_dTk" alt="Miro Heyink" />
+      </div>
+      <div class="host-info">
+        <div class="section-label reveal">The Host</div>
+        <div class="h2 reveal delay-1">Miro <span class="gold-text">Heyink</span></div>
+        <div class="host-role reveal delay-2">Theta Healing Trainer · Business Strategist · Founder, Manifest X</div>
+        <ul class="host-bullets">
+          <li class="reveal delay-2">From <strong>Germany to gangsta</strong> — street life to boardroom</li>
+          <li class="reveal delay-3">Corporate burnout → <strong>rock bottom</strong> → complete reinvention</li>
+          <li class="reveal delay-4">Certified Theta Healing Trainer — <strong>taught worldwide</strong></li>
+          <li class="reveal delay-5"><strong>$6-figure days</strong>, manifested love, global retreats</li>
+          <li class="reveal delay-6"><strong>1,000+</strong> conscious entrepreneurs transformed</li>
+          <li class="reveal delay-7">Lived proof: <em>the blocks can clear.</em></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 4 — THETA MEDITATION (SECTION DIVIDER)
+══════════════════════════════════════════════════════════ -->
+<div class="slide divider-slide" id="s4" data-slide="4">
+  <div class="glow-gold" style="width:1200px;height:1200px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="content">
+    <div class="section-label reveal" style="text-align:center;margin-bottom:40px;">First</div>
+    <div class="h1 reveal delay-1" style="text-align:center;font-size:110px;">Theta<br><span class="gold-text">Meditation</span></div>
+    <div class="gold-line reveal delay-2" style="margin:44px auto;"></div>
+    <div class="body-text reveal delay-3" style="text-align:center;font-size:28px;max-width:800px;">Before the mind can learn, the body must arrive.<br>Drop in. Close your eyes.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 5 — WHAT IS THETA HEALING + THE REAL PROBLEM
+     Rung 2: "What I've been doing can't work — and CAN'T work."
+     Rung 3: "The reason is something I didn't know about."
+     OBI Echo #3
+══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s5" data-slide="5">
+  <div class="glow-violet" style="width:800px;height:800px;top:-100px;right:-100px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">The Root</span>
+    <span class="slide-num">5</span>
+  </div>
+  <div class="slide-body">
+    <div style="width:100%;display:flex;gap:80px;align-items:flex-start;">
+      <div style="flex:1;">
+        <div class="section-label reveal">What is Theta Healing?</div>
+        <div class="h2 reveal delay-1">Founded by<br><span class="gold-text">Vianna Stibal</span></div>
+        <div class="gold-line reveal delay-2" style="margin:36px 0;"></div>
+        <div class="body-text reveal delay-3" style="margin-bottom:24px;">A healing modality that works at the deepest level of belief — including your DNA, your ancestors, and your soul.</div>
+        <div class="body-text reveal delay-4">Over <strong style="color:var(--white)">400,000 people</strong> certified in 140+ countries. Used by coaches, healers, executives, and anyone ready to clear what's actually in the way.</div>
+      </div>
+      <div style="width:580px;flex-shrink:0;">
+        <div class="section-label reveal delay-1">Why what you've tried hasn't worked</div>
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="reveal delay-2" style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.25);border-radius:14px;padding:24px 28px;">
+            <div style="font-size:22px;font-weight:700;color:var(--white);">Therapy / NLP / Mindset Work</div>
+            <div style="font-size:19px;font-weight:300;color:var(--muted);margin-top:6px;">Reaches the conscious mind only. 1 level deep.</div>
+          </div>
+          <div class="reveal delay-3" style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.25);border-radius:14px;padding:24px 28px;">
+            <div style="font-size:22px;font-weight:700;color:var(--white);">Affirmations / Journaling</div>
+            <div style="font-size:19px;font-weight:300;color:var(--muted);margin-top:6px;">Surface level. The subconscious ignores them.</div>
+          </div>
+          <div class="reveal delay-4" style="background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.3);border-radius:14px;padding:24px 28px;">
+            <div style="font-size:22px;font-weight:700;color:var(--gold);">Theta Healing</div>
+            <div style="font-size:19px;font-weight:300;color:var(--muted);margin-top:6px;">All 4 levels — simultaneously. Including the soul.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 6 — 4 LEVELS OF BELIEF (The Mechanism)
+     The Agreement Analogy: "You already know DNA carries disease.
+     It also carries beliefs. And those beliefs are running your life."
+     OBI Echo #4
+══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s6" data-slide="6">
+  <div class="glow-gold" style="width:900px;height:900px;bottom:-200px;left:-200px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">The Mechanism</span>
+    <span class="slide-num">6</span>
+  </div>
+  <div class="slide-body">
+    <div class="levels-layout">
+      <div class="levels-intro">
+        <div class="section-label reveal">Why 4 levels matter</div>
+        <div class="h2 reveal delay-1">The belief is never<br>where you <span class="gold-text">think it is.</span></div>
+        <div class="gold-line reveal delay-2" style="margin:36px 0;"></div>
+        <div class="body-text reveal delay-3">Every block you carry lives at one of four levels. Most healing reaches Level 1. Some reaches Level 2. None of what you've tried has touched the soul.</div>
+        <div class="reach-badge reveal delay-4">Theta reaches all four. Simultaneously.</div>
+        <div class="body-text reveal delay-5" style="margin-top:28px;font-size:22px;font-style:italic;">You're not broken. You're blocked — at a level no one has shown you how to reach. Until now.</div>
+      </div>
+      <div class="levels-stack">
+        <div class="level-block reveal delay-1">
+          <div class="level-num">1</div>
+          <div><div class="level-name">Core Level</div><div class="level-desc">Conscious mind · Beliefs you know you hold</div></div>
+        </div>
+        <div class="level-block reveal delay-2">
+          <div class="level-num">2</div>
+          <div><div class="level-name">Genetic Level</div><div class="level-desc">Ancestral DNA · Inherited from your family line</div></div>
+        </div>
+        <div class="level-block reveal delay-3">
+          <div class="level-num">3</div>
+          <div><div class="level-name">Historical Level</div><div class="level-desc">Past lives · Soul contracts · Collective memory</div></div>
+        </div>
+        <div class="level-block soul reveal delay-4">
+          <div class="level-num">4</div>
+          <div><div class="level-name">Soul Level</div><div class="level-desc">The deepest root. Where all sabotage lives.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 7 — 7 PLANES OF EXISTENCE
+══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s7" data-slide="7">
+  <div class="glow-violet" style="width:700px;height:700px;top:-100px;right:-100px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">The Framework</span>
+    <span class="slide-num">7</span>
+  </div>
+  <div class="slide-body">
+    <div class="planes-layout">
+      <div style="flex:1;">
+        <div class="section-label reveal">The 7 Planes of Existence</div>
+        <div class="h2 reveal delay-1">Healing happens<br>from the <span class="gold-text">highest plane.</span></div>
+        <div class="gold-line reveal delay-2" style="margin:36px 0;"></div>
+        <div class="body-text reveal delay-3">Theta Healing works by connecting to the Creator of All That Is — the 7th Plane — and commanding healing from the top down. Not willpower. Not effort. Connection.</div>
+        <div class="body-text reveal delay-4" style="margin-top:24px;">This is why one session can shift what years of therapy couldn't.</div>
+      </div>
+      <div class="planes-list">
+        <div class="plane-row reveal delay-1" style="background:rgba(201,168,76,0.08);border-color:rgba(201,168,76,0.3);">
+          <div class="plane-num">7</div>
+          <div><div class="plane-name" style="color:var(--gold);">Creator of All That Is</div><div class="plane-sub">The source. All healing commanded here.</div></div>
+        </div>
+        <div class="plane-row reveal delay-2">
+          <div class="plane-num">6</div>
+          <div><div class="plane-name">Universal Laws</div><div class="plane-sub">Laws of nature · Divine order</div></div>
+        </div>
+        <div class="plane-row reveal delay-3">
+          <div class="plane-num">5</div>
+          <div><div class="plane-name">Angels &amp; Ascended Masters</div><div class="plane-sub">Guides · Wisdom keepers</div></div>
+        </div>
+        <div class="plane-row reveal delay-4">
+          <div class="plane-num">4</div>
+          <div><div class="plane-name">Ancestors</div><div class="plane-sub">Those who came before · Collective lineage</div></div>
+        </div>
+        <div class="plane-row reveal delay-5">
+          <div class="plane-num">3</div>
+          <div><div class="plane-name">Animals &amp; Humans</div><div class="plane-sub">The physical world</div></div>
+        </div>
+        <div class="plane-row reveal delay-6">
+          <div class="plane-num">2</div>
+          <div><div class="plane-name">Plants &amp; Organic Life</div><div class="plane-sub">Living systems</div></div>
+        </div>
+        <div class="plane-row reveal delay-7">
+          <div class="plane-num">1</div>
+          <div><div class="plane-name">Minerals &amp; Non-Organic</div><div class="plane-sub">The elemental foundation</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 8 — HOT SEAT CLEARING (SECTION DIVIDER)
+══════════════════════════════════════════════════════════ -->
+<div class="slide divider-slide" id="s8" data-slide="8">
+  <div class="glow-violet" style="width:1000px;height:1000px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="glow-gold" style="width:400px;height:400px;top:10%;right:5%;"></div>
+  <div class="content">
+    <div class="section-label reveal" style="text-align:center;margin-bottom:40px;">Live Work</div>
+    <div class="h1 reveal delay-1" style="font-size:110px;text-align:center;">Hot Seat<br><span class="gold-text">Clearing</span></div>
+    <div class="body-text reveal delay-2" style="text-align:center;margin-top:36px;max-width:800px;">One person in the chair. The whole room benefits.<br>Watch a belief clear in real time.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 9 — GROUP HEALING (SECTION DIVIDER)
+══════════════════════════════════════════════════════════ -->
+<div class="slide divider-slide" id="s9" data-slide="9">
+  <div class="glow-gold" style="width:1000px;height:1000px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="content">
+    <div class="section-label reveal" style="text-align:center;margin-bottom:40px;">Now</div>
+    <div class="h1 reveal delay-1" style="text-align:center;font-size:110px;">Group<br><span class="gold-text">Healing</span></div>
+    <div class="gold-line reveal delay-2" style="margin:44px auto;"></div>
+    <div class="body-text reveal delay-3" style="text-align:center;font-size:28px;max-width:900px;">The field opens for everyone in the room.<br>What one person receives, the whole group receives.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 10 — WALL OF LOVE: THE PROOF (with video thumbnails)
+     Rung 6: "This specific solution is proven — it works."
+     Rung 7: "I can see MYSELF succeeding with this."
+     OBI Echo #5
+══════════════════════════════════════════════════════════ -->
+<style>
+.wol-thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+  flex: 1;
+}
+.wol-thumb-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(201,168,76,0.2);
+  cursor: default;
+}
+.wol-thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  max-width: none;
+  max-height: none;
+  filter: brightness(0.7);
+  transition: filter 0.3s;
+}
+.wol-thumb-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(13,13,20,0.95) 0%, rgba(13,13,20,0.3) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px 24px;
+}
+.wol-thumb-result {
+  font-size: 26px;
+  font-weight: 900;
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.wol-thumb-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+}
+.wol-thumb-role {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.wol-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -60%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(201,168,76,0.15);
+  border: 2px solid rgba(201,168,76,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.8;
+}
+.wol-play-icon::after {
+  content: '';
+  width: 0;
+  height: 0;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 16px solid var(--gold);
+  margin-left: 4px;
+}
+</style>
+<div class="slide" id="s10" data-slide="10">
+  <div class="glow-violet" style="width:500px;height:500px;bottom:-100px;right:-100px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">The Proof</span>
+    <span class="slide-num">10</span>
+  </div>
+  <div class="slide-body" style="flex-direction:column;gap:28px;padding-bottom:28px;">
+    <div style="flex-shrink:0;">
+      <div class="section-label reveal">When the block clears — the results speak</div>
+      <div class="h2 reveal delay-1" style="font-size:54px;">Real people. <span class="gold-text">Real numbers.</span></div>
+    </div>
+    <div class="wol-thumb-grid">
+      <!-- Tommy Sobel -->
+      <div class="wol-thumb-card reveal delay-2">
+        <img src="https://img.youtube.com/vi/a4vqc99jqRs/hqdefault.jpg" alt="Tommy Sobel" />
+        <div class="wol-play-icon"></div>
+        <div class="wol-thumb-overlay">
+          <div class="wol-thumb-result">$200 → $2,000/client</div>
+          <div class="wol-thumb-name">Tommy Sobel</div>
+          <div class="wol-thumb-role">Founder, Super Conscious Therapy</div>
+        </div>
+      </div>
+      <!-- Dr. Mansi Shah -->
+      <div class="wol-thumb-card reveal delay-3">
+        <img src="https://img.youtube.com/vi/lX44JJtpiDI/hqdefault.jpg" alt="Dr. Mansi Shah" />
+        <div class="wol-play-icon"></div>
+        <div class="wol-thumb-overlay">
+          <div class="wol-thumb-result">$20K → $200K</div>
+          <div class="wol-thumb-name">Dr. Mansi Shah</div>
+          <div class="wol-thumb-role">Co-Founder, Abundant Tribe Leaders</div>
+        </div>
+      </div>
+      <!-- Scottie O -->
+      <div class="wol-thumb-card reveal delay-4">
+        <img src="https://img.youtube.com/vi/CnihI1Lkfjg/hqdefault.jpg" alt="Scottie O" />
+        <div class="wol-play-icon"></div>
+        <div class="wol-thumb-overlay">
+          <div class="wol-thumb-result">$95K in one day</div>
+          <div class="wol-thumb-name">Scottie O</div>
+          <div class="wol-thumb-role">Tantra Coach · Speaker · Event Organizer</div>
+        </div>
+      </div>
+      <!-- Marianne Daugherty -->
+      <div class="wol-thumb-card reveal delay-3">
+        <img src="https://img.youtube.com/vi/d4ng53rsNVE/hqdefault.jpg" alt="Marianne Daugherty" />
+        <div class="wol-play-icon"></div>
+        <div class="wol-thumb-overlay">
+          <div class="wol-thumb-result">$27K in 3 weeks</div>
+          <div class="wol-thumb-name">Marianne Daugherty</div>
+          <div class="wol-thumb-role">Therapist &amp; Coach</div>
+        </div>
+      </div>
+      <!-- Louis -->
+      <div class="wol-thumb-card reveal delay-4">
+        <img src="https://img.youtube.com/vi/SmVkT2fRtKA/hqdefault.jpg" alt="Louis" />
+        <div class="wol-play-icon"></div>
+        <div class="wol-thumb-overlay">
+          <div class="wol-thumb-result">$10K/month consistent</div>
+          <div class="wol-thumb-name">Louis</div>
+          <div class="wol-thumb-role">CEO, Speak Powerfully Now</div>
+        </div>
+      </div>
+      <!-- Chucky Okobi -->
+      <div class="wol-thumb-card reveal delay-5">
+        <img src="https://img.youtube.com/vi/YCfqah13dJM/hqdefault.jpg" alt="Chucky Okobi" />
+        <div class="wol-play-icon"></div>
+        <div class="wol-thumb-overlay">
+          <div class="wol-thumb-result">"Miro The Hero"</div>
+          <div class="wol-thumb-name">Chucky Okobi</div>
+          <div class="wol-thumb-role">Super Bowl Champion &amp; Mindsight Coach</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instagram feature embed -->
+    <div class="reveal delay-5" style="display:flex;justify-content:center;align-items:center;width:100%;margin-top:4px;">
+      <blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/DaJ2H-tsn2i/?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#FFF;border:0;border-radius:12px;box-shadow:0 0 1px 0 rgba(0,0,0,0.5),0 1px 10px 0 rgba(0,0,0,0.15);margin:0;max-width:480px;min-width:280px;padding:0;width:100%;"></blockquote>
+      <script async src="//www.instagram.com/embed.js"></script>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 11 — TOMMY: THE DEEP STORY
+     Rung 7: "I can see MYSELF succeeding with this."
+     OBI Echo #6
+══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s11" data-slide="11">
+  <div class="glow-gold" style="width:800px;height:800px;bottom:-100px;left:-100px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">Student Success Story</span>
+    <span class="slide-num">11</span>
+  </div>
+  <div class="slide-body" style="gap:80px;align-items:center;">
+    <div style="flex:1;">
+      <div class="section-label reveal">Before</div>
+      <div class="body-text reveal delay-1" style="font-size:28px;margin-bottom:40px;">Charging $200 per client. Felt like charging more was "not being of service."</div>
+      <div class="section-label reveal delay-2" style="color:var(--gold-l);">After Theta Healing with Miro</div>
+      <div class="body-text reveal delay-3" style="font-size:28px;">Built the confidence to go all in on his purpose — and <strong style="color:var(--white);">proposed to his wife.</strong></div>
+      <div class="gold-line reveal delay-4" style="margin:32px 0;"></div>
+      <div class="body-text reveal delay-5" style="font-size:24px;">Tommy is now a <strong style="color:var(--white);">Certified Theta Healer.</strong><br>He credits working with Miro as <em>"one of the best decisions of my life."</em></div>
+    </div>
+    <div class="story-block reveal delay-2" style="width:680px;flex-shrink:0;">
+      <div class="story-result-big">$200 → $2,000<br><span style="font-size:36px;color:var(--muted);">per client</span></div>
+      <div style="height:1px;background:rgba(201,168,76,0.2);margin:28px 0;"></div>
+      <p class="story-quote-big">"One of the best decisions of my life."</p>
+      <div style="margin-top:28px;">
+        <div class="story-name-big">Tommy Sobel</div>
+        <div class="story-role-big">Founder, Super Conscious Therapy · Theta Healer</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 12 — THE BRIDGE
+     Dan Henry: No gear shift. Teaching flows into the offer naturally.
+     Rung 8: "The cost of NOT doing this is bigger than the cost of doing it."
+     OBI Echo #7
+══════════════════════════════════════════════════════════ -->
+<div class="slide divider-slide" id="s12" data-slide="12">
+  <div class="glow-violet" style="width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="content" style="max-width:1200px;padding:0 100px;">
+    <div class="section-label reveal" style="text-align:center;margin-bottom:40px;">So here's the question</div>
+    <div class="h1 reveal delay-1" style="font-size:80px;text-align:center;line-height:1.1;">You know where the block lives.<br>You know <span class="gold-text">what clears it.</span></div>
+    <div class="gold-line reveal delay-2" style="margin:48px auto;"></div>
+    <div class="body-text reveal delay-3" style="text-align:center;font-size:28px;max-width:900px;">What does another year of being stuck cost you?<br>Not in money. In life.</div>
+    <div class="body-text reveal delay-4" style="text-align:center;font-size:26px;margin-top:28px;font-style:italic;">Let me show you what I've built for you.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 13 — WHAT YOU GET (VALUE STACK — NO PRICE)
+     Dan Henry: Organized by OUTCOME, not features.
+     Rung 9: Decisive action
+     OBI Echo #8
+══════════════════════════════════════════════════════════ -->
+<div class="slide" id="s13" data-slide="13">
+  <div class="glow-gold" style="width:600px;height:600px;top:-100px;right:-100px;"></div>
+  <div class="slide-header">
+    <span class="slide-header-label">Your Next Step</span>
+    <span class="slide-num">13</span>
+  </div>
+  <div class="slide-body">
+    <div class="value-layout">
+      <div class="value-left">
+        <div class="section-label reveal">When you join Manifest X Mastermind</div>
+        <div class="h3 reveal delay-1">You get the <span class="gold-text">whole system.</span></div>
+        <div class="value-items">
+          <div class="value-item reveal delay-2">
+            <div class="value-check">✓</div>
+            <div><div class="value-text">Theta Healing at the soul level</div><div class="value-sub">Clear what 10 years of therapy never reached</div></div>
+          </div>
+          <div class="value-item reveal delay-3">
+            <div class="value-check">✓</div>
+            <div><div class="value-text">Your Holy F*ck Offer — defined</div><div class="value-sub">The offer so clear, the price becomes obvious</div></div>
+          </div>
+          <div class="value-item reveal delay-4">
+            <div class="value-check">✓</div>
+            <div><div class="value-text">High-ticket sales mastery</div><div class="value-sub">Close $5K–$55K with zero apology</div></div>
+          </div>
+          <div class="value-item reveal delay-5">
+            <div class="value-check">✓</div>
+            <div><div class="value-text">A room that holds you to your highest</div><div class="value-sub">1,000+ conscious entrepreneurs who won't let you play small</div></div>
+          </div>
+          <div class="value-item reveal delay-6">
+            <div class="value-check">✓</div>
+            <div><div class="value-text">Monthly calls with Miro</div><div class="value-sub">Strategy + soul alignment, live every month</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="value-right">
+        <div class="apply-box reveal delay-2">
+          <div class="apply-tag">Three Tiers · One Community</div>
+          <div class="apply-title">Connect · Collaborate · Co-Create</div>
+          <div style="font-size:22px;font-weight:300;color:var(--muted);line-height:1.6;">The investment is matched to where you are and where you're going.<br>Find out which tier is right for you.</div>
+          <a href="https://manifestxmastermind.com/apply" class="apply-btn">Apply Now →</a>
+          <div class="apply-link">manifestxmastermind.com/apply</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 14 — DECISIVE ACTION
+     Dan Henry: One step. One link. One action. Repeat it twice.
+     OBI Echo #9 (final)
+══════════════════════════════════════════════════════════ -->
+<div class="slide divider-slide" id="s14" data-slide="14">
+  <div class="glow-gold" style="width:1200px;height:1200px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+  <div class="action-slide-content">
+    <div class="section-label reveal" style="font-size:20px;letter-spacing:0.25em;">Here's what to do right now</div>
+    <div class="h1 reveal delay-1" style="font-size:80px;text-align:center;">You're not broken.<br>You're <span class="gold-text">blocked.</span></div>
+    <div class="body-text reveal delay-2" style="text-align:center;font-size:26px;max-width:800px;">And now you know what clears it. The next step is one click.</div>
+    <a href="https://manifestxmastermind.com/apply" class="action-btn-big reveal delay-3">Apply at manifestxmastermind.com/apply</a>
+    <div class="action-step reveal delay-4">Click Apply. Fill out the form. I'll see you inside.</div>
+    <div class="reveal delay-5" style="margin-top:20px;font-size:20px;font-weight:600;letter-spacing:0.16em;text-transform:uppercase;color:rgba(201,168,76,0.5);">Where Soul Meets Strategy</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SLIDE 15 — 444 WORKSHOP INVITATION: AUGUST 1ST
+══════════════════════════════════════════════════════════ -->
+<div class="slide divider-slide workshop-slide" id="s15" data-slide="15">
+  <div class="glow-gold" style="width:1100px;height:1100px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0.7;"></div>
+  <div class="glow-violet" style="width:500px;height:500px;bottom:-100px;left:-100px;"></div>
+  <div class="workshop-content">
+    <div class="inv-label reveal">You Are Invited</div>
+    <div class="inv-444 reveal delay-1">$444</div>
+    <div class="inv-title reveal delay-2">Generational Worth Workshop</div>
+    <div class="inv-date reveal delay-3">August 1, 2026 · Topanga Canyon · Noon – 9pm</div>
+    <div class="gold-line reveal delay-4" style="margin:0 auto 32px;"></div>
+    <div class="inv-url reveal delay-5">manifestxmastermind.com/workshop</div>
+    <div class="inv-sub reveal delay-6">The cycle breaks here. Come find out why.</div>
+  </div>
+</div>
+
+</div><!-- /deck-stage -->
+</div><!-- /deck-viewport -->
+
+<div class="deck-nav" id="nav"></div>
+<div class="slide-counter" id="counter">1 / 15</div>
+
+<script>
+class SlidePresentation {
+  constructor() {
+    this.slides = document.querySelectorAll('.slide');
+    this.total = this.slides.length;
+    this.current = 0;
+    this.stage = document.getElementById('stage');
+    this.counter = document.getElementById('counter');
+    this.buildNav();
+    this.scale();
+    window.addEventListener('resize', () => this.scale());
+    document.addEventListener('keydown', e => this.onKey(e));
+    // Click to advance (left 25% = prev, rest = next)
+    document.addEventListener('click', e => {
+      if (e.target.closest('.dot') || e.target.closest('a')) return;
+      e.clientX / window.innerWidth < 0.25 ? this.prev() : this.next();
+    });
+    // Touch swipe
+    let ts = 0;
+    document.addEventListener('touchstart', e => ts = e.touches[0].clientY, {passive:true});
+    document.addEventListener('touchend', e => {
+      const d = ts - e.changedTouches[0].clientY;
+      if (Math.abs(d) > 50) d > 0 ? this.next() : this.prev();
+    }, {passive:true});
+    // Scroll
+    document.addEventListener('wheel', e => {
+      e.preventDefault();
+      e.deltaY > 0 ? this.next() : this.prev();
+    }, {passive:false});
+    this.show(0);
+  }
+
+  scale() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const s = Math.min(vw / 1920, vh / 1080);
+    const x = (vw - 1920 * s) / 2, y = (vh - 1080 * s) / 2;
+    this.stage.style.transform = `translate(${x}px, ${y}px) scale(${s})`;
+  }
+
+  buildNav() {
+    const nav = document.getElementById('nav');
+    nav.innerHTML = '';
+    this.slides.forEach((_, i) => {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      d.addEventListener('click', e => { e.stopPropagation(); this.show(i); });
+      nav.appendChild(d);
+    });
+  }
+
+  show(i) {
+    if (i < 0 || i >= this.total) return;
+    this.slides.forEach((s, idx) => {
+      const active = idx === i;
+      s.classList.toggle('active', active);
+      if (active) {
+        setTimeout(() => {
+          s.querySelectorAll('.reveal').forEach((el, j) => {
+            setTimeout(() => el.classList.add('in'), j * 80);
+          });
+        }, 60);
+      } else {
+        s.querySelectorAll('.reveal').forEach(el => el.classList.remove('in'));
+      }
+    });
+    document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+    this.counter.textContent = `${i + 1} / ${this.total}`;
+    this.current = i;
+  }
+
+  next() { this.show(this.current + 1); }
+  prev() { this.show(this.current - 1); }
+
+  onKey(e) {
+    if (['ArrowRight','ArrowDown','Space','PageDown'].includes(e.code)) { e.preventDefault(); this.next(); }
+    if (['ArrowLeft','ArrowUp','PageUp'].includes(e.code)) { e.preventDefault(); this.prev(); }
+    if (e.code === 'Home') { e.preventDefault(); this.show(0); }
+    if (e.code === 'End') { e.preventDefault(); this.show(this.total - 1); }
+  }
+}
+
+new SlidePresentation();
+</script>
+</body>
+</html>

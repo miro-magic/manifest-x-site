@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soul Aligned Strategy Session — Manifest X Mastermind</title>
+  <meta name="description" content="60 minutes with Miro Heyink. One honest conversation about where you're going and what's actually in the way. Book your Soul Aligned Strategy Session." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #0d0d14;
+      --bg2:       #10101a;
+      --gold:      #c9a84c;
+      --gold-light:#e4c97e;
+      --violet:    #7c3aed;
+      --white:     #f5f0ff;
+      --muted:     #a89dbf;
+      --glass:     rgba(255,255,255,0.04);
+      --glass-border: rgba(255,255,255,0.08);
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.7; min-height: 100vh; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(13,13,20,0.9);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .nav-logo img { height: 36px; display: block; }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+    .nav-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000 !important; font-weight: 700 !important; font-size: 0.82rem !important;
+      padding: 0.55rem 1.35rem; border-radius: 999px; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .nav-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.35); }
+    @media(max-width:640px) {
+      nav { padding: 0.9rem 1.25rem; }
+      .nav-links a:not(.nav-btn) { display: none; }
+    }
+
+    /* PAGE */
+    .page-wrap {
+      min-height: 100vh;
+      padding: 7rem 1.5rem 5rem;
+      display: flex; flex-direction: column; align-items: center;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(124,58,237,0.08) 0%, transparent 60%),
+        var(--bg);
+    }
+    .inner { width: 100%; max-width: 680px; }
+
+    /* HERO */
+    .label {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--violet);
+      background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 999px; padding: 0.35rem 1rem;
+      display: inline-block; margin-bottom: 1.5rem;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      font-weight: 900; line-height: 1.15;
+      color: var(--white); margin-bottom: 1.1rem;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      line-height: 1.8; margin-bottom: 2.5rem; max-width: 580px;
+    }
+
+    /* CARDS */
+    .context-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px; padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .context-card p {
+      color: var(--muted); font-size: 0.95rem; line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+    .context-card p:last-child { margin-bottom: 0; }
+    .context-card strong { color: var(--white); }
+
+    /* INTAKE PREVIEW */
+    .intake-card {
+      background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(201,168,76,0.05));
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 20px; padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .intake-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+    .intake-q {
+      display: flex; gap: 1rem; align-items: flex-start;
+      margin-bottom: 1.25rem;
+    }
+    .intake-q:last-child { margin-bottom: 0; }
+    .q-num {
+      width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.78rem; font-weight: 900; color: #000;
+    }
+    .intake-q p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+    .intake-q p em { color: var(--white); font-style: italic; font-family: 'Playfair Display', serif; }
+
+    /* BULLET LIST */
+    .bullet-list {
+      list-style: none; padding: 0;
+      display: flex; flex-direction: column; gap: 0.65rem;
+      margin-top: 1.25rem;
+    }
+    .bullet-list li {
+      display: flex; align-items: flex-start; gap: 0.65rem;
+      color: var(--muted); font-size: 0.92rem; line-height: 1.6;
+    }
+    .bullet-list li span.arrow { color: var(--gold); flex-shrink: 0; font-weight: 700; }
+
+    /* GOLD LINE */
+    .gold-line {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      border-radius: 2px; margin: 1.5rem 0;
+    }
+
+    /* CALENDAR EMBED */
+    .calendar-wrap {
+      background: var(--glass);
+      border: 1px solid rgba(124,58,237,0.25);
+      border-radius: 20px; overflow: hidden;
+      padding: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .calendar-placeholder {
+      min-height: 580px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; gap: 1rem;
+      padding: 3rem 2rem;
+      background: rgba(255,255,255,0.02);
+      border-radius: 16px;
+      border: 2px dashed rgba(124,58,237,0.25);
+    }
+    .calendar-placeholder p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; max-width: 400px; }
+    .calendar-placeholder code {
+      font-size: 0.75rem; background: rgba(255,255,255,0.05);
+      border: 1px solid var(--glass-border); border-radius: 8px;
+      padding: 0.4rem 0.8rem; color: var(--gold); display: block;
+      max-width: 100%; word-break: break-all; margin-top: 0.5rem;
+    }
+
+    /* REASSURANCE */
+    .reassurance {
+      text-align: center; color: var(--muted); font-size: 0.82rem;
+      line-height: 1.8; padding: 0 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #08080f; border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 2.5rem 2rem; text-align: center; margin-top: auto;
+    }
+    footer img { height: 28px; margin-bottom: 1rem; opacity: 0.6; }
+    footer p { font-size: 0.78rem; color: var(--muted); line-height: 1.8; }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <a href="/">
+      <img src="manifest-logo.png" alt="Manifest X Mastermind" />
+    </a>
+  </div>
+  <div class="nav-links">
+    <a href="/connect">Free Connection Call</a>
+    <a href="/#apply" class="nav-btn">Apply to ManifestX</a>
+  </div>
+</nav>
+
+<!-- PAGE -->
+<div class="page-wrap">
+  <div class="inner">
+
+    <div class="label">Paid · 60 Minutes · Strategy + Healing</div>
+    <h1>The Session That Could Change the <em>Next 12 Years</em></h1>
+    <p class="hero-sub">
+      This isn't a strategy session. It's a reckoning.<br>
+      One honest conversation with someone who's been where you are — and built his way out.
+    </p>
+
+    <div class="context-card">
+      <p>Most strategy sessions give you a framework.</p>
+      <p>This one gives you a <strong>mirror.</strong></p>
+      <p>
+        Miro combines 15 years of entrepreneurship, Theta Healing, and high-performance strategy
+        to get to the root of what's actually blocking you — not just the surface-level tactics —
+        and then build a path forward that's aligned with who you actually are.
+      </p>
+      <p>Come ready to be honest. That's the only prep you need.</p>
+      <div class="gold-line"></div>
+      <p><strong>You'll walk away with:</strong></p>
+      <ul class="bullet-list">
+        <li><span class="arrow">→</span> Radical clarity on your direction and your next move</li>
+        <li><span class="arrow">→</span> The core belief or pattern that's been quietly running the show</li>
+        <li><span class="arrow">→</span> A strategy that fits your life — not someone else's blueprint</li>
+      </ul>
+    </div>
+
+    <!-- INTAKE PREVIEW -->
+    <div class="intake-card">
+      <h3>📝 Before you book, sit with these two questions:</h3>
+      <div class="intake-q">
+        <div class="q-num">1</div>
+        <p><em>What is the one thing you most deeply want to manifest in the next 12 months?</em><br>
+        <span style="font-size:0.85rem">In business, life, relationships — or all three.</span></p>
+      </div>
+      <div class="intake-q">
+        <div class="q-num">2</div>
+        <p><em>What is the single biggest internal obstacle you need to break through to get there?</em><br>
+        <span style="font-size:0.85rem">The belief, the pattern, the story. Not the circumstance — what's inside.</span></p>
+      </div>
+      <p style="margin-top:1.25rem;font-size:0.82rem;color:var(--muted);border-top:1px solid var(--glass-border);padding-top:1rem">
+        You'll answer these on the booking form. Your answers help Miro show up fully prepared — so not a single minute of your 60 is wasted.
+      </p>
+    </div>
+
+    <!-- ── GHL CALENDAR EMBED ── -->
+    <!-- SETUP INSTRUCTIONS:
+         1. In GHL → Calendars → select your "Soul Aligned Strategy Session" calendar
+         2. Click "Share" → "Embed Code"
+         3. Copy the <iframe> snippet and replace the .calendar-placeholder div below
+         4. The GHL form should include custom fields:
+            - "Deepest desire to manifest in 12 months" (textarea, required)
+            - "Biggest internal obstacle" (textarea, required)
+         Example embed:
+         <iframe src="https://api.leadconnectorhq.com/widget/booking/YOUR_ID_HERE"
+                 style="width:100%;border:none;overflow:hidden;min-height:680px"
+                 scrolling="no"></iframe>
+         <script src="https://link.msgsndr.com/js/form_embed.js"></script>
+    -->
+    <div class="calendar-wrap">
+      <div class="calendar-placeholder">
+        <div style="font-size:3rem">🎯</div>
+        <p><strong style="color:var(--white)">GHL Calendar Embed Goes Here</strong><br>
+        Paste your GoHighLevel Strategy Session booking iframe here.<br>
+        GHL → Calendars → Share → Embed Code</p>
+        <code>Replace this div with your &lt;iframe&gt; from GHL</code>
+      </div>
+    </div>
+
+    <p class="reassurance">
+      Confirmation email lands immediately. Reminder at 24 hours. Another at 1 hour before.<br>
+      If you need to reschedule, the link is in every email. No stress.
+    </p>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <img src="manifest-logo.png" alt="Manifest X Mastermind" />
+  <p>
+    <a href="/">manifestxmastermind.com</a> &nbsp;·&nbsp;
+    <a href="mailto:miro@mhdigital.org">miro@mhdigital.org</a>
+  </p>
+  <p style="margin-top:0.5rem;opacity:0.5">© 2026 Manifest X Mastermind · <em>Where Soul Meets Strategy</em></p>
+</footer>
+
+</body>
+</html>

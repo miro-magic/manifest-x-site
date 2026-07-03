@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manifest X Mastermind — Where Inner Mastery Meets Business Empire</title>
+  <title>Manifest X Mastermind — Where Soul Meets Strategy</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="https://sidewidget.vercel.app/react-widget-uv.css">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
@@ -388,10 +390,87 @@
       to   { transform: rotate(360deg); }
     }
 
+    /* ── HAMBURGER BUTTON ── */
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; cursor: pointer; padding: 6px;
+      background: none; border: none; z-index: 1001;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--white); border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── MOBILE DRAWER ── */
+    .mobile-drawer {
+      display: none; position: fixed;
+      top: 0; right: 0; bottom: 0; width: 80%; max-width: 300px;
+      background: rgba(13,13,20,0.98);
+      backdrop-filter: blur(20px);
+      border-left: 1px solid rgba(201,168,76,0.2);
+      z-index: 1000; flex-direction: column;
+      padding: 80px 2rem 2rem;
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.23,1,0.32,1);
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer a {
+      display: block; padding: 1rem 0;
+      font-size: 1rem; font-weight: 500; color: var(--white);
+      text-decoration: none; letter-spacing: 0.05em;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      transition: color 0.2s;
+    }
+    .mobile-drawer a:hover { color: var(--gold-light); }
+    .mobile-drawer .drawer-events {
+      color: var(--gold-light) !important;
+      font-weight: 700 !important;
+    }
+    .mobile-drawer .btn-gold-drawer {
+      display: block; margin-top: 1.5rem; text-align: center;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0d0d14 !important; font-weight: 700 !important;
+      padding: 0.9rem 1.5rem; border-radius: 50px;
+      border-bottom: none !important;
+    }
+    .drawer-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6); z-index: 999;
+    }
+    .drawer-overlay.open { display: block; }
+
+    /* ── STICKY MOBILE EVENTS BUTTON ── */
+    .sticky-events-cta {
+      display: none;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 998; white-space: nowrap;
+    }
+    .sticky-events-cta a {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: #0d0d14; font-weight: 700; font-size: 0.85rem;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.85rem 1.75rem; border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 32px rgba(201,168,76,0.45), 0 2px 8px rgba(0,0,0,0.4);
+      animation: pulse-cta 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse-cta {
+      0%,100% { box-shadow: 0 8px 32px rgba(201,168,76,0.45), 0 2px 8px rgba(0,0,0,0.4); }
+      50%      { box-shadow: 0 8px 48px rgba(201,168,76,0.7), 0 2px 8px rgba(0,0,0,0.4); }
+    }
+
     /* ── RESPONSIVE NAV ── */
     @media(max-width:768px){
       nav { padding: 1rem 1.5rem; }
-      .nav-links a { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-drawer { display: flex; }
+      .sticky-events-cta { display: block; }
     }
   </style>
 </head>
@@ -406,14 +485,41 @@
   <div class="nav-links">
     <a href="#about">About</a>
     <a href="#programs">Programs</a>
+    <a href="workshop.html" style="color:var(--gold);font-weight:600">Workshop</a>
     <a href="#keynote">Speaking</a>
     <a href="events.html">Events</a>
     <a href="book.html">Book</a>
     <a href="life-in-weeks.html">Free Tool</a>
     <a href="press.html">Press & Speaker Kit</a>
+    <a href="co-living.html" style="color:var(--gold-light);font-weight:600">🏡 Co-Living</a>
+    <a href="https://members.manifestxmastermind.com" target="_blank" style="font-size:0.78rem;opacity:0.65;letter-spacing:0.03em">Member Login</a>
     <a href="apply.html" class="btn-gold">Apply Now</a>
   </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
+
+<!-- ── MOBILE DRAWER ── -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="workshop.html" class="drawer-events">✦ Generational Worth Workshop</a>
+  <a href="events.html" class="drawer-events" style="font-size:0.85rem;padding:0.6rem 1.5rem">📅 Events — Register Now</a>
+  <a href="#about">About</a>
+  <a href="#programs">Programs</a>
+  <a href="#keynote">Speaking</a>
+  <a href="book.html">Book</a>
+  <a href="life-in-weeks.html">Free Tool</a>
+  <a href="press.html">Press & Speaker Kit</a>
+  <a href="co-living.html" style="color:var(--gold-light);font-weight:600">🏡 Co-Living Community</a>
+  <a href="https://members.manifestxmastermind.com" target="_blank" style="font-size:0.82rem;color:var(--muted)">🔐 Member Login</a>
+  <a href="apply.html" class="btn-gold-drawer">Apply Now →</a>
+</div>
+
+<!-- ── STICKY MOBILE EVENTS CTA ── -->
+<div class="sticky-events-cta">
+  <a href="events.html">📅 Register for Next Event →</a>
+</div>
 
 <!-- ── HERO ── -->
 <section class="hero">
@@ -450,7 +556,7 @@
   </div>
   <div class="orb orb-violet" style="width:600px;height:600px;top:-100px;left:50%;transform:translateX(-50%)"></div>
   <div class="hero-tag">✦ Conscious Entrepreneurship ✦</div>
-  <h1>Where Inner Mastery<br>Meets Business Empire.</h1>
+  <h1>Where Soul<br>Meets Strategy.</h1>
   <p>The world's most powerful fusion of Theta Healing subconscious transformation and high-ticket business strategy. Built for the conscious entrepreneur ready to operate at their highest level.</p>
   <div class="hero-cta-row">
     <a href="#apply" class="btn-gold-lg">Discover Your Path</a>
@@ -500,8 +606,7 @@
         <div class="divider"></div>
         <h2 class="section-title">Miro Heyink</h2>
         <p style="color:var(--gold);font-weight:500;font-size:0.9rem;letter-spacing:0.04em">Theta Healing Trainer · Business Strategist · Your Catalyst</p>
-        <p>Miro bridges the unseen and the undeniable — combining deep subconscious reprogramming with the sharp edge of high-ticket business strategy. The result? Clients who don't just earn more. They become more.</p>
-        <p>Based in Topanga Canyon, CA, Miro has facilitated transformation for entrepreneurs across Dubai, Thailand, Austin, and beyond — helping them shatter income ceilings, build legacy offers, and lead from the highest version of themselves.</p>
+        <p>Miro Heyink is the Visionary Founder of Manifest X, a 1000+ member strong community for Top-performing Conscious Entrepreneurs, Thought Leaders &amp; Investors who turn their wildest Life &amp; business dreams into reality</p>
         <div class="about-credentials">
           <span class="credential-badge">Theta Healing Trainer</span>
           <span class="credential-badge">Keynote Speaker</span>
@@ -515,77 +620,6 @@
   </div>
 </section>
 
-<!-- ── OFFER SUITE ── -->
-<section id="programs">
-  <div class="container">
-    <div class="section-label">The Path</div>
-    <div class="section-title">Choose Your Level of Transformation</div>
-    <p class="section-sub">Every offer is designed to meet you exactly where you are — and elevate you to where you're destined to be.</p>
-    <div class="offers-grid">
-
-      <!-- Mastermind -->
-      <div class="offer-card">
-        <span class="offer-tag">Connection</span>
-        <h3>Manifest X Mastermind</h3>
-        <p style="font-size:0.8rem;color:var(--gold);letter-spacing:0.06em;font-weight:600;text-transform:uppercase;margin-bottom:1rem">Mindset &amp; Skillset · Soul &amp; Strategy</p>
-        <div class="offer-price">$5,000</div>
-        <div class="offer-period">per year · ~$416/month</div>
-        <hr class="offer-divider" />
-        <ul class="offer-features">
-          <li>Monthly group mastermind calls with Miro</li>
-          <li>Theta Healing certification pathway</li>
-          <li>Leadership roles &amp; community access</li>
-          <li>Theta Thursdays VIP access</li>
-          <li>Global network of conscious entrepreneurs</li>
-        </ul>
-        <a href="apply.html" class="offer-btn offer-btn-secondary">Learn More →</a>
-      </div>
-
-      <!-- Abundance Accelerator (featured) -->
-      <div class="offer-card featured">
-        <span class="offer-tag">Collaboration</span>
-        <h3>Abundance Accelerator</h3>
-        <p style="font-size:0.8rem;color:var(--gold);letter-spacing:0.06em;font-weight:600;text-transform:uppercase;margin-bottom:1rem">Connect · Collaborate · Co-Create</p>
-        <div class="offer-price">$10,000</div>
-        <div class="offer-period">60-day intensive program</div>
-        <hr class="offer-divider" />
-        <ul class="offer-features">
-          <li>Offer creation &amp; messaging refinement</li>
-          <li>Full launch strategy &amp; execution</li>
-          <li>Sales mastery + mindset clearing</li>
-          <li>1:1 sessions with Miro</li>
-          <li>Theta Healing belief-change work</li>
-          <li>Revenue milestone accountability</li>
-          <li><strong style="color:var(--gold)">✦ 10K VIP Day — Fast Action Bonus</strong></li>
-          <li>Keynote speaking opportunity included</li>
-        </ul>
-        <a href="apply.html" class="offer-btn offer-btn-primary">Book Your Soul Aligned Strategy Session</a>
-      </div>
-
-      <!-- Co-Production -->
-      <div class="offer-card">
-        <span class="offer-tag">Co-Creation</span>
-        <h3>Full Co-Production</h3>
-        <p style="font-size:0.8rem;color:var(--gold);letter-spacing:0.06em;font-weight:600;text-transform:uppercase;margin-bottom:1rem">Build Something Legendary Together</p>
-        <div class="offer-price">$33,000</div>
-        <div class="offer-period">+ 5% net revenue · 6-month container</div>
-        <hr class="offer-divider" />
-        <ul class="offer-features">
-          <li>Multi-speaker summit &amp; event production</li>
-          <li>Keynote speaking by Miro</li>
-          <li>Before, during &amp; after event support</li>
-          <li>Full business strategy partnership</li>
-          <li>Soul alignment &amp; Manifest X initiation</li>
-          <li>Revenue-share alignment model</li>
-          <li>Guest feature on The Conscious Entrepreneur Podcast</li>
-          <li>Wealth management &amp; consulting strategy</li>
-        </ul>
-        <a href="apply.html" class="offer-btn offer-btn-secondary">Schedule Call →</a>
-      </div>
-
-    </div>
-  </div>
-</section>
 
 <!-- ── KEYNOTE SPEAKING ── -->
 <section id="keynote" style="background:var(--bg2);padding:5rem 0">
@@ -731,6 +765,87 @@
       <img class="partner-logo" src="partners/LBP logo.png" alt="LBP" />
       <img class="partner-logo" src="partners/oneday org logo.png" alt="One Day" />
       <img class="partner-logo" src="partners/Austin Tantra Fest.webp" alt="Austin Tantra Fest" />
+    </div>
+  </div>
+</section>
+
+<!-- ── OFFER SUITE ── -->
+<section id="programs">
+  <div class="container">
+    <div class="section-label">The Path</div>
+    <div class="section-title">Choose Your Level of Transformation</div>
+    <p class="section-sub">Every offer is designed to meet you exactly where you are — and elevate you to where you're destined to be.</p>
+    <div class="offers-grid">
+
+      <!-- Generational Worth Inner Circle — Co-Create -->
+      <div class="offer-card">
+        <span class="offer-tag">Co-Create</span>
+        <h3>Generational Worth Inner Circle</h3>
+        <p style="font-size:0.8rem;color:var(--gold);letter-spacing:0.06em;font-weight:600;text-transform:uppercase;margin-bottom:1rem">A Multi-Year Journey to Generational Worth</p>
+        <div class="offer-price">$55,555</div>
+        <div class="offer-period">+ 5% net revenue · Annual renewing membership</div>
+        <p style="font-size:0.875rem;color:var(--muted);line-height:1.7;margin:1rem 0 1.25rem">Members enter a living, evolving partnership — year over year — building wealth, legacy, and impact across their life, business, and family for generations to come.</p>
+        <hr class="offer-divider" />
+        <ul class="offer-features">
+          <li>Multi-speaker summit &amp; event production</li>
+          <li>Keynote speaking by Miro</li>
+          <li>Before, during &amp; after event support</li>
+          <li>Full business strategy partnership</li>
+          <li>Soul alignment &amp; Manifest X initiation</li>
+          <li>Revenue-share alignment model</li>
+          <li>Guest feature on The Conscious Entrepreneur Podcast</li>
+          <li>Wealth management &amp; consulting strategy</li>
+        </ul>
+        <a href="https://api.leadconnectorhq.com/widget/booking/5T7Q668JVe6wwisiqF0x" target="_blank" class="offer-btn offer-btn-secondary">Book Your Sovereign Clarity Session →</a>
+      </div>
+
+      <!-- Abundance Accelerator — Collaborate (featured) -->
+      <div class="offer-card featured">
+        <span class="offer-tag">Collaborate</span>
+        <h3>Abundance Accelerator</h3>
+        <p style="font-size:0.8rem;color:var(--gold);letter-spacing:0.06em;font-weight:600;text-transform:uppercase;margin-bottom:1rem">Decades to Days</p>
+        <div class="offer-price">$11,111</div>
+        <div class="offer-period">60-day intensive program</div>
+        <hr class="offer-divider" />
+        <ul class="offer-features">
+          <li>Offer creation &amp; messaging refinement</li>
+          <li>Full launch strategy &amp; execution</li>
+          <li>Sales mastery + mindset clearing</li>
+          <li>1:1 sessions with Miro</li>
+          <li>Theta Healing belief-change work</li>
+          <li>Revenue milestone accountability</li>
+          <li><strong style="color:var(--gold)">✦ 10K VIP Day — Fast Action Bonus</strong></li>
+          <li>Keynote speaking opportunity included</li>
+        </ul>
+        <a href="https://api.leadconnectorhq.com/widget/booking/5T7Q668JVe6wwisiqF0x" target="_blank" class="offer-btn offer-btn-primary">Book Your Sovereign Clarity Session →</a>
+      </div>
+
+      <!-- Mastermind — Connect -->
+      <div class="offer-card" style="border-color:var(--gold);position:relative">
+        <div style="position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;font-size:0.68rem;font-weight:700;letter-spacing:0.1em;padding:3px 16px;border-radius:20px;white-space:nowrap">FOUNDING MEMBER — RATE LOCKED FOR LIFE</div>
+        <span class="offer-tag">Connect</span>
+        <h3>Manifest X Mastermind</h3>
+        <p style="font-size:0.8rem;color:var(--gold);letter-spacing:0.06em;font-weight:600;text-transform:uppercase;margin-bottom:1rem">Mindset · Skillset · Soul · Strategy</p>
+        <div class="offer-price">$5,555</div>
+        <div class="offer-period">per year · auto-renewing · your rate never increases</div>
+        <hr class="offer-divider" />
+        <ul class="offer-features">
+          <li>Private mastermind community — wins, wisdom, real connection</li>
+          <li>Monthly live mastermind calls with Miro</li>
+          <li>4 quarterly Generational Worth Workshops (in-person)</li>
+          <li>Full content vault — workshop recordings, sales scripts, AI tools</li>
+          <li>Holy F*ck Offer + Soul-Aligned Sales training</li>
+          <li>Webinar scripts that created 5-figure paydays</li>
+          <li>5-Day Manifesting + Chain Breaker Challenge</li>
+          <li>Theta Healing — 3-day Basic &amp; Advanced included</li>
+          <li>Get paid to be here — affiliate revenue share program</li>
+          <li>Expert Spotlight + Conscious Entrepreneur Podcast feature</li>
+          <li>Chapter Captain pathway — lead gatherings, build your brand</li>
+          <li>Retreat access at founder-locked pricing</li>
+        </ul>
+        <a href="apply.html" class="offer-btn offer-btn-primary">Become a Founding Member →</a>
+      </div>
+
     </div>
   </div>
 </section>
@@ -933,6 +1048,29 @@
   </div>
 </section>
 
+<!-- ── INSTAGRAM ── -->
+<section style="background:var(--obsidian-mid,#13131f);padding:5rem 2rem">
+  <div style="text-align:center;margin-bottom:2.5rem">
+    <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--violet-light,#9d5cf6);text-transform:uppercase;margin-bottom:0.75rem">As Seen on Instagram</div>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.2rem);color:var(--white,#f5f3ef);margin-bottom:0.4rem">Follow the Movement</h2>
+    <p style="color:rgba(245,243,239,0.5);font-size:0.85rem;margin-bottom:0">@themiroheyink</p>
+  </div>
+
+  <div style="max-width:1100px;margin:0 auto 2.5rem">
+    <behold-widget feed-id="4ZnLAJ1Iu03FZXy6wrMk"></behold-widget>
+    <script>
+      (() => {
+        const d=document,s=d.createElement("script");s.type="module";
+        s.src="https://w.behold.so/widget.js";d.head.append(s);
+      })();
+    </script>
+  </div>
+
+  <div style="text-align:center;margin-top:2rem">
+    <a href="https://www.instagram.com/themiroheyink/" target="_blank" style="padding:0.75rem 2rem;border:1px solid var(--gold,#c9a84c);color:var(--gold,#c9a84c);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.3s">Follow on Instagram →</a>
+  </div>
+</section>
+
 <!-- ── FOOTER CTA ── -->
 <section class="footer-cta" id="apply">
   <div class="orb orb-violet" style="width:500px;height:500px;top:0;left:50%;transform:translateX(-50%);opacity:0.5"></div>
@@ -1002,6 +1140,35 @@ window.addEventListener('scroll', () => {
   document.querySelector('nav').style.boxShadow =
     window.scrollY > 40 ? '0 4px 40px rgba(0,0,0,0.5)' : 'none';
 });
+
+// ── MOBILE HAMBURGER MENU ──
+const hamburger = document.getElementById('hamburger');
+const mobileDrawer = document.getElementById('mobileDrawer');
+const drawerOverlay = document.getElementById('drawerOverlay');
+
+function openDrawer() {
+  hamburger.classList.add('open');
+  mobileDrawer.classList.add('open');
+  drawerOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  hamburger.classList.remove('open');
+  mobileDrawer.classList.remove('open');
+  drawerOverlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', () => {
+  mobileDrawer.classList.contains('open') ? closeDrawer() : openDrawer();
+});
+drawerOverlay.addEventListener('click', closeDrawer);
+mobileDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
 </script>
+
+<!-- AI Voice Agent Widget -->
+<script>window.process = { env: {} };</script>
+<script src="https://sidewidget.vercel.app/react-widget-uv.iife.js"></script>
+<react-widget-uv agent_id="c1afbc36-b472-4002-b362-b1a1ef8bc60a" schema="84f2329e-8371-45e8-90cf-d999a279fd71" type="thunderemotionlite"></react-widget-uv>
 </body>
 </html>

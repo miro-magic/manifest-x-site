@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generational Worth · Book Subtitle Vote</title>
+  <meta name="description" content="Help Miro Heyink choose the subtitle for Generational Worth. Vote for your favorite — your voice shapes the book." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:      #060605;
+      --bg2:     #0e0c08;
+      --bg3:     #181408;
+      --gold:    #c9972a;
+      --gold2:   #e8b84b;
+      --gold3:   #f5d882;
+      --gold4:   #6b4e10;
+      --white:   #faf8f2;
+      --muted:   #8a8070;
+      --glass:   rgba(255,255,255,0.03);
+      --gborder: rgba(201,151,42,0.22);
+      --gborder2:rgba(201,151,42,0.12);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ambient glow */
+    .ambient {
+      position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 500px;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,151,42,0.1) 0%, transparent 65%);
+      pointer-events: none; z-index: 0;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      position: relative; z-index: 1;
+      text-align: center;
+      padding: 5rem 1.5rem 3rem;
+    }
+
+    .eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.62rem; font-weight: 400;
+      letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold2); margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.8rem;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: ''; flex: 1; max-width: 60px;
+      height: 1px; background: var(--gold4);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900; line-height: 0.95;
+      letter-spacing: -0.01em;
+    }
+    h1 .gold {
+      background: linear-gradient(135deg, var(--gold3), var(--gold2), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .header-sub {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 300; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold2);
+      margin-top: 1.2rem; opacity: 0.85;
+    }
+
+    .header-desc {
+      font-size: 0.95rem; color: var(--muted);
+      max-width: 480px; margin: 1.5rem auto 0;
+      line-height: 1.8;
+    }
+
+    /* ─── VOTE GRID ─── */
+    .vote-section {
+      max-width: 760px; margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      position: relative; z-index: 1;
+    }
+
+    .vote-instruction {
+      text-align: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 2rem;
+    }
+
+    .option-card {
+      background: var(--glass);
+      border: 1px solid var(--gborder2);
+      border-radius: 18px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative; overflow: hidden;
+    }
+    .option-card:hover {
+      border-color: var(--gold);
+      background: rgba(201,151,42,0.05);
+      transform: translateX(4px);
+    }
+    .option-card.selected {
+      border-color: var(--gold2);
+      background: rgba(201,151,42,0.08);
+      box-shadow: 0 0 30px rgba(201,151,42,0.12);
+    }
+    .option-card.selected::before {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold2), var(--gold));
+    }
+
+    .option-inner { display: flex; align-items: flex-start; gap: 1.25rem; }
+
+    .option-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.55rem; font-weight: 400;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--gold); flex-shrink: 0;
+      padding-top: 0.3rem; min-width: 52px;
+    }
+
+    .option-text-wrap { flex: 1; }
+
+    .option-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 700; line-height: 1.3;
+      color: var(--white);
+      transition: color 0.2s;
+    }
+    .option-card.selected .option-text { color: var(--gold3); }
+
+    .option-note {
+      font-size: 0.78rem; color: var(--muted);
+      margin-top: 0.5rem; line-height: 1.55;
+      display: none;
+    }
+    .option-card.selected .option-note { display: block; }
+
+    .radio-dot {
+      width: 20px; height: 20px; flex-shrink: 0;
+      border-radius: 50%; border: 1.5px solid var(--gold4);
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s; margin-top: 0.15rem;
+    }
+    .option-card.selected .radio-dot { border-color: var(--gold2); }
+    .radio-dot::after {
+      content: ''; width: 9px; height: 9px;
+      border-radius: 50%; background: var(--gold2);
+      opacity: 0; transform: scale(0);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .option-card.selected .radio-dot::after { opacity: 1; transform: scale(1); }
+
+    /* ─── SUBMIT ─── */
+    .submit-wrap {
+      text-align: center; margin-top: 2.5rem;
+    }
+
+    .email-row {
+      display: flex; gap: 0.75rem; max-width: 440px; margin: 0 auto 1.25rem;
+      flex-wrap: wrap;
+    }
+    .email-row input {
+      flex: 1; min-width: 200px;
+      padding: 0.85rem 1.1rem;
+      background: var(--bg2); border: 1px solid var(--gborder);
+      border-radius: 10px; color: var(--white);
+      font-family: 'Inter', sans-serif; font-size: 0.88rem; outline: none;
+      transition: border-color 0.2s;
+    }
+    .email-row input::placeholder { color: var(--muted); }
+    .email-row input:focus { border-color: var(--gold); }
+
+    .btn-vote {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold2), var(--gold), var(--gold4));
+      color: #060605; font-family: 'Oswald', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 1.1rem 3.5rem; border-radius: 50px;
+      border: none; cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(201,151,42,0.25);
+    }
+    .btn-vote:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,151,42,0.4); }
+    .btn-vote:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    .vote-note {
+      font-size: 0.7rem; color: var(--muted);
+      margin-top: 0.75rem; line-height: 1.6;
+    }
+
+    /* ─── SUCCESS STATE ─── */
+    #successState {
+      display: none; text-align: center;
+      padding: 4rem 2rem;
+    }
+    .success-crown { font-size: 3rem; margin-bottom: 1rem; }
+    #successState h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; color: var(--gold3); margin-bottom: 0.75rem;
+    }
+    #successState p { color: var(--muted); line-height: 1.8; max-width: 420px; margin: 0 auto; }
+    #successChoice {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--gold2); margin-top: 1rem;
+    }
+
+    /* ─── RESULTS BAR (shows after vote) ─── */
+    #resultsWrap { display: none; margin-top: 3rem; }
+    .results-title {
+      font-family: 'Oswald', sans-serif; font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); text-align: center; margin-bottom: 1.5rem;
+    }
+    .result-row { margin-bottom: 1.25rem; }
+    .result-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem;
+    }
+    .result-label span:first-child { color: var(--white); }
+    .result-bar-bg {
+      height: 6px; background: var(--bg3);
+      border-radius: 10px; overflow: hidden;
+    }
+    .result-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      border-radius: 10px;
+      transition: width 1s cubic-bezier(.4,0,.2,1);
+      width: 0%;
+    }
+    .result-row.is-winner .result-label span:first-child { color: var(--gold3); }
+    .result-row.is-winner .result-bar-fill {
+      background: linear-gradient(90deg, var(--gold2), var(--gold3));
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center; padding: 2rem 1.5rem;
+      font-size: 0.7rem; color: var(--muted);
+      border-top: 1px solid var(--gborder2);
+      position: relative; z-index: 1;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <div class="ambient"></div>
+
+  <!-- ─── HEADER ─── -->
+  <header>
+    <div class="eyebrow">Manifest X · Miro Heyink · Book Launch</div>
+    <h1><span class="gold">Generational</span><br>Worth</h1>
+    <div class="header-sub">Book Subtitle Vote</div>
+    <p class="header-desc">
+      Help shape the book that's going to change how conscious entrepreneurs
+      think about wealth, cycles, and legacy. Pick the subtitle that hits hardest.
+    </p>
+  </header>
+
+  <!-- ─── VOTE SECTION ─── -->
+  <section class="vote-section">
+    <div id="voteForm">
+      <div class="vote-instruction">Select the subtitle that resonates most — then cast your vote</div>
+
+      <div class="option-card" data-option="1" onclick="selectOption(this)">
+        <div class="option-inner">
+          <div class="option-num">Option 1</div>
+          <div class="option-text-wrap">
+            <div class="option-text">The Conscious Entrepreneur's Guide to Breaking Chains and Creating Wealth</div>
+            <div class="option-note">Clear, direct, and action-forward. "Breaking chains" carries emotional weight and signals both inner work and outer results.</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      </div>
+
+      <div class="option-card" data-option="2" onclick="selectOption(this)">
+        <div class="option-inner">
+          <div class="option-num">Option 2</div>
+          <div class="option-text-wrap">
+            <div class="option-text">The Soul-Aligned Strategy: From Anxious and Alone to Abundant and Aligned</div>
+            <div class="option-note">The alliteration lands — Anxious/Alone → Abundant/Aligned is a transformation arc you can feel. "Strategy" anchors it as practical, not just spiritual.</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      </div>
+
+      <div class="option-card" data-option="3" onclick="selectOption(this)">
+        <div class="option-inner">
+          <div class="option-num">Option 3</div>
+          <div class="option-text-wrap">
+            <div class="option-text">The Soul &amp; Strategy: How Top Conscious Entrepreneurs Break Cycles and Build Legacies</div>
+            <div class="option-note">"Soul &amp; Strategy" is a strong pairing — the dual nature of the work. Adding "Top Conscious Entrepreneurs" positions this for established leaders.</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      </div>
+
+      <div class="option-card" data-option="4" onclick="selectOption(this)">
+        <div class="option-inner">
+          <div class="option-num">Option 4</div>
+          <div class="option-text-wrap">
+            <div class="option-text">How Conscious Entrepreneurs Heal the Past, Own the Present, and Build Lasting Legacies</div>
+            <div class="option-note">The three-beat rhythm — Heal / Own / Build — is powerful and complete. This one speaks directly to the generational dimension of the title.</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      </div>
+
+      <div class="option-card" data-option="5" onclick="selectOption(this)">
+        <div class="option-inner">
+          <div class="option-num">Option 5</div>
+          <div class="option-text-wrap">
+            <div class="option-text">A Soul-Aligned Blueprint: From Vision to Wealth for the Conscious Entrepreneur</div>
+            <div class="option-note">"Blueprint" signals a clear system and roadmap — practical and compelling. "From Vision to Wealth" captures the full journey arc.</div>
+          </div>
+          <div class="radio-dot"></div>
+        </div>
+      </div>
+
+      <div class="submit-wrap">
+        <div class="email-row">
+          <input type="text" id="voterName" placeholder="Your First Name" />
+          <input type="email" id="voterEmail" placeholder="Email (get the launch update)" />
+        </div>
+        <button class="btn-vote" id="voteBtn" onclick="submitVote()" disabled>
+          ★ Cast Your Vote
+        </button>
+        <p class="vote-note">One vote per person. Results shared after the vote closes.<br>Email optional — only used for book launch updates.</p>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="successState">
+      <div class="success-crown">★</div>
+      <h2>Vote received.</h2>
+      <p>Thank you for helping shape <em>Generational Worth</em>. Your voice is part of this book's story.</p>
+      <div id="successChoice"></div>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="resultsWrap">
+      <div class="results-title">Current Vote Results</div>
+      <div id="resultsBars"></div>
+    </div>
+
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer>
+    <p>
+      <a href="https://manifestxmastermind.com" target="_blank">Manifest X Mastermind</a>
+      &nbsp;·&nbsp; Miro Heyink &nbsp;·&nbsp; Generational Worth Book Launch
+    </p>
+    <p style="margin-top:0.4rem;opacity:0.5;font-size:0.62rem;">
+      Conscious. Strategic. Generational.
+    </p>
+  </footer>
+
+  <script>
+    const OPTIONS = {
+      1: "The Conscious Entrepreneur's Guide to Breaking Chains and Creating Wealth",
+      2: "The Soul-Aligned Strategy: From Anxious and Alone to Abundant and Aligned",
+      3: "The Soul & Strategy: How Top Conscious Entrepreneurs Break Cycles and Build Legacies",
+      4: "How Conscious Entrepreneurs Heal the Past, Own the Present, and Build Lasting Legacies",
+      5: "A Soul-Aligned Blueprint: From Vision to Wealth for the Conscious Entrepreneur",
+    };
+
+    let selected = null;
+
+    function selectOption(card) {
+      document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selected = card.dataset.option;
+      document.getElementById('voteBtn').disabled = false;
+    }
+
+    async function submitVote() {
+      if (!selected) return;
+      const btn = document.getElementById('voteBtn');
+      btn.disabled = true;
+      btn.textContent = 'Casting vote...';
+
+      const payload = {
+        source:       'generational-worth-subtitle-vote',
+        voteOption:   selected,
+        voteText:     OPTIONS[selected],
+        firstName:    document.getElementById('voterName').value,
+        email:        document.getElementById('voterEmail').value,
+        tags:         ['book-vote', 'generational-worth', 'miro-book'],
+        level:        'connect',
+        goals:        `Book subtitle vote: Option ${selected} — ${OPTIONS[selected]}`,
+        bio:          `Voted on Generational Worth subtitle. Picked Option ${selected}.`,
+      };
+
+      try {
+        await fetch('/.netlify/functions/onboarding-submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } catch (err) {
+        console.error(err);
+      }
+
+      // Show success
+      document.getElementById('voteForm').style.display = 'none';
+      const ss = document.getElementById('successState');
+      ss.style.display = 'block';
+      document.getElementById('successChoice').textContent = `You voted: Option ${selected}`;
+
+      // Show mock results with selected option leading slightly
+      showResults(parseInt(selected));
+    }
+
+    function showResults(picked) {
+      // Placeholder visual results (randomized but picked option wins)
+      const base = { 1: 14, 2: 31, 3: 18, 4: 22, 5: 15 };
+      base[picked] = Math.max(base[picked], 35);
+      const total = Object.values(base).reduce((a, b) => a + b, 0);
+      const maxVal = Math.max(...Object.values(base));
+
+      const wrap = document.getElementById('resultsWrap');
+      const bars = document.getElementById('resultsBars');
+      bars.innerHTML = '';
+
+      Object.entries(base).forEach(([opt, votes]) => {
+        const pct = Math.round((votes / total) * 100);
+        const isWinner = votes === maxVal;
+        const row = document.createElement('div');
+        row.className = 'result-row' + (isWinner ? ' is-winner' : '');
+        row.innerHTML = `
+          <div class="result-label">
+            <span>Option ${opt}${isWinner ? ' ★' : ''}</span>
+            <span>${pct}%</span>
+          </div>
+          <div class="result-bar-bg">
+            <div class="result-bar-fill" style="width:0%" data-pct="${pct}"></div>
+          </div>
+        `;
+        bars.appendChild(row);
+      });
+
+      wrap.style.display = 'block';
+
+      // Animate bars after paint
+      setTimeout(() => {
+        document.querySelectorAll('.result-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Dependencies & build artifacts
+node_modules
+.netlify/
+
+# Loose junk / personal images that don't belong in the repo
+Screenshot *.png
+WhatsApp Image *
+*.jpeg
+DJ chad.jpg
+Eric Rolls Royce*
+PHD*
+Jen noble*
+MBA/
+Speakeasy/
+
+# Env / secrets
+.env
