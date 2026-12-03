@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Legendary Lovers — Radiant Hearts Fest</title>
+<meta name="description" content="A 16-week sacred container for extraordinary love. Presented by ScottieO McClure. $19,995 pay in full or $5K deposit + 5 payments of $3,999. Apply now.">
+
+<!-- OG / Social -->
+<meta property="og:title" content="Legendary Lovers — with ScottieO McClure">
+<meta property="og:description" content="A 16-week journey into the love you were born for. Applications open.">
+<meta property="og:image" content="https://radiantheartsfest.com/og-image.jpg">
+<meta property="og:url" content="https://manifestxmastermind.com/rhf">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Legendary Lovers — with ScottieO McClure">
+<meta name="twitter:description" content="A 16-week journey into the love you were born for.">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+:root {
+  --bg:        #07060b;
+  --surface:   #0e0c16;
+  --elevated:  #15121f;
+  --border:    rgba(196, 132, 154, 0.14);
+  --rose:      #c4849a;
+  --rose-dim:  #9a6678;
+  --gold:      #c8a26a;
+  --gold-dim:  #9a7a46;
+  --cream:     #f0ebe6;
+  --muted:     #8c7f92;
+  --blush:     rgba(196, 132, 154, 0.07);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.75;
+  margin: 0;
+}
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left:  max(20px, env(safe-area-inset-left,  0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  line-height: 1.08; text-wrap: balance; margin: 0;
+}
+h1 { font-size: clamp(3.6rem, 11vw, 7.5rem); font-weight: 600; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); font-weight: 600; letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.5rem, 3.5vw, 2.2rem); font-weight: 500; }
+h4 { font-size: 1.3rem; font-weight: 600; }
+
+.eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--rose); margin: 0;
+}
+
+p { margin: 0; }
+a { color: var(--rose); text-decoration: none; }
+a:hover { color: var(--gold); }
+
+.btn-rose {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.1rem;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dim) 100%);
+  color: var(--cream); border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem; font-weight: 500; letter-spacing: 0.06em;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-rose:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(196,132,154,0.32);
+  color: var(--cream);
+}
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.1rem;
+  background: transparent; color: var(--cream);
+  border: 1px solid rgba(240,235,230,0.18); border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem; font-weight: 400; letter-spacing: 0.06em;
+  cursor: pointer; text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.btn-ghost:hover { transform: translateY(-2px); border-color: var(--rose); color: var(--rose); }
+
+.ornament {
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.ornament::before, .ornament::after {
+  content: ''; flex: 1; max-width: 60px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose), transparent);
+  opacity: 0.45;
+}
+.ornament-glyph { color: var(--rose); font-size: 1rem; }
+
+/* FESTIVAL BANNER */
+.fest-banner {
+  background: rgba(196,132,154,0.08);
+  border-bottom: 1px solid var(--border);
+  padding: 0.65rem 1.25rem;
+  text-align: center;
+}
+.fest-banner p {
+  font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--rose); opacity: 0.85;
+}
+
+/* HERO */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: 100svh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding-top:    calc(env(safe-area-inset-top, 0px) + 5rem);
+  padding-bottom: 5rem;
+  padding-left:  max(20px, env(safe-area-inset-left,  0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+.hero-gradient {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 50%  0%, rgba(196,132,154,0.14) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 40% at 80% 65%, rgba(200,162,106,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 55% at 15% 80%, rgba(196,132,154,0.08) 0%, transparent 60%);
+}
+#hero-canvas { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; }
+.hero-inner { position: relative; z-index: 2; max-width: 820px; }
+.hero h1 { font-style: italic; color: var(--cream); margin-bottom: 0.4rem; }
+.hero-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.15rem, 2.8vw, 1.55rem); font-style: italic;
+  color: var(--muted); margin-bottom: 2.5rem; line-height: 1.5;
+}
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-bottom: 2rem; }
+.hero-scroll-hint { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); opacity: 0.5; }
+
+/* SECTIONS */
+.section { padding-block: 6rem; }
+.section--dark { background: var(--surface); }
+.section-header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; margin-bottom: 3.5rem; }
+.section-header h2 { font-style: italic; }
+.section-desc { max-width: 580px; color: var(--muted); font-size: 1rem; text-align: center; line-height: 1.8; }
+
+/* WHO IT'S FOR */
+.calling-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; }
+.calling-text { display: flex; flex-direction: column; gap: 1.4rem; }
+.calling-text h2 { color: var(--rose); font-style: italic; }
+.calling-text p  { color: var(--muted); line-height: 1.8; }
+.signs { display: flex; flex-direction: column; gap: 0.85rem; }
+.sign {
+  display: flex; align-items: flex-start; gap: 1rem;
+  padding: 1.1rem 1.3rem; background: var(--elevated);
+  border-left: 2px solid var(--rose); border-radius: 0 10px 10px 0;
+}
+.sign-dot { color: var(--rose); font-size: 0.6rem; flex-shrink: 0; margin-top: 0.55rem; }
+.sign-text { font-size: 0.93rem; color: var(--cream); line-height: 1.6; }
+
+/* 3 PILLARS */
+.three-pillars { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.6rem; }
+.tp-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+  padding: 2.5rem 2rem; display: flex; flex-direction: column; gap: 1.5rem;
+  position: relative; overflow: hidden; transition: transform 0.2s, border-color 0.2s;
+}
+.tp-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+.tp-card:nth-child(1)::before { background: linear-gradient(90deg, var(--rose-dim), var(--rose)); }
+.tp-card:nth-child(2)::before { background: linear-gradient(90deg, var(--rose), var(--gold)); }
+.tp-card:nth-child(3)::before { background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+.tp-card:hover { transform: translateY(-4px); border-color: rgba(196,132,154,0.3); }
+.tp-numeral { font-family: 'Cormorant Garamond', serif; font-size: 3rem; font-weight: 400; font-style: italic; line-height: 1; }
+.tp-card:nth-child(1) .tp-numeral { color: var(--rose); }
+.tp-card:nth-child(2) .tp-numeral { background: linear-gradient(135deg, var(--rose), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.tp-card:nth-child(3) .tp-numeral { color: var(--gold); }
+.tp-title { font-family: 'Cormorant Garamond', serif; font-size: 1.55rem; font-weight: 600; color: var(--cream); line-height: 1.1; }
+.tp-elements { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+.tp-elements li { display: flex; align-items: center; gap: 0.65rem; font-size: 0.88rem; color: var(--muted); font-weight: 300; }
+.tp-elements li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--rose-dim); flex-shrink: 0; }
+
+/* WHAT YOU RECEIVE */
+.pillars { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 1.4rem; }
+.pillar {
+  padding: 2rem 1.75rem; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 18px;
+  display: flex; flex-direction: column; gap: 1rem;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.pillar:hover { transform: translateY(-4px); border-color: rgba(196,132,154,0.3); }
+.pillar-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--blush); border-radius: 11px; color: var(--rose); font-size: 1.3rem; }
+.pillar h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--cream); }
+.pillar p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; flex: 1; }
+
+/* PRICING CARDS */
+.pricing-center { max-width: 1100px; margin: 0 auto 3rem; display: flex; gap: 1.8rem; align-items: flex-start; flex-wrap: wrap; justify-content: center; }
+.price-card {
+  position: relative; padding: 2.6rem; background: var(--elevated);
+  border: 1px solid var(--border); border-radius: 26px; display: flex; flex-direction: column; gap: 0;
+}
+.price-card--featured {
+  border-color: rgba(196,132,154,0.38);
+  box-shadow: 0 0 70px rgba(196,132,154,0.07), inset 0 0 1px rgba(196,132,154,0.3);
+}
+.price-badge {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--rose), var(--rose-dim));
+  color: var(--cream); font-family: 'Inter', sans-serif;
+  font-size: 0.6rem; font-weight: 600; letter-spacing: 0.17em; text-transform: uppercase;
+  padding: 0.3rem 1.1rem; border-radius: 999px; white-space: nowrap;
+}
+.card-tier { font-family: 'Inter', sans-serif; font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rose); margin-bottom: 0.5rem; }
+.card-name { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 600; font-style: italic; color: var(--cream); line-height: 1.1; margin-bottom: 1.75rem; }
+.payment-options { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 2rem; padding: 1.5rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border); }
+.payment-opt { flex: 1; display: flex; flex-direction: column; gap: 0.3rem; text-align: center; }
+.payment-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+.payment-opt--pif .payment-label { color: var(--gold); }
+.payment-price { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 600; color: var(--gold); line-height: 1; }
+.payment-price span { font-size: 1rem; color: var(--muted); }
+.payment-sub { font-size: 0.72rem; color: var(--muted); line-height: 1.5; }
+.payment-divider { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: var(--muted); flex-shrink: 0; }
+.card-features { list-style: none; padding: 0; margin: 0 0 2rem; display: flex; flex-direction: column; gap: 0.72rem; flex: 1; }
+.card-features li { display: flex; align-items: flex-start; gap: 0.8rem; font-size: 0.88rem; color: var(--cream); line-height: 1.55; }
+.card-features li::before { content: '✦'; color: var(--rose); font-size: 0.6rem; flex-shrink: 0; margin-top: 0.35rem; }
+.card-cta .btn-rose { width: 100%; justify-content: center; }
+
+/* BONUSES */
+.bonuses-section { margin-top: 4rem; }
+.bonus-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; max-width: 820px; margin: 0 auto; }
+.bonus-card {
+  padding: 2rem 1.75rem; background: var(--elevated); border: 1px solid var(--border); border-radius: 18px;
+  display: flex; flex-direction: column; gap: 0.85rem; position: relative; overflow: hidden;
+}
+.bonus-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--rose-dim), var(--rose)); }
+.bonus-card--gold::before { background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+.bonus-tag { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rose); margin: 0; }
+.bonus-card--gold .bonus-tag { color: var(--gold); }
+.bonus-icon { font-size: 1.5rem; color: var(--rose); }
+.bonus-card--gold .bonus-icon { color: var(--gold); }
+.bonus-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--cream); line-height: 1.1; margin: 0; }
+.bonus-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+/* FINANCING */
+.financing-band {
+  max-width: 820px; margin: 0 auto; padding: 3rem; background: var(--elevated);
+  border: 1px solid var(--border); border-radius: 26px;
+  text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
+}
+.financing-band h3 { font-style: italic; color: var(--gold); }
+.financing-band > p { color: var(--muted); max-width: 530px; font-size: 0.95rem; line-height: 1.75; }
+.fin-options { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+.fin-pill { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1.2rem 1.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; min-width: 155px; }
+.fin-name { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600; color: var(--cream); }
+.fin-sub { font-size: 0.72rem; color: var(--muted); text-align: center; line-height: 1.5; }
+.fin-disclaimer { font-size: 0.72rem; color: var(--muted); opacity: 0.55; max-width: 490px; line-height: 1.6; }
+
+/* TESTIMONIALS */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 1.4rem; }
+.testi-card { padding: 2rem 1.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; display: flex; flex-direction: column; gap: 1.1rem; }
+.testi-quote { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--cream); line-height: 1.65; flex: 1; }
+.testi-quote::before { content: '\201C'; color: var(--rose); font-size: 2.2rem; line-height: 0; vertical-align: -0.4em; margin-right: 0.05em; }
+.testi-author { display: flex; align-items: center; gap: 0.8rem; border-top: 1px solid var(--border); padding-top: 1rem; }
+.author-avi { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--rose-dim) 0%, var(--rose) 100%); display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.1rem; color: var(--cream); flex-shrink: 0; }
+.author-name  { font-size: 0.88rem; font-weight: 500; color: var(--cream); }
+.author-title { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+
+/* FAQ */
+.faq-stack { max-width: 700px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.7rem; }
+.faq-item { background: var(--elevated); border: 1px solid var(--border); border-radius: 13px; overflow: hidden; }
+details summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.5rem; cursor: pointer; list-style: none; font-size: 0.93rem; color: var(--cream); user-select: none; transition: color 0.15s; }
+details summary:hover { color: var(--rose); }
+details summary::-webkit-details-marker { display: none; }
+.faq-chevron { color: var(--rose); font-size: 0.7rem; flex-shrink: 0; transition: transform 0.2s; }
+details[open] .faq-chevron { transform: rotate(180deg); }
+.faq-body { padding: 0 1.5rem 1.3rem; color: var(--muted); font-size: 0.88rem; line-height: 1.72; }
+
+/* FORM */
+.apply-wrapper { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
+.apply-wrapper h2 { font-style: italic; color: var(--rose); }
+.apply-wrapper > p { color: var(--muted); max-width: 530px; font-size: 0.98rem; }
+.apply-form { max-width: 560px; width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; text-align: left; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.form-group label { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+.form-group input,
+.form-group select,
+.form-group textarea { background: var(--elevated); border: 1px solid rgba(240,235,230,0.09); border-radius: 10px; padding: 0.8rem 1rem; color: var(--cream); font-family: 'Inter', sans-serif; font-size: 0.88rem; font-weight: 300; outline: none; width: 100%; transition: border-color 0.15s; }
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus { border-color: var(--rose); }
+.form-group select option { background: var(--elevated); }
+.form-group textarea { resize: vertical; min-height: 90px; }
+.form-submit .btn-rose { width: 100%; justify-content: center; padding: 1rem; }
+.form-error { font-size: 0.75rem; color: #e07070; display: none; }
+#apply-success { display: none; font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-style: italic; color: var(--rose); text-align: center; padding: 2rem 1rem; line-height: 1.6; }
+
+/* FACULTY MARQUEE */
+.d-tags { display: flex; flex-wrap: wrap; gap: 0.55rem; justify-content: center; margin-bottom: 2.25rem; }
+.d-tag { padding: 0.38rem 0.95rem; background: var(--blush); border: 1px solid var(--border); border-radius: 999px; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rose); }
+.marquee-wrap { overflow: hidden; mask-image: linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 7%, black 93%, transparent 100%); }
+.marquee-track { display: flex; gap: 1rem; animation: scroll-left 50s linear infinite; width: max-content; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+@keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.f-card { flex-shrink: 0; display: flex; align-items: center; gap: 0.9rem; padding: 0.9rem 1.35rem; background: var(--elevated); border: 1px solid var(--border); border-radius: 14px; transition: border-color 0.2s; cursor: default; }
+.f-card:hover { border-color: rgba(196,132,154,0.3); }
+.f-avi { width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: var(--cream); }
+.f-avi--rose { background: linear-gradient(135deg, var(--rose-dim), var(--rose)); }
+.f-avi--gold { background: linear-gradient(135deg, var(--gold-dim), var(--gold)); }
+.f-info { display: flex; flex-direction: column; gap: 0.12rem; }
+.f-name { font-size: 0.87rem; font-weight: 500; color: var(--cream); white-space: nowrap; }
+.f-spec { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+.room-footnote { text-align: center; margin-top: 1.75rem; font-size: 0.75rem; color: var(--muted); opacity: 0.55; letter-spacing: 0.05em; }
+
+/* FOOTER */
+footer { padding-block: 2.5rem; border-top: 1px solid var(--border); text-align: center; }
+footer p { font-size: 0.75rem; color: var(--muted); opacity: 0.55; }
+
+/* RESPONSIVE */
+@media (max-width: 720px) {
+  .calling-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .form-row     { grid-template-columns: 1fr; }
+  .section      { padding-block: 4rem; }
+  .financing-band { padding: 2rem 1.5rem; }
+  .apply-form   { padding: 1.75rem; }
+  .bonus-cards  { grid-template-columns: 1fr; }
+  .payment-options { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hero-canvas { display: none; }
+  .pillar, .btn-rose, .btn-ghost { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Festival context banner -->
+<div class="fest-banner">
+  <p>✦ &nbsp; You found us at Radiant Hearts Fest &nbsp; · &nbsp; This page was made for you &nbsp; ✦</p>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-gradient" aria-hidden="true"></div>
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="ornament" style="margin-bottom:2rem">
+      <span class="ornament-glyph">❋</span>
+      <span class="eyebrow">ScottieO McClure presents</span>
+      <span class="ornament-glyph">❋</span>
+    </div>
+    <h1>Legendary<br>Lovers</h1>
+    <p class="hero-sub">A sacred container for those who refuse<br>to settle for ordinary love.</p>
+    <div class="hero-ctas">
+      <a href="#apply" class="btn-rose">Begin Your Journey &nbsp;✦</a>
+      <a href="#pricing" class="btn-ghost">See What's Included</a>
+    </div>
+    <p class="hero-scroll-hint">$19,995 pay in full &nbsp;·&nbsp; or $5K deposit + 5 payments of $3,999 &nbsp;·&nbsp; Financing available &nbsp;·&nbsp; Applications open</p>
+  </div>
+</section>
+
+<!-- AUTHORITY LOGOS -->
+<section style="padding:2.5rem 0;background:var(--bg);border-top:1px solid rgba(107,29,74,0.2);border-bottom:1px solid rgba(107,29,74,0.2)">
+  <div style="text-align:center;margin-bottom:1.75rem;padding:0 2rem">
+    <p style="font-size:0.68rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)">As Seen In</p>
+  </div>
+  <style>
+    .rhf-pw { overflow:hidden; mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent); -webkit-mask-image:linear-gradient(to right,transparent,black 10%,black 90%,transparent); }
+    .rhf-pt { display:flex; gap:3.5rem; align-items:center; width:max-content; animation:scroll-left 44s linear infinite; }
+    .rhf-pt2 { animation-direction:reverse; animation-duration:56s; }
+    .rhf-pl { height:38px; width:auto; object-fit:contain; filter:grayscale(1) brightness(1.8) contrast(1); opacity:0.65; transition:opacity 0.3s,filter 0.3s; flex-shrink:0; }
+    .rhf-pl:hover { filter:grayscale(0) brightness(1); opacity:1; }
+  </style>
+  <div class="rhf-pw">
+    <div class="rhf-pt">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-cosmopolitan.svg" alt="Cosmopolitan">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-new-york-post.png" alt="New York Post">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-womens-health-cropped.png" alt="Women's Health">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-mens-health.png" alt="Men's Health">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-mashable.svg" alt="Mashable">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-shade45.webp" alt="Shade 45 · Sirius XM">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-rtl.svg" alt="RTL">
+      <!-- Duplicate for seamless loop -->
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-cosmopolitan.svg" alt="Cosmopolitan">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-new-york-post.png" alt="New York Post">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-womens-health-cropped.png" alt="Women's Health">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-mens-health.png" alt="Men's Health">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-mashable.svg" alt="Mashable">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-shade45.webp" alt="Shade 45 · Sirius XM">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-rtl.svg" alt="RTL">
+    </div>
+  </div>
+  <div class="rhf-pw" style="margin-top:1.75rem">
+    <div class="rhf-pt rhf-pt2">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-daily-mail.svg" alt="Daily Mail">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-daily-mirror.svg" alt="Mirror">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-the-sun.svg" alt="The Sun">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-metro.svg" alt="Metro">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-this-morning.png" alt="This Morning">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-mediengruppe-rtl.svg" alt="Mediengruppe RTL">
+      <!-- Duplicate for seamless loop -->
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-daily-mail.svg" alt="Daily Mail">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-daily-mirror.svg" alt="Mirror">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-the-sun.svg" alt="The Sun">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-metro.svg" alt="Metro">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-this-morning.png" alt="This Morning">
+      <img class="rhf-pl" src="https://radiantheartsfest.com/press-mediengruppe-rtl.svg" alt="Mediengruppe RTL">
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="section section--dark">
+  <div class="inner">
+    <div class="calling-grid">
+      <div class="calling-text">
+        <p class="eyebrow">The Calling</p>
+        <h2>You were born for<br>extraordinary love.</h2>
+        <p>This is for the ones who already know. You've tasted something real, felt the electricity of genuine connection, and you refuse to sleepwalk through relationships anymore.</p>
+        <p>Legendary Lovers is ScottieO's most intimate container. A guided journey into the heart of who you are, and who you are becoming in love.</p>
+      </div>
+      <div class="signs">
+        <div class="sign"><span class="sign-dot">●</span><span class="sign-text">You've done deep inner work, and you're ready to bring that depth into your intimate life</span></div>
+        <div class="sign"><span class="sign-dot">●</span><span class="sign-text">Your relationships — or your capacity for them — are not matching your evolution as a human</span></div>
+        <div class="sign"><span class="sign-dot">●</span><span class="sign-text">You want to be a lover whose presence changes people — not because of technique, but because of depth</span></div>
+        <div class="sign"><span class="sign-dot">●</span><span class="sign-text">You are ready to stop performing love and start living it — fully, openly, without armor</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 PILLARS CURRICULUM -->
+<section class="section">
+  <div class="inner">
+    <div class="section-header">
+      <p class="eyebrow">The Curriculum</p>
+      <div class="ornament"><span class="ornament-glyph">✦</span></div>
+      <h2>The 3 Pillars of Being<br>an Amazing Lover</h2>
+      <p class="section-desc">Three dimensions of mastery — each one unlocking a deeper layer of who you are in love.</p>
+    </div>
+    <div class="three-pillars">
+      <div class="tp-card">
+        <div class="tp-numeral">I.</div>
+        <div class="tp-title">Catalytic Clearing</div>
+        <ul class="tp-elements">
+          <li>Divine Alignment</li>
+          <li>Presence</li>
+          <li>Liberation</li>
+        </ul>
+      </div>
+      <div class="tp-card">
+        <div class="tp-numeral">II.</div>
+        <div class="tp-title">Conscious Communion</div>
+        <ul class="tp-elements">
+          <li>Safety &amp; Security</li>
+          <li>Clear Communication</li>
+          <li>Discovery of Self &amp; Partner</li>
+        </ul>
+      </div>
+      <div class="tp-card">
+        <div class="tp-numeral">III.</div>
+        <div class="tp-title">Cosmic Co-Creation</div>
+        <ul class="tp-elements">
+          <li>Attraction &amp; Magnetism</li>
+          <li>Energetic Mastery</li>
+          <li>Erotic Exploration &amp; Expansion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU RECEIVE -->
+<section class="section">
+  <div class="inner">
+    <div class="section-header">
+      <p class="eyebrow">What Awaits You</p>
+      <div class="ornament"><span class="ornament-glyph">✦</span></div>
+      <h2>The pillars of your transformation</h2>
+      <p class="section-desc">Every element is designed to strip away what isn't you, and return you to the lover you were always meant to be.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><div class="pillar-icon">♡</div><h4>Embodiment Practices</h4><p>Monthly somatic sessions that bring your nervous system into coherence with love. Feel the difference between reactive and responsive in your own body.</p></div>
+      <div class="pillar"><div class="pillar-icon">◎</div><h4>Sacred Sexuality Curriculum</h4><p>ScottieO's private library — video teachings, guided meditations, and practice frameworks built over 15 years of facilitating conscious intimacy.</p></div>
+      <div class="pillar"><div class="pillar-icon">✦</div><h4>Community of Lovers</h4><p>A private circle of conscious humans doing the same work. Real conversations about real love — no performance, no pretense.</p></div>
+      <div class="pillar"><div class="pillar-icon">◈</div><h4>Live Integration Calls</h4><p>Twice-monthly group calls to process, integrate, and go deeper. ScottieO reads the room and meets you exactly where you are.</p></div>
+      <div class="pillar"><div class="pillar-icon">❋</div><h4>Partner Practice Guides</h4><p>Whether you're in partnership or preparing for one, these structured exercises create breakthroughs that talking never could.</p></div>
+      <div class="pillar"><div class="pillar-icon">◉</div><h4>VIP Event Access</h4><p>Priority entry to live events including Radiant Hearts Fest and future immersives — your community in person, where real magic happens.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THE ROOM — faculty -->
+<section class="section">
+  <div class="inner">
+    <div class="section-header">
+      <p class="eyebrow">The World You Stepped Into</p>
+      <div class="ornament"><span class="ornament-glyph">✦</span></div>
+      <h2>You met them at the fest.<br>Now go deeper.</h2>
+      <p class="section-desc">The teachers, healers, and guides who showed up at Radiant Hearts Fest are the world ScottieO moves in. Legendary Lovers connects you to this constellation — with ScottieO as your dedicated guide.</p>
+    </div>
+    <div class="d-tags">
+      <span class="d-tag">Sacred Sexuality</span><span class="d-tag">Tantra</span><span class="d-tag">Embodiment</span>
+      <span class="d-tag">Ceremonial Sound</span><span class="d-tag">Men's Work</span><span class="d-tag">Conscious Relating</span>
+      <span class="d-tag">Rewilding</span><span class="d-tag">Manifestation</span><span class="d-tag">Sex Education</span><span class="d-tag">Feminine Power</span>
+    </div>
+    <style>
+      .fac-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; margin-top:3rem; }
+      .fac-card { display:flex; flex-direction:column; gap:1rem; background:rgba(255,255,255,0.025); border:1px solid rgba(196,132,154,0.12); border-radius:16px; padding:1.75rem; transition:border-color 0.3s,transform 0.3s; }
+      .fac-card:hover { border-color:rgba(200,162,106,0.35); transform:translateY(-3px); }
+      .fac-card--lead { border-color:rgba(196,132,154,0.3); background:rgba(196,132,154,0.05); }
+      .fac-header { display:flex; align-items:center; gap:1rem; }
+      .fac-avi { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Cormorant Garamond',serif; font-size:1.4rem; font-weight:600; flex-shrink:0; object-fit:cover; }
+      .fac-avi--rose { background:rgba(196,132,154,0.18); color:var(--rose); border:2px solid rgba(196,132,154,0.4); }
+      .fac-avi--gold { background:rgba(200,162,106,0.15); color:var(--gold); border:2px solid rgba(200,162,106,0.4); }
+      .fac-meta { display:flex; flex-direction:column; gap:0.3rem; }
+      .fac-name { font-weight:700; font-size:1rem; color:var(--cream); letter-spacing:0.01em; }
+      .fac-spec { font-size:0.72rem; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--rose); }
+      .fac-desc { font-size:0.9rem; color:var(--muted); line-height:1.75; margin:0; }
+      .fac-lead-badge { display:inline-block; background:rgba(196,132,154,0.12); border:1px solid rgba(196,132,154,0.3); border-radius:999px; padding:0.2rem 0.75rem; font-size:0.68rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--rose); width:fit-content; }
+    </style>
+
+    <div class="fac-grid">
+
+      <!-- ScottieO — Lead Facilitator -->
+      <div class="fac-card fac-card--lead" style="grid-column:1/-1;flex-direction:row;align-items:flex-start;gap:1.5rem;flex-wrap:wrap">
+        <div style="flex-shrink:0">
+          <img class="fac-avi fac-avi--rose" src="https://radiantheartsfest.com/presenters/scottieo-mcclure.jpg" alt="ScottieO McClure" style="width:64px;height:64px">
+        </div>
+        <div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:0.6rem">
+          <span class="fac-lead-badge">Lead Facilitator</span>
+          <div class="fac-name" style="font-size:1.15rem">ScottieO McClure</div>
+          <div class="fac-spec">Sacred Sexuality &amp; Conscious Intimacy</div>
+          <p class="fac-desc">ScottieO is your dedicated guide for the full 16-week journey. After 15+ years facilitating sacred sexuality and conscious intimacy — in intimate containers, sold-out festivals, and one-on-one — he brings a rare blend of depth, humor, and radical presence. He doesn't teach love from a manual. He creates the conditions for it to emerge from inside you.</p>
+        </div>
+      </div>
+
+      <!-- Amaya Shiva -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <img class="fac-avi fac-avi--rose" src="https://radiantheartsfest.com/presenters/amaya-shiva.jpg" alt="Amaya Shiva">
+          <div class="fac-meta">
+            <span class="fac-name">Amaya Shiva</span>
+            <span class="fac-spec">Sex Education &amp; Conscious Pleasure</span>
+          </div>
+        </div>
+        <p class="fac-desc">Sex educator and relationship coach, author of <em>Hot Sex &amp; Healthy Intimacy: A Neuroscience-Backed Guide</em>. Amaya teaches you exactly how desire works for you — not in theory, but in your body. Research-backed frameworks for sex, conflict resolution, and understanding why men and women behave the way they do. If you've ever wanted to know what you want and actually be able to say it, this is the work.</p>
+      </div>
+
+      <!-- Samantha Marvels -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <img class="fac-avi fac-avi--gold" src="https://radiantheartsfest.com/presenters/samantha-marvels.jpg" alt="Samantha Marvels">
+          <div class="fac-meta">
+            <span class="fac-name">Samantha Marvels</span>
+            <span class="fac-spec">Sensual Arts &amp; Feminine Power</span>
+          </div>
+        </div>
+        <p class="fac-desc">Samantha's work lives at the intersection of sensuality and sovereignty. She guides participants into the full range of feminine expression — from magnetic stillness to wild creative force — and teaches how to hold both without apology.</p>
+      </div>
+
+      <!-- Tony & Cris -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <img class="fac-avi fac-avi--rose" src="https://radiantheartsfest.com/presenters/tony-and-cris-hatch.jpg" alt="Cris & Tony Hatch">
+          <div class="fac-meta">
+            <span class="fac-name">Tony &amp; Cris Hatch</span>
+            <span class="fac-spec">ENM &amp; Conscious Relationships</span>
+          </div>
+        </div>
+        <p class="fac-desc">Founders of Awakened Amara, born from their own journey of exploring love, intimacy, pleasure, and conscious relating. Cris and Tony bring Tantra practices, sacred ceremony, embodied consent, and intentional play into live containers that feel as safe as they are transformative. They don't just teach conscious relationships — they live them, and they'll show you how.</p>
+      </div>
+
+      <!-- Miro Heyink -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <img class="fac-avi fac-avi--gold" src="https://radiantheartsfest.com/presenters/miro-heyink.jpg" alt="Miro Heyink">
+          <div class="fac-meta">
+            <span class="fac-name">Miro Heyink</span>
+            <span class="fac-spec">Manifestation &amp; Inner Transformation</span>
+          </div>
+        </div>
+        <p class="fac-desc">Breakthrough patterns, dive deeper into manifestation mastery, manifesting soulmates and dream clients — utilizing Theta brainwave states to access high states of consciousness so you can manifest the wildest, full body F*** YES life of your dreams. Miro's graduates are among the top 1% highest-paid healers in the world. Fast-action bonus: join by Sunday and receive your ThetaHealing certification.</p>
+      </div>
+
+      <!-- Dala -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <img class="fac-avi fac-avi--rose" src="https://radiantheartsfest.com/presenters/dala.jpg" alt="Dala">
+          <div class="fac-meta">
+            <span class="fac-name">Dala</span>
+            <span class="fac-spec">Tantra &amp; Spiritual Awakening</span>
+          </div>
+        </div>
+        <p class="fac-desc">Dala approaches tantra through the lens of spiritual awakening. Working with the subtle body, breath, and presence, she opens participants to dimensions of intimacy that go far beyond the physical — the place where love becomes a practice of consciousness.</p>
+      </div>
+
+      <!-- Naughty Monkey -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <img class="fac-avi fac-avi--gold" src="https://radiantheartsfest.com/presenters/naughty-monkey.jpg" alt="Naughty Monkey">
+          <div class="fac-meta">
+            <span class="fac-name">Naughty Monkey</span>
+            <span class="fac-spec">Tantra &amp; Conscious Intimacy</span>
+          </div>
+        </div>
+        <p class="fac-desc">Founder of the Art of Intimacy Foundation. A former engineer who went all in on conscious intimacy — bringing rare precision and genuine warmth to practices that most people approach with either too much seriousness or not enough.</p>
+      </div>
+
+      <!-- Lea Benavides -->
+      <div class="fac-card">
+        <div class="fac-header">
+          <div class="fac-avi fac-avi--rose">L</div>
+          <div class="fac-meta">
+            <span class="fac-name">Lea Benavides</span>
+            <span class="fac-spec">Connection &amp; Heart Opening</span>
+          </div>
+        </div>
+        <p class="fac-desc">Lea's work is about felt experience — not knowing love conceptually, but feeling it in the body. Her work inside the program creates the experiential foundation that makes everything else land deeper and stay longer.</p>
+      </div>
+
+    </div>
+    <p class="room-footnote" style="margin-top:2rem">These are the confirmed facilitators for the Legendary Lovers March 2027 cohort.</p>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section section--dark" id="pricing">
+  <div class="inner">
+    <div class="section-header">
+      <p class="eyebrow">Your Investment</p>
+      <div class="ornament"><span class="ornament-glyph">✦</span></div>
+      <h2>One journey.<br>Everything included.</h2>
+      <p class="section-desc">The complete 16-week Legendary Lovers experience — every facilitator, every practice, nothing held back. Pay in full at $19,995 or start with a $5,000 deposit.</p>
+    </div>
+
+    <div class="pricing-center">
+      <div class="price-card price-card--featured">
+        <div class="price-badge">Complete Program</div>
+        <p class="card-tier">The Full Path</p>
+        <p class="card-name">Legendary Lovers<br>Path</p>
+
+        <div class="payment-options">
+          <div class="payment-opt payment-opt--pif">
+            <div class="payment-label">Pay in Full</div>
+            <div class="payment-price">$19,995</div>
+            <div class="payment-sub">Best value · Includes VIP Bonus</div>
+          </div>
+          <div class="payment-divider">or</div>
+          <div class="payment-opt">
+            <div class="payment-label">$5K Deposit + 5 Payments</div>
+            <div class="payment-price">$3,999<span>/mo</span></div>
+            <div class="payment-sub">$5,000 deposit to hold your spot · then 5 × $3,999</div>
+          </div>
+        </div>
+
+        <ul class="card-features">
+          <li>3 Pillars curriculum with ScottieO: Catalytic Clearing · Conscious Communion · Cosmic Co-Creation</li>
+          <li>Twice-monthly live group coaching calls with ScottieO</li>
+          <li>Amaya Shiva — Sacred Sexuality &amp; Conscious Pleasure</li>
+          <li>Samantha Marvels — Sensual Arts &amp; Feminine Power</li>
+          <li>Tony &amp; Cris Hatch — ENM &amp; Conscious Relationships</li>
+          <li>Dala — Tantra &amp; Spiritual Awakening</li>
+          <li>Naughty Monkey — Conscious Intimacy</li>
+          <li>Lea Benavides — Connection &amp; Heart Opening</li>
+          <li>Miro Heyink — Manifestation &amp; Inner Transformation</li>
+          <li>Private community access + partner practice guide library</li>
+          <li>Credits transfer for 24 months — sales are final</li>
+        </ul>
+
+        <div class="card-cta"><a href="#apply" class="btn-rose">Begin My Journey &nbsp;✦</a></div>
+      </div>
+
+      <!-- FACILITATOR BUNDLE CARD -->
+      <div class="price-card" style="max-width:420px;flex:1 1 360px">
+        <div class="price-badge" style="background:rgba(200,162,106,0.12);color:var(--gold);border-color:rgba(200,162,106,0.3)">Facilitator Access</div>
+        <p class="card-tier">Standalone Bundle</p>
+        <p class="card-name">Facilitator<br>Bundle</p>
+
+        <div class="payment-options" style="margin-bottom:1.5rem">
+          <div class="payment-opt payment-opt--pif" style="flex:1">
+            <div class="payment-label">One-Time</div>
+            <div class="payment-price">$4,995</div>
+            <div class="payment-sub">Access all 5 facilitator programs</div>
+          </div>
+        </div>
+
+        <ul class="card-features">
+          <li>Miro Heyink — Manifestation Mastery 3-Day Certification (Dec 14–17)</li>
+          <li>Dala + Naughty Monkey + Lea — Tantra Awakening 3 Days + 8-Week Support</li>
+          <li>Tony &amp; Cris Hatch — Awaken Mini Retreat 3 Days (April 2–4)</li>
+          <li>Samantha Marvels — Self-Hypnosis Training 4 Months</li>
+          <li>Amaya Shiva — What Turns You On: 4 Sessions + Book</li>
+          <li style="color:var(--muted);font-style:italic">Does not include ScottieO's group calls or 3 Pillars curriculum</li>
+        </ul>
+
+        <div class="card-cta"><a href="#apply" class="btn-ghost">Apply for Bundle Access</a></div>
+      </div>
+    </div>
+
+    <!-- BONUSES -->
+    <div class="bonuses-section">
+      <div class="section-header" style="margin-bottom:2rem">
+        <p class="eyebrow">Included in Your Bundle</p>
+        <div class="ornament"><span class="ornament-glyph">✦</span></div>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:clamp(1.5rem,3.5vw,2.2rem)">$7,302 in live experiences — yours with enrollment.</h3>
+      </div>
+      <div class="bonus-cards" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-width:1100px">
+
+        <div class="bonus-card bonus-card--gold">
+          <p class="bonus-tag">Dec 14–17 &nbsp;·&nbsp; Miro Heyink &nbsp;·&nbsp; $2,500 value</p>
+          <div class="bonus-icon">◈</div>
+          <h4>Manifestation Mastery<br>3-Day Certification</h4>
+          <p>Breakthrough patterns, manifest soulmates and dream clients — using Theta brainwave states to access high states of consciousness for your wildest, full body F*** YES life. Miro's graduates are among the top 1% highest-paid healers in the world. <strong style="color:var(--gold)">Fast-action bonus for Sunday enrollees: ThetaHealing certification included.</strong></p>
+        </div>
+
+        <div class="bonus-card">
+          <p class="bonus-tag">Jan 8–10 + 8-Week Support &nbsp;·&nbsp; $1,555 value</p>
+          <div class="bonus-icon">✦</div>
+          <h4>Tantra Awakening:<br>Fundamentals + Support</h4>
+          <p>Three days of Tantra Embodied's foundational practices — breath, touch, presence, and sacred oneness — followed by eight full weeks of live integration support with Dala, Naughty Monkey, and Lea. This isn't a workshop. It's an initiation into your body as a source of love.</p>
+        </div>
+
+        <div class="bonus-card bonus-card--gold">
+          <p class="bonus-tag">April 2–4 &nbsp;·&nbsp; Tony &amp; Cris Hatch &nbsp;·&nbsp; $1,250 value</p>
+          <div class="bonus-icon">◉</div>
+          <h4>AWAKEN Mini Retreat<br>3 Days</h4>
+          <p>Three intentionally curated days with Tony and Cris of Awakened Amara — guided Tantra practices, sacred ceremony, embodied pleasure, and authentic connection with a community that gets it. Explore your edges. Deepen your relationships. Reconnect with the fullest expression of yourself. In person. All in.</p>
+        </div>
+
+        <div class="bonus-card">
+          <p class="bonus-tag">Flexible &nbsp;·&nbsp; Samantha Marvels &nbsp;·&nbsp; $1,700 value</p>
+          <div class="bonus-icon">◎</div>
+          <h4>Self-Hypnosis Training<br>4 Months</h4>
+          <p>Samantha Marvels' complete four-month self-hypnosis training, available on your schedule. Bypass the analytical mind and go straight to the subconscious source — the beliefs about desire, self-worth, and what you deserve in love — and rewrite them permanently.</p>
+        </div>
+
+        <div class="bonus-card bonus-card--gold">
+          <p class="bonus-tag">Jan 11–Feb &nbsp;·&nbsp; Amaya Shiva &nbsp;·&nbsp; $297 value</p>
+          <div class="bonus-icon">♡</div>
+          <h4>What Turns You On<br>4 Sessions + Book</h4>
+          <p>Sex educator and relationship coach Amaya Shiva leads four live 90-minute sessions built around her neuroscience-backed book <em>Hot Sex &amp; Healthy Intimacy</em>. Learn how desire actually works for you, how to build erotic intimacy beyond intercourse, and how to finally put what you want into words — instead of just hoping to feel it. Includes the book, a private community, and lifetime access to recordings.</p>
+        </div>
+
+        <div class="bonus-card" style="border-color:rgba(200,162,106,0.35);background:rgba(200,162,106,0.04)">
+          <p class="bonus-tag" style="color:var(--gold)">Pay in Full Exclusive &nbsp;·&nbsp; ScottieO</p>
+          <div class="bonus-icon" style="color:var(--gold)">◈</div>
+          <h4>VIP Mastermind Dinner</h4>
+          <p>An intimate dinner with ScottieO's inner circle at a future reunion event. Reserved exclusively for those who pay in full — ScottieO's personal gift to you for going all in.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCING -->
+<section class="section">
+  <div class="inner">
+    <div class="financing-band">
+      <div class="ornament" style="margin:0"><span class="ornament-glyph">◈</span></div>
+      <h3>Your investment, your terms.</h3>
+      <p>Your transformation shouldn't wait for the perfect moment. Third-party financing is available through our trusted partners — as little as $650/month with a 24-month plan. Apply in minutes and get a decision before your first payment is due.</p>
+      <div class="fin-options">
+        <div class="fin-pill"><span class="fin-name">Acorn</span><span class="fin-sub">Apply in 60 seconds<br>No credit score impact to check</span></div>
+        <div class="fin-pill"><span class="fin-name">Affirm</span><span class="fin-sub">As little as $650/mo<br>0–36% APR · 3–24 month plans</span></div>
+        <div class="fin-pill"><span class="fin-name">Klarna</span><span class="fin-sub">Split into 4 payments<br>0% interest on short plans</span></div>
+      </div>
+      <a href="#apply" class="btn-ghost">Ask about financing when you apply</a>
+      <p class="fin-disclaimer">Financing is subject to approval by third-party lenders. Rates and terms vary by provider and applicant profile. ScottieO McClure is not a lender and makes no guarantees of approval.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVE YOUR PLACE -->
+<section class="section" style="background:var(--elevated);text-align:center">
+  <div class="inner" style="max-width:640px;margin:0 auto">
+    <div class="ornament" style="margin-bottom:1.5rem"><span class="ornament-glyph">◈</span></div>
+    <p class="eyebrow">The Next Step</p>
+    <h2 style="margin-bottom:1rem">Ready to begin?</h2>
+    <p class="section-desc" style="margin:0 auto 2rem">Reserve your place with a $5,000 deposit. Your spot is held once payment clears — then you'll receive your onboarding welcome and intake form. Opening weekend <strong style="color:var(--cream)">February 26–28</strong>, full program begins March 1st.</p>
+    <!-- TODO: Replace href with ScottieO's GHL deposit/checkout link -->
+    <a href="#apply" class="btn-rose" id="deposit-cta">Place Your $5,000 Deposit &nbsp;✦</a>
+    <p style="margin-top:1.25rem;font-size:0.8rem;color:var(--muted)">Deposit is fully refundable before your kickoff call &nbsp;·&nbsp; $5K deposit, then 5 monthly payments or pay in full &nbsp;·&nbsp; Credits transfer 24 months</p>
+  </div>
+</section>
+
+<!-- WALL OF LOVE -->
+<section class="section section--dark" style="overflow:hidden">
+  <style>
+    .wol-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.75rem; max-width:1100px; margin:0 auto; }
+    .wol-card { background:rgba(255,255,255,0.03); border:1px solid rgba(107,29,74,0.25); border-radius:20px; overflow:hidden; transition:border-color 0.3s,transform 0.3s; }
+    .wol-card:hover { border-color:rgba(184,61,116,0.55); transform:translateY(-4px); }
+    .wol-video { position:relative; padding-bottom:56.25%; height:0; overflow:hidden; }
+    .wol-video video,.wol-video iframe { position:absolute; top:0; left:0; width:100%; height:100%; border:0; object-fit:cover; background:#000; }
+    .wol-body { padding:1.5rem; display:flex; flex-direction:column; gap:0.9rem; }
+    .wol-quote { font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-style:italic; color:var(--cream); line-height:1.75; padding-left:1.1rem; border-left:3px solid #B83D74; margin:0; }
+    .wol-person { display:flex; flex-direction:column; gap:0.4rem; padding-top:0.75rem; border-top:1px solid rgba(107,29,74,0.2); }
+    .wol-name { font-weight:700; font-size:0.9rem; color:var(--cream); letter-spacing:0.02em; }
+    .wol-title { display:inline-block; background:rgba(107,29,74,0.12); border:1px solid rgba(107,29,74,0.35); border-radius:999px; padding:0.2rem 0.75rem; font-size:0.72rem; font-weight:500; color:#B83D74; width:fit-content; }
+    .wol-featured { grid-column:1 / -1; display:grid; grid-template-columns:minmax(240px,320px) 1fr; }
+    .wol-video.vertical { padding-bottom:177.78%; }
+    .wol-featured .wol-body { justify-content:center; padding:2rem; gap:1.1rem; }
+    .wol-featured .wol-quote { font-size:1.25rem; }
+    .wol-tag { font-size:0.68rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#B83D74; }
+    .wol-result { color:var(--muted); font-size:0.9rem; margin:0; }
+    .wol-result strong { color:var(--cream); }
+    @media (max-width:700px) {
+      .wol-featured { grid-template-columns:1fr; }
+      .wol-featured .wol-video { padding-bottom:56.25%; }
+      .wol-featured .wol-body { padding:1.5rem; }
+    }
+  </style>
+
+  <div class="inner">
+    <div class="section-header">
+      <div style="display:inline-block;background:rgba(107,29,74,0.14);border:1px solid rgba(107,29,74,0.4);border-radius:999px;padding:0.3rem 1rem;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;color:#B83D74;text-transform:uppercase;margin-bottom:0.75rem">Wall of Love</div>
+      <div class="ornament"><span class="ornament-glyph">✦</span></div>
+      <h2>Real results. Real transformations.</h2>
+      <p class="section-desc">These are the people who showed up, did the work, and let love — and life — change them.</p>
+    </div>
+
+    <div class="wol-grid">
+
+      <!-- Isiah & Revan — Featured LL Testimonial -->
+      <div class="wol-card wol-featured">
+        <div class="wol-video">
+          <iframe src="https://www.youtube.com/embed/86hdJYoAzpg?rel=0&modestbranding=1"
+            title="Isiah &amp; Revan: 24-year relationship transformed through ScottieO's coaching"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="wol-body">
+          <span class="wol-tag">Legendary Lovers Success Story</span>
+          <p class="wol-quote">"We're calling it quantum leaps. The sovereignty we each now express has re-sparked our safety in the relationship, our attraction to each other, and our fun. Things are happening in our life we never thought possible."</p>
+          <p class="wol-result">Together <strong>24 years</strong> · 2 years working with ScottieO · relationship and attraction fully transformed</p>
+          <div class="wol-person">
+            <div class="wol-name">Isiah &amp; Revan</div>
+            <div class="wol-title">Couple · Communication Professionals</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Amaya Shiva -->
+      <div class="wol-card">
+        <div class="wol-video">
+          <iframe src="https://www.youtube.com/embed/Q6s850WkDXE?rel=0&modestbranding=1"
+            title="Amaya Shiva — Radiant Hearts Fest testimonial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="wol-body">
+          <p class="wol-quote">"All these puzzle pieces that fit together to make just an insanely powerful, transformative experience."</p>
+          <div class="wol-person">
+            <div class="wol-name">Amaya Shiva</div>
+            <div class="wol-title">Facilitator · Radiant Hearts Fest Attendee</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sam Marvels -->
+      <div class="wol-card">
+        <div class="wol-video">
+          <iframe src="https://www.youtube.com/embed/AS30_HY9lVc?rel=0&modestbranding=1"
+            title="Sam Marvels — Radiant Hearts Fest testimonial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="wol-body">
+          <p class="wol-quote">"Being in touch with my emotions, my ability to cry and release — has no bearing on my physical capabilities to defend what I love."</p>
+          <div class="wol-person">
+            <div class="wol-name">Sam Marvels</div>
+            <div class="wol-title">Facilitator · Radiant Hearts Fest Attendee</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dala -->
+      <div class="wol-card">
+        <div class="wol-video">
+          <iframe src="https://www.youtube.com/embed/NygHkwgJJhY?rel=0&modestbranding=1"
+            title="Dala — Radiant Hearts Fest testimonial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="wol-body">
+          <p class="wol-quote">"I had a conflict with my dad for like 20 years — and I really did get on the path of forgiving my dad on this weekend."</p>
+          <div class="wol-person">
+            <div class="wol-name">Dala</div>
+            <div class="wol-title">Facilitator · Radiant Hearts Fest Attendee</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lea Benavides -->
+      <div class="wol-card">
+        <div class="wol-video">
+          <iframe src="https://www.youtube.com/embed/VSuUPNfD4mc?rel=0&modestbranding=1"
+            title="Lea Benavides — Radiant Hearts Fest testimonial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="wol-body">
+          <p class="wol-quote">"When I got into ScottieO's workshops, that's when I really got to experientially feel what it's like to connect with people. And really just feel what love is like."</p>
+          <div class="wol-person">
+            <div class="wol-name">Lea Benavides</div>
+            <div class="wol-title">Radiant Hearts Fest Attendee</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rina Trevi -->
+      <div class="wol-card">
+        <div class="wol-video">
+          <iframe src="https://www.youtube.com/embed/jhCoQ80ToTQ?rel=0&modestbranding=1"
+            title="Rina Trevi — Radiant Hearts Fest testimonial"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="wol-body">
+          <p class="wol-quote">"This festival holds something rare — a genuine invitation to drop the mask, feel everything, and remember who you really are."</p>
+          <div class="wol-person">
+            <div class="wol-name">Rina Trevi</div>
+            <div class="wol-title">Radiant Hearts Fest Attendee</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="inner">
+    <div class="section-header">
+      <p class="eyebrow">Clarity</p>
+      <div class="ornament"><span class="ornament-glyph">✦</span></div>
+      <h2>Your questions, answered</h2>
+    </div>
+    <div class="faq-stack">
+      <div class="faq-item"><details><summary>How does the $5,000 deposit work? <span class="faq-chevron">▼</span></summary><div class="faq-body">Your $5,000 deposit reserves your place and is your first commitment to the work. Once your application is accepted, you'll receive your deposit payment link to lock in your spot. The deposit is fully refundable before your kickoff call — if the program truly isn't aligned, you get it back. The remaining 5 monthly payments of $3,999 begin on your start date.</div></details></div>
+      <div class="faq-item"><details><summary>What is the commitment length? <span class="faq-chevron">▼</span></summary><div class="faq-body">Legendary Lovers is a 16-week program. You can pay in full at $19,995 (save $5,000) or start with a $5,000 deposit followed by 5 monthly payments of $3,999. Credits transfer for 24 months — so if life happens, your investment stays protected.</div></details></div>
+      <div class="faq-item"><details><summary>Is this for singles or couples? <span class="faq-chevron">▼</span></summary><div class="faq-body">Both. Singles come to become the partner they want to attract. Couples come to alchemize what they already have. The practices work at both levels simultaneously — and you're welcome even if you're poly or in a situationship.</div></details></div>
+      <div class="faq-item"><details><summary>What does "sales are final, credits transfer" mean? <span class="faq-chevron">▼</span></summary><div class="faq-body">We don't issue refunds, but we do honor your investment. If you can't complete the program for any reason, your credits transfer to any other offering in the Legendary Lovers ecosystem for up to 24 months — so your decision to say yes is never wasted.</div></details></div>
+      <div class="faq-item"><details><summary>Can I use financing to pay? <span class="faq-chevron">▼</span></summary><div class="faq-body">Yes. We work with third-party financing partners who can cover your full investment or your monthly payments. Select "Interested in Financing Options" in the application and we'll connect you with options before your first payment is due.</div></details></div>
+      <div class="faq-item"><details><summary>When does the next cohort begin? <span class="faq-chevron">▼</span></summary><div class="faq-body">The next cohort opens with an in-person weekend February 26–28, with the full 16-week program running through March 2027. Spaces are limited and fill by application. Submit yours now and you'll hear back within 48 hours about your confirmed start date.</div></details></div>
+      <div class="faq-item"><details><summary>I met ScottieO at Radiant Hearts Fest — does that matter? <span class="faq-chevron">▼</span></summary><div class="faq-body">Yes. If you're coming from the festival, you've already experienced the energy of this community. Legendary Lovers is what happens when you go deeper — with intention, structure, and ongoing support. Your festival experience means you're not starting at zero. You already know this world is real.</div></details></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION FORM -->
+<section class="section section--dark" id="apply">
+  <div class="inner">
+    <div class="apply-wrapper">
+      <div class="ornament" style="margin:0"><span class="ornament-glyph">❋</span></div>
+      <p class="eyebrow">The Invitation</p>
+      <h2>Your legendary love story<br>begins with one yes.</h2>
+      <p>Fill in the form below and ScottieO's team will be in touch within 48 hours to discuss fit, answer any remaining questions, and walk you through next steps.</p>
+
+      <form class="apply-form" id="apply-form"
+            name="legendary-lovers-rhf" method="POST"
+            data-netlify="true" data-netlify-honeypot="bot-field"
+            novalidate>
+        <input type="hidden" name="form-name" value="legendary-lovers-rhf">
+        <input type="hidden" name="source" value="Radiant Hearts Fest">
+        <p hidden><label>Don't fill this out: <input name="bot-field"></label></p>
+
+        <div class="form-row">
+          <div class="form-group"><label for="fn">First Name</label><input type="text" id="fn" name="first_name" placeholder="Your first name" required></div>
+          <div class="form-group"><label for="ln">Last Name</label><input type="text" id="ln" name="last_name" placeholder="Your last name" required></div>
+        </div>
+        <div class="form-group"><label for="em">Email</label><input type="email" id="em" name="email" placeholder="your@email.com" required></div>
+        <div class="form-group"><label for="ph">Phone (optional)</label><input type="tel" id="ph" name="phone" placeholder="+1 (555) 000-0000"></div>
+        <div class="form-group">
+          <label for="tier">How would you like to pay?</label>
+          <select id="tier" name="tier" required>
+            <option value="" disabled selected>Select your payment path...</option>
+            <option value="pif">Pay in Full — $19,995 (save $5,000 · includes VIP Dinner)</option>
+            <option value="payments">$5K Deposit + 5 Monthly Payments — $3,999/month</option>
+            <option value="financing">Interested in Financing Options</option>
+            <option value="unsure">Not sure yet — I'd love to talk it through</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="msg">What brings you here? (optional)</label><textarea id="msg" name="message" placeholder="Share what's alive in you right now..."></textarea></div>
+        <p class="form-error" id="form-error">Please fill in all required fields.</p>
+        <div class="form-submit"><button type="submit" class="btn-rose" id="submit-btn">Submit My Application &nbsp;✦</button></div>
+      </form>
+
+      <p id="apply-success">Your application has arrived.<br>We'll be in touch within 48 hours.<br><em>Welcome to the journey.</em></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="inner">
+    <p>Legendary Lovers with ScottieO McClure &nbsp;·&nbsp; A sacred program for those who know love is their greatest work &nbsp;·&nbsp; <a href="https://radiantheartsfest.com" target="_blank" rel="noopener noreferrer">Radiant Hearts</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var canvas = document.getElementById('hero-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var petals = [];
+  function resize() { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; }
+  function newPetal() {
+    return { x: Math.random() * canvas.width, y: -15, r: 2.5 + Math.random() * 4,
+      vy: 0.25 + Math.random() * 0.55, vx: (Math.random() - 0.5) * 0.35,
+      rot: Math.random() * Math.PI * 2, rv: (Math.random() - 0.5) * 0.025, a: 0.08 + Math.random() * 0.2 };
+  }
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (Math.random() < 0.07) petals.push(newPetal());
+    petals = petals.filter(function(p){ return p.y < canvas.height + 20; });
+    petals.forEach(function(p) {
+      p.y += p.vy; p.x += p.vx; p.rot += p.rv;
+      ctx.save(); ctx.globalAlpha = p.a; ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.beginPath(); ctx.ellipse(0, 0, p.r * 0.5, p.r, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#c4849a'; ctx.fill(); ctx.restore();
+    });
+    requestAnimationFrame(tick);
+  }
+  resize(); window.addEventListener('resize', resize); tick();
+})();
+
+document.getElementById('apply-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  var btn = document.getElementById('submit-btn');
+  var errMsg = document.getElementById('form-error');
+  var required = form.querySelectorAll('[required]');
+  var valid = true;
+  required.forEach(function (el) {
+    if (!el.value.trim()) { el.style.borderColor = 'rgba(224,112,112,0.55)'; valid = false; }
+    else { el.style.borderColor = ''; }
+  });
+  if (!valid) { errMsg.style.display = 'block'; return; }
+  errMsg.style.display = 'none';
+  btn.textContent = 'Sending…'; btn.disabled = true;
+
+  fetch('/.netlify/functions/rhf-form-submit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(new FormData(form)).toString()
+  }).then(function () {
+    form.style.display = 'none';
+    document.getElementById('apply-success').style.display = 'block';
+  }).catch(function () {
+    btn.textContent = 'Submit My Application ❖';
+    btn.disabled = false;
+    errMsg.textContent = 'Something went wrong. Please try again.';
+    errMsg.style.display = 'block';
+  });
+});
+</script>
+</body>
+</html>
