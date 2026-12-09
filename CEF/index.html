@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hilltop: our first retreat center | Conscious Entrepreneur Foundation</title>
+  <meta name="description" content="A $300,000 founding raise to turn a high-desert hilltop into a place where at-risk youth meet the mentors who change their lives." />
+  <!-- Working draft: keep out of search until attorney and CPA review is done. -->
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Hilltop: our first retreat center" />
+  <meta property="og:description" content="Conscious Entrepreneur Foundation · a founding raise to turn a high-desert hilltop into a home for mentorship." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --night: #221b17;
+      --night2: #2e2520;
+      --night3: #3a2f29;
+      --cream: #f5efe6;
+      --sand: #ebe1d2;
+      --card: #faf6ef;
+      --ink: #2a211c;
+      --muted: #6d6058;
+      --muted-dk: #bfb2a6;
+      --sun: #d4834f;
+      --rust: #a8471f;
+      --line: #ddd0bf;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: hidden; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--cream); line-height: 1.6; font-size: 17px; }
+    a { color: inherit; }
+
+    /* Draft banner + nav */
+    .draft-bar { background: var(--rust); color: #fff; text-align: center; font-size: 13px; padding: 8px 16px; letter-spacing: .02em; }
+    nav { position: sticky; top: 0; z-index: 10; background: rgba(34,27,23,.94); backdrop-filter: blur(6px); }
+    nav .inner { max-width: 1120px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 24px; overflow-x: auto; scrollbar-width: none; }
+    nav .inner::-webkit-scrollbar { display: none; }
+    nav .brand { font-family: var(--serif); font-size: 20px; color: #fff; text-decoration: none; white-space: nowrap; margin-right: auto; }
+    nav .brand .short { display: none; }
+    nav a.l { color: var(--muted-dk); text-decoration: none; font-size: 14px; white-space: nowrap; }
+    nav a.l:hover { color: #fff; }
+    nav a.cta { background: var(--sun); color: var(--night); text-decoration: none; font-weight: 700; font-size: 14px; padding: 8px 16px; border-radius: 999px; white-space: nowrap; }
+
+    section { padding: 88px 24px; }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .dark { background: var(--night); color: var(--cream); }
+    .sand { background: var(--sand); }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--rust); margin-bottom: 14px; }
+    .dark .eyebrow { color: var(--sun); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.12; }
+    h2 { font-size: clamp(32px, 4.4vw, 48px); margin-bottom: 18px; }
+    h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .lede { font-size: 19px; max-width: 760px; color: var(--muted); }
+    .dark .lede { color: var(--muted-dk); }
+    .note { font-size: 13px; color: var(--muted); margin-top: 22px; }
+    .dark .note { color: var(--muted-dk); }
+    .tbd { display: inline-block; background: #f3d9c6; color: var(--rust); border: 1px dashed var(--rust); border-radius: 6px; font-size: .82em; font-weight: 700; padding: 0 6px; white-space: nowrap; }
+    .dark .tbd { background: transparent; color: var(--sun); border-color: var(--sun); }
+
+    .grid { display: grid; gap: 16px; margin-top: 32px; }
+    .g2 { grid-template-columns: repeat(2, 1fr); }
+    .g3 { grid-template-columns: repeat(3, 1fr); }
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+    .card { background: var(--card); border-radius: 14px; padding: 22px; }
+    .card p { font-size: 15px; color: var(--muted); }
+    .dark .card { background: var(--night2); }
+    .dark .card p { color: var(--muted-dk); }
+    .tag { display: inline-block; background: var(--sun); color: var(--night); font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-bottom: 10px; }
+
+    /* Hero */
+    .hero { position: relative; overflow: hidden; padding: 120px 24px 150px; }
+    .hero .wrap { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(46px, 7vw, 84px); max-width: 680px; margin-bottom: 22px; }
+    .hero .lede { color: #e4d9cd; max-width: 560px; }
+    .hero .btns { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 15px; }
+    .btn.primary { background: var(--sun); color: var(--night); }
+    .btn.ghost { border: 1px solid #6b5c52; color: var(--cream); }
+    .hero svg { position: absolute; right: -40px; bottom: 0; width: min(760px, 90vw); height: auto; opacity: .95; }
+    .hero .fine { margin-top: 40px; font-size: 12px; color: var(--muted-dk); }
+
+    /* Flow */
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 32px; counter-reset: step; }
+    .flow .card { position: relative; }
+    .flow .card:not(:last-child)::after { content: ""; position: absolute; right: -22px; top: 50%; width: 16px; height: 8px; background: var(--rust); }
+    .flow .n { font-family: var(--serif); font-size: 34px; color: var(--rust); line-height: 1; margin-bottom: 8px; }
+
+    /* Stats */
+    .stat .big { font-family: var(--serif); font-size: clamp(44px, 5vw, 60px); color: var(--sun); line-height: 1; margin-bottom: 8px; }
+
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    th { text-align: left; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); }
+    td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tr.total td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--line); }
+    .split { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; margin-top: 32px; align-items: start; }
+    .table-card { background: var(--card); border-radius: 14px; padding: 14px 12px; overflow-x: auto; }
+
+    /* Laps */
+    .laps .card .money { margin-top: 12px; font-size: 14px; color: var(--cream); border-top: 1px solid var(--night3); padding-top: 10px; }
+
+    /* Team */
+    .person h3 { font-family: var(--serif); font-size: 24px; font-weight: 600; }
+    .person .role { font-size: 13px; color: var(--rust); font-weight: 700; margin-bottom: 8px; }
+
+    /* Ask */
+    .ask ol { padding-left: 20px; color: var(--muted-dk); font-size: 15px; }
+    .ask ol li { margin-bottom: 6px; }
+    .ask ul { list-style: none; color: var(--muted-dk); font-size: 15px; }
+    .ask ul li { margin-bottom: 8px; }
+
+    footer { background: var(--sand); padding: 56px 24px; font-size: 14px; color: var(--muted); }
+    footer h3 { font-family: var(--serif); font-size: 24px; color: var(--ink); font-weight: 500; margin-bottom: 12px; }
+    footer p { max-width: 860px; margin-bottom: 10px; }
+
+    @media (max-width: 900px) {
+      .g4, .flow { grid-template-columns: repeat(2, 1fr); }
+      .g3 { grid-template-columns: 1fr; }
+      .g3.risks { grid-template-columns: repeat(2, 1fr); }
+      .split { grid-template-columns: 1fr; }
+      .flow .card::after { display: none; }
+      nav a.l { display: none; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      nav .brand .full { display: none; }
+      nav .brand .short { display: inline; }
+      .tbd { white-space: normal; }
+      section { padding: 64px 20px; }
+      .g2, .g4, .flow, .g3.risks { grid-template-columns: 1fr; }
+      .hero { padding: 80px 20px 200px; }
+      .hero svg { right: -120px; width: 520px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="draft-bar">Draft for discussion · not an offer of securities · contributions are not being accepted yet</div>
+
+<nav>
+  <div class="inner">
+    <a class="brand" href="#top"><span class="full">Conscious Entrepreneur Foundation</span><span class="short">CEF</span></a>
+    <a class="l" href="#why">Why</a>
+    <a class="l" href="#hilltop">Hilltop</a>
+    <a class="l" href="#numbers">Numbers</a>
+    <a class="l" href="#path">Permit path</a>
+    <a class="l" href="#funds">Use of funds</a>
+    <a class="l" href="#team">Team</a>
+    <a class="l" href="#risks">Risks</a>
+    <a class="cta" href="#join">Get involved</a>
+  </div>
+</nav>
+
+<!-- 1. Hero -->
+<header class="hero dark" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Conscious Entrepreneur Foundation · in formation</div>
+    <h1>Hilltop: our first retreat center</h1>
+    <p class="lede">A $300,000 founding raise to turn a high-desert hilltop into a place where at-risk youth meet the mentors who change their lives.</p>
+    <div class="btns">
+      <a class="btn primary" href="#join">Become a founding contributor</a>
+      <a class="btn ghost" href="#funds">See where the money goes</a>
+    </div>
+    <p class="fine">Confidential working draft · December 2026</p>
+  </div>
+  <svg viewBox="0 0 760 420" aria-hidden="true">
+    <circle cx="560" cy="150" r="96" fill="#d4834f"/>
+    <path d="M0 330 C 180 260, 360 250, 520 268 S 700 300, 760 290 L760 420 L0 420Z" fill="#2e2520"/>
+    <path d="M0 380 C 220 330, 460 340, 760 350 L760 420 L0 420Z" fill="#3a2f29"/>
+    <g fill="none" stroke="#f5efe6" stroke-width="3" stroke-linejoin="round">
+      <path d="M330 268 A 62 62 0 0 1 454 268 Z"/>
+      <path d="M392 206 L 352 268 M392 206 L 432 268 M352 268 L 392 236 L 432 268 M392 206 L 392 236"/>
+    </g>
+  </svg>
+</header>
+
+<!-- 2. Why -->
+<section class="dark" id="why" style="padding-top:40px">
+  <div class="wrap">
+    <div class="eyebrow">Why we exist</div>
+    <h2>Every young king and queen deserves a mentor who believes in them.</h2>
+    <p class="lede">We match conscious entrepreneurs and mentors with at-risk youth, and teach entrepreneurship and leadership in places built for transformation. Faith-led, non-denominational, open to all.</p>
+    <p class="note">Pilot focus: <span class="tbd">to confirm: youth ages 12 to 18, Compton high schools and foster care</span></p>
+  </div>
+</section>
+
+<!-- 3. Regenerative giving -->
+<section id="giving">
+  <div class="wrap">
+    <div class="eyebrow">Regenerative giving</div>
+    <h2>Every dollar keeps working</h2>
+    <p class="lede">Most giving is spent once. Ours goes to the mission and into an endowment that grows, so it keeps serving youth year after year.</p>
+    <div class="flow">
+      <div class="card"><div class="n">1</div><h3>You give $1</h3><p>A founding contribution to the foundation.</p></div>
+      <div class="card"><div class="n">2</div><h3><span class="tbd">80 to 90¢</span> to mission</h3><p>The retreat center, youth programs and the endowment. The rest runs operations.</p></div>
+      <div class="card"><div class="n">3</div><h3>The endowment grows</h3><p>Invested for the long term, plus surplus from paid retreats at the center.</p></div>
+      <div class="card"><div class="n">4</div><h3>Youth keep benefiting</h3><p>Goal: each $1 grows to $1.50 to $2 of mission funding over time.</p></div>
+    </div>
+    <p class="note">Growth stays inside the endowment to serve youth. It is a goal, not a promised return, and nothing flows back to contributors.</p>
+  </div>
+</section>
+
+<!-- 4. Vision -->
+<section class="dark" id="vision">
+  <div class="wrap">
+    <div class="eyebrow">The 10-year vision</div>
+    <h2>A worldwide web of retreat centers</h2>
+    <p class="lede">Cross-pollinating centers for partnership, mentorship, community and transformation. Hilltop is the first.</p>
+    <div class="grid g3">
+      <div class="card stat"><div class="big">$15M</div><p>raised over 10 years</p></div>
+      <div class="card stat"><div class="big">100–150M</div><p>youth reached worldwide</p></div>
+      <div class="card stat"><div class="big">100M</div><p>mentors and conscious entrepreneurs matched with youth</p></div>
+    </div>
+    <p class="note">Vision goals, not forecasts. Years 1 to 3 targets: <span class="tbd">youth served</span> <span class="tbd">mentors matched</span> <span class="tbd">retreats held</span></p>
+  </div>
+</section>
+
+<!-- 5. The site -->
+<section class="sand" id="hilltop">
+  <div class="wrap">
+    <div class="eyebrow">The first center</div>
+    <h2>Hilltop: 2.5 high-desert acres, already set up for guests</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>The land</h3>
+        <p>About 2.5 acres (108,753 sq ft) in unincorporated LA County, Antelope Valley, near Lake Los Angeles. Zoned A-2-2 heavy agricultural, inside a Significant Ecological Area and a dark-sky lighting district. About 2 to 3 hours' drive from Los Angeles.</p>
+      </div>
+      <div class="card">
+        <h3>What comes with it</h3>
+        <p>A 23 ft geodesic dome with deck, outdoor kitchen and bar, restroom and shower cabin, stock-tank pool, fire pit and pergolas. Fully off-grid: solar, battery, generator, water tanks and propane. Furnishings, the Hilltop Getaway name, photos and operating know-how.</p>
+      </div>
+    </div>
+    <p class="note">Source: seller's inclusion list (Oct 2026) and LA County public records. The county roll shows no recorded improvements, so we confirm the status of every structure before closing.</p>
+  </div>
+</section>
+
+<!-- 6. What it becomes -->
+<section id="becomes">
+  <div class="wrap">
+    <div class="eyebrow">What Hilltop becomes</div>
+    <h2>A home for mentorship and transformation</h2>
+    <div class="grid g4">
+      <div class="card"><h3>Youth retreats</h3><p>Weekends where at-risk youth learn leadership and entrepreneurship.</p></div>
+      <div class="card"><h3>Mentor matching</h3><p>Conscious entrepreneurs meet their young kings and queens in person.</p></div>
+      <div class="card"><h3>Paid retreats</h3><p>Entrepreneur and mastermind retreats whose surplus funds the mission.</p></div>
+      <div class="card"><h3>Production days</h3><p>Photo and film rentals, which already bring in income at the site today.</p></div>
+    </div>
+    <p class="lede" style="margin-top:32px">Design concept: a mirror cabin and glass sauna on the hilltop, under dark-sky stars.</p>
+    <p class="note">Concept only. Every new use and structure needs county approval first (see the permit path).</p>
+  </div>
+</section>
+
+<!-- 7. Track record -->
+<section class="sand" id="numbers">
+  <div class="wrap">
+    <div class="eyebrow">Track record</div>
+    <h2>Guests already come: $83,180 in revenue last year</h2>
+    <div class="split">
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Channel</th><th class="num">2024</th><th class="num">2025</th></tr></thead>
+          <tbody>
+            <tr><td>Airbnb (since removed)</td><td class="num">$37,000</td><td class="num">$43,766</td></tr>
+            <tr><td>Hipcamp</td><td class="num">$18,000</td><td class="num">$16,601</td></tr>
+            <tr><td>Glamping Hub</td><td class="num">$9,100</td><td class="num">$7,550</td></tr>
+            <tr><td>Giggster (production)</td><td class="num">$8,100</td><td class="num">$5,300</td></tr>
+            <tr><td>Peerspace (production)</td><td class="num">$3,100</td><td class="num">$2,500</td></tr>
+            <tr><td>Other</td><td class="num">$5,000</td><td class="num">$7,463</td></tr>
+            <tr class="total"><td>Total revenue</td><td class="num">$80,300</td><td class="num">$83,180</td></tr>
+            <tr><td>Operating expenses</td><td class="num">$16,370</td><td class="num">$18,600</td></tr>
+            <tr class="total"><td>Operating profit</td><td class="num">$63,930</td><td class="num">$64,580</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Read it honestly</h3>
+        <p>These are the seller's figures, owner-reported and unaudited. Expenses leave out insurance, platform fees, propane and paid labor.</p>
+        <p style="margin-top:10px">Airbnb, the biggest channel, has removed the listing. Without it, 2025 revenue would have been about $39,400.</p>
+        <p style="margin-top:10px">Overnight stays are not a permitted use today. We treat this as proof of demand, not as income we can count on, until the campground permit is in place.</p>
+      </div>
+    </div>
+    <p class="note">Source: seller's financial summary, Sept 2026 · owner-reported.</p>
+  </div>
+</section>
+
+<!-- 8. Honest picture -->
+<section id="today">
+  <div class="wrap">
+    <div class="eyebrow">The honest picture today</div>
+    <h2>A real opportunity, and real work to do</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Price under negotiation</h3><p>We are agreeing price and terms with the seller now, including whether the seller carries part of the price as a loan.</p></div>
+      <div class="card"><h3>Not a legal rental yet</h3><p>LA County limits short-term rentals to a host's primary home. The only route we found is a campground permit.</p></div>
+      <div class="card"><h3>Diligence before money</h3><p>The county lists the lot as landlocked, and the owner of record is changing. A title report must confirm both before any deposit.</p></div>
+    </div>
+    <p class="note">Sources: seller and partner correspondence, LA County records, county rental rules.</p>
+  </div>
+</section>
+
+<!-- 9. Permit path -->
+<section class="sand" id="path">
+  <div class="wrap">
+    <div class="eyebrow">Permit path, and proof it can be done</div>
+    <h2>About four years to a legal retreat center</h2>
+    <div class="split">
+      <div class="table-card">
+        <table>
+          <thead><tr><th>#</th><th>Step</th><th class="num">Cost (estimate)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Title report and road access</td><td class="num"><span class="tbd">TBD</span></td></tr>
+            <tr><td>2</td><td>County pre-application meeting</td><td class="num">about $1,550</td></tr>
+            <tr><td>3</td><td>Biological and site studies (ecological area)</td><td class="num"><span class="tbd">TBD</span></td></tr>
+            <tr><td>4</td><td>Campground permit (CUP) filing</td><td class="num">about $25,500</td></tr>
+            <tr><td>5</td><td>Septic, water and access work</td><td class="num"><span class="tbd">TBD</span></td></tr>
+            <tr><td>6</td><td>Hearing, approval and building permits</td><td class="num"><span class="tbd">TBD</span></td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="padding:0 10px">Fees from LA County fee research, Nov 2026. One partner estimated about $500K all in; nobody has confirmed it.</p>
+      </div>
+      <div class="card">
+        <h3>It has been done</h3>
+        <p>A 4-dome campground near Joshua Tree was approved in March 2026, about four years after filing. It needed septic, piped water, a paved road and wildlife surveys.</p>
+        <p style="margin-top:10px">Mercury Dry Camp near Joshua Tree was approved as an off-grid site.</p>
+        <p style="margin-top:10px">We found no permitted glamping site in an Antelope Valley ecological area yet. Hilltop could be the first.</p>
+      </div>
+    </div>
+    <p class="note">Comparables are in San Bernardino County, which has different rules. We verify them before relying on them.</p>
+  </div>
+</section>
+
+<!-- 10. Use of funds -->
+<section id="funds">
+  <div class="wrap">
+    <div class="eyebrow">How $300,000 gets spent</div>
+    <h2>Where the founding raise goes</h2>
+    <div class="split">
+      <div class="table-card">
+        <table>
+          <thead><tr><th>Use</th><th class="num">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Buy Hilltop</td><td class="num"><span class="tbd">price under negotiation</span></td></tr>
+            <tr><td>Closing and title</td><td class="num">about $5,000</td></tr>
+            <tr><td>6 months of operator, assistant and security</td><td class="num">about $15,000</td></tr>
+            <tr><td>County pre-application</td><td class="num">about $1,550</td></tr>
+            <tr><td>Campground permit filing</td><td class="num">about $25,500</td></tr>
+            <tr><td>Studies, septic, water and road access</td><td class="num"><span class="tbd">TBD</span></td></tr>
+            <tr><td>Youth programs, year 1</td><td class="num"><span class="tbd">TBD</span></td></tr>
+            <tr><td>Endowment seed</td><td class="num"><span class="tbd">TBD</span></td></tr>
+            <tr class="total"><td>Total</td><td class="num">$300,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Phased and protected</h3>
+        <p>No deposit goes out before a clean title report and a confirmed access easement. Six months of operating money is banked before launch.</p>
+        <p style="margin-top:10px">If the seller carries part of the price as a loan, more of the raise goes to permits and youth.</p>
+      </div>
+    </div>
+    <p class="note">Estimates, Nov 2026.</p>
+  </div>
+</section>
+
+<!-- 11. Path to self-sustaining -->
+<section class="dark laps" id="laps">
+  <div class="wrap">
+    <div class="eyebrow">Path to self-sustaining · cheapest information first</div>
+    <h2>Four laps to a center that funds itself</h2>
+    <div class="grid g4">
+      <div class="card"><span class="tag">Year 1</span><h3>Secure</h3><p>Close, confirm title and access, county pre-application, studies.</p><div class="money">Money in: founding $300K</div></div>
+      <div class="card"><span class="tag">Years 1 to 4</span><h3>Permit</h3><p>File the campground permit, build septic, water and access.</p><div class="money">Money in: grants and campaign <span class="tbd">$ TBD</span></div></div>
+      <div class="card"><span class="tag">After approval</span><h3>Open</h3><p>Youth retreats, mentor weekends, paid retreats, production days.</p><div class="money">Money in: retreat income <span class="tbd">$ TBD a year</span></div></div>
+      <div class="card"><span class="tag">Ongoing</span><h3>Endow and grow</h3><p>Surplus feeds the endowment and seeds the next center.</p><div class="money">Self-sustaining target: <span class="tbd">Year TBD</span></div></div>
+    </div>
+    <p class="note">Benchmark: in 2025, with Airbnb, the site reported $64,580 operating profit. Without Airbnb, the same figures leave about $20,800 before insurance, staff and other missing costs. Lodging income here depends on the permit.</p>
+  </div>
+</section>
+
+<!-- 12. Team -->
+<section class="sand" id="team">
+  <div class="wrap">
+    <div class="eyebrow">The team</div>
+    <h2>Builders of rooms where people change</h2>
+    <div class="grid g3">
+      <div class="card person"><h3>Miro Heyink</h3><div class="role">Founder</div><p>Mastermind architect and founder of ManifestX. Author of Generational Worth. MBA in Entrepreneurship. Led digital transformation for Sprint, Ford, US Soccer and Cerner.</p></div>
+      <div class="card person"><h3>Sonia Ramirez</h3><div class="role"><span class="tbd">role to confirm</span></div><p>Founder of GroundBreakers. Land and development experience; brought the Hilltop opportunity.</p></div>
+      <div class="card person"><h3>Jimmy Lin</h3><div class="role">Proposed permitting and design lead <span class="tbd">to confirm</span></div><p>Runs a design firm with project management on high-end landscape and pool builds.</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Still to add</h3>
+      <p>Founding board <span class="tbd">names</span> · nonprofit attorney · CPA · local site operator · youth safety and safeguarding lead · youth program partners <span class="tbd">names</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 13. Risks -->
+<section id="risks">
+  <div class="wrap">
+    <div class="eyebrow">Straight talk</div>
+    <h2>What could stall this, and our plan</h2>
+    <div class="grid g3 risks">
+      <div class="card"><h3>Permit</h3><p>Lodging is not allowed today. We file the campground permit and run nothing unpermitted.</p></div>
+      <div class="card"><h3>Timeline</h3><p>About 4 years for the comparable. We bank operating money and phase spending.</p></div>
+      <div class="card"><h3>Title and access</h3><p>Landlocked flag and an owner change. No deposit before a clean title report and easement.</p></div>
+      <div class="card"><h3>Numbers</h3><p>Seller figures are unaudited. We ask for bank statements and tax returns.</p></div>
+      <div class="card"><h3>Cost overrun</h3><p>Site work is unquoted. We get quotes first and test the off-grid route.</p></div>
+      <div class="card"><h3>Nature rules</h3><p>Ecological area and possible Joshua trees. Biological survey before any siting.</p></div>
+      <div class="card"><h3>Existing structures</h3><p>The county shows no recorded improvements. We confirm what is permitted before closing.</p></div>
+      <div class="card"><h3>Security</h3><p>Remote desert sites get targeted. Cameras, locks and theft coverage from day one.</p></div>
+      <div class="card"><h3>Legal setup</h3><p>Foundation in formation. Attorney and CPA sign off before any money moves.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14. The ask -->
+<section class="dark ask" id="join">
+  <div class="wrap">
+    <div class="eyebrow">Where soul meets strategy</div>
+    <h2>Join us as a founding contributor</h2>
+    <p class="lede">We are raising $300,000 to secure Hilltop, start the permit path and seed the endowment that keeps serving youth.</p>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Next 30 days</h3>
+        <ol>
+          <li>Agree price and terms with the seller</li>
+          <li>File the foundation with the state</li>
+          <li>Attorney and CPA review of the structure</li>
+          <li>Title report, access and county pre-application</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3>How to get involved</h3>
+        <ul>
+          <li><strong style="color:#fff">Founding contribution:</strong> <span class="tbd">$ minimum TBD</span></li>
+          <li><strong style="color:#fff">Mentor or partner:</strong> give time, skills or a network</li>
+          <li><strong style="color:#fff">Talk with Miro:</strong> <a href="/meetmiro" style="color:var(--sun)">book a call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="btns" style="margin-top:32px"><a class="btn primary" href="/meetmiro">Book a call with Miro</a></div>
+  </div>
+</section>
+
+<!-- 15. Notice -->
+<footer>
+  <div class="wrap">
+    <h3>Important notice: for discussion only</h3>
+    <p>This draft is not an offer to sell, or a request for an offer to buy, any security or investment.</p>
+    <p>The Conscious Entrepreneur Foundation is in formation. It is not yet incorporated or recognized as tax-exempt, so contributions are not tax-deductible at this time, and none will be accepted until it is formed and registered.</p>
+    <p>Seller figures are owner-reported and unaudited. Costs are estimates. Vision goals are aspirations, not forecasts. Contributions earn no financial return for the contributor.</p>
+    <p>The structure, who holds title, the permit plan and fundraising must be reviewed by a nonprofit attorney and a CPA before this is shared widely or any money moves.</p>
+    <p style="margin-top:20px">Conscious Entrepreneur Foundation · in formation · December 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
